@@ -74,6 +74,7 @@ const CELLS = 10;
     // preload so swaps never flash
     pool.forEach((p) => { const i = new Image(); i.src = p.querySelector("img")!.src; });
     let timer = 0, tick = 0;
+    const shown = () => new Set<string | null | undefined>(cells.map((c) => c.querySelector(".is-shown img")?.getAttribute("alt")));
     const lastSwap = cells.map(() => 0);
     const visible = () => cells.filter((c) => c.offsetParent !== null);
     const swapCell = (cell: HTMLElement, used: Set<string | null | undefined>) => {

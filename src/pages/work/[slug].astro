@@ -15,8 +15,8 @@ const index = caseStudies.findIndex((x) => x.slug === c.slug) + 1;
 const services = c.tags.map((t) => TAGS[t].label).join(", ");
 // Two gallery layouts (12-column spans per row), alternated between case studies so pages don't repeat.
 const LAYOUTS = [
-  [[12], [6, 6], [8, 4], [12], [4, 8]],
-  [[7, 5], [12], [4, 4, 4], [6, 6]],
+  [[12], [6, 6], [4, 4, 4], [6, 6]],
+  [[6, 6], [12], [6, 6], [4, 4, 4]],
 ];
 const layout = LAYOUTS[(index - 1) % LAYOUTS.length];
 let n = 0;

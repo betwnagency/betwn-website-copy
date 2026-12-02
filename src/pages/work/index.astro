@@ -8,53 +8,52 @@ const used = Object.keys(TAGS).filter((t) => caseStudies.some((c) => c.tags.incl
 const count = (t: string) => caseStudies.filter((c) => c.tags.includes(t as any)).length;
 ---
 <Base title="Work — Betwn Studios" description="Selected website, product and design system work for growth-stage and enterprise teams.">
-  <section class="w-hero" data-grid>
+  <section class="w-hero dark">
     <div class="rails"><span></span></div>
-    <div class="sh-bar">
-      <div class="wrap"><div class="inner w-bar mono-12">
-        <span>[01] Selected work</span>
-        <span>{String(caseStudies.length).padStart(2, "0")} case studies</span>
-      </div></div>
-    </div>
-    <div class="wrap sh-title-wrap">
+    <div class="wrap">
       <div class="inner w-intro">
         <div class="w-intro__main">
-          <h1 class="t-h1 words">{"Work for teams that ship at scale".split(" ").map((w, i) => <span class="w" style={`--i:${i}`}>{w} </span>)}</h1>
-          <p class="t-16 muted mount" style="--d:.45s">Websites, product design and design systems for growth-stage and enterprise companies. Filter by discipline or search for a client.</p>
+          <span class="avail mount" style="--d:.1s;--y:10px"><i class="pulse"></i><span class="t-14">{String(caseStudies.length).padStart(2, "0")} case studies</span></span>
+          <h1 class="t-h1 words w-title">{"Selected work from teams that ship at scale".split(" ").map((w, i) => <span class="w" style={`--i:${i}`}>{w} </span>)}</h1>
+          <p class="t-15 w-lede mount" style="--d:.45s">Websites, product design and design systems for growth-stage and enterprise companies.</p>
         </div>
-        <div class="mount" style="--d:.55s"><Button variant="chat-dark" size="sm">Get similar results</Button></div>
-      </div>
-    </div>
-
-    <!-- filters + search -->
-    <div class="wrap hline w-tools-wrap">
-      <div class="inner w-tools mount" style="--d:.6s">
-        <div class="filters" role="tablist" aria-label="Filter case studies">
-          <button class="filter is-active" role="tab" aria-selected="true" data-filter="all"><span class="t-14">All</span><span class="mono-10 filter__n">{String(caseStudies.length).padStart(2, "0")}</span></button>
-          {used.map((t) => (
-            <button class="filter" role="tab" aria-selected="false" data-filter={t}><span class="t-14">{TAGS[t].label}</span><span class="mono-10 filter__n">{String(count(t)).padStart(2, "0")}</span></button>
-          ))}
-        </div>
-        <label class="search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" placeholder="Search clients, industries…" aria-label="Search case studies" data-search />
-          <kbd class="mono-10">/</kbd>
-        </label>
+        <div class="mount" style="--d:.55s"><Button variant="chat-light">Get similar results</Button></div>
       </div>
     </div>
   </section>
 
   <section class="w-list">
     <div class="rails"><span></span></div>
-    <div class="wrap hline w-grid-wrap">
-      <div class="inner w-grid" data-grid-list>
-        {caseStudies.map((c, i) => <CaseCard c={c} delay={i % 3} class="blur-in" />)}
+    <div class="wrap hline w-body-wrap">
+      <div class="inner w-body">
+        <!-- sidebar: search on top, filters stacked below -->
+        <aside class="w-side">
+          <div class="w-side__in">
+            <label class="search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" placeholder="Search work…" aria-label="Search case studies" data-search />
+              <kbd class="mono-10">/</kbd>
+            </label>
+            <p class="mono-12 w-side__label">Filter</p>
+            <div class="filters" role="tablist" aria-label="Filter case studies" aria-orientation="vertical">
+              <button class="filter is-active" role="tab" aria-selected="true" data-filter="all"><span class="t-14">All work</span><span class="mono-10 filter__n">{String(caseStudies.length).padStart(2, "0")}</span></button>
+              {used.map((t) => (
+                <button class="filter" role="tab" aria-selected="false" data-filter={t}><span class="t-14">{TAGS[t].label}</span><span class="mono-10 filter__n">{String(count(t)).padStart(2, "0")}</span></button>
+              ))}
+            </div>
+          </div>
+        </aside>
+        <div class="w-main">
+          <div class="w-grid" data-grid-list>
+            {caseStudies.map((c, i) => <CaseCard c={c} delay={i % 2} class="blur-in" />)}
+          </div>
+          <div class="w-empty" hidden data-empty>
+            <p class="t-h6">No case studies match that search.</p>
+            <p class="t-15 muted">Try another word, or <button class="w-reset" data-reset>clear the filters</button>.</p>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="wrap"><div class="inner w-empty" hidden data-empty>
-      <p class="t-h6">No case studies match that search.</p>
-      <p class="t-15 muted">Try another word, or <button class="w-reset" data-reset>clear the filters</button>.</p>
-    </div></div>
     <div class="w-spacer"></div>
   </section>
 </Base>
@@ -90,36 +89,38 @@ const count = (t: string) => caseStudies.filter((c) => c.tags.includes(t as any)
 
 <style>
   .muted { color: var(--ink-50); }
-  .w-hero { position: relative; background: var(--paper); padding-top: 73px; }
-  .w-hero .sh-bar { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); position: relative; z-index: 1; }
-  .w-hero .sh-title-wrap { border-bottom: 1px solid var(--line); position: relative; z-index: 1; }
-  .w-bar { display: flex; justify-content: space-between; padding: 32px var(--inner); color: var(--grey-text); }
-  .w-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; padding: 80px var(--inner) 60px; }
-  .w-intro__main { display: flex; flex-direction: column; gap: 20px; max-width: 820px; }
-  .w-intro__main p { max-width: 560px; }
+  .w-hero { position: relative; padding: 180px 0 96px; }
+  .w-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; position: relative; z-index: 1; }
+  .w-intro__main { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .w-title { color: #fff; max-width: 900px; text-wrap: balance; }
+  .w-lede { color: var(--white-60); max-width: 520px; }
+  .avail { display: inline-flex; align-items: center; gap: 8px; color: #fff; }
+  .avail i { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px 2px rgba(255,80,17,.5); }
 
-  .w-tools-wrap { border-bottom: 1px solid var(--line); position: relative; z-index: 1; }
-  .w-tools { display: flex; align-items: stretch; justify-content: space-between; }
-  .filters { display: flex; overflow-x: auto; scrollbar-width: none; }
-  .filter { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 20px 24px; color: var(--ink-50); border-right: 1px dashed var(--ink-06); white-space: nowrap; transition: color .3s, background-color .3s; }
-  .filter:first-child { padding-left: var(--inner); }
-  .filter:hover { color: var(--ink); background: var(--ink-02); }
-  .filter.is-active { color: var(--ink); }
-  .filter::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1.5px; background: var(--ink); transform: scaleX(0); transition: transform .5s var(--ease-spring); }
-  .filter.is-active::after { transform: none; }
-  .filter__n { color: var(--ink-50); padding: 2px 5px; border-radius: 3px; background: var(--ink-05); }
-  .filter.is-active .filter__n { background: var(--ink); color: var(--paper); }
-  .search { display: flex; align-items: center; gap: 10px; padding: 0 var(--inner) 0 20px; border-left: 1px solid var(--line); min-width: 320px; color: var(--ink-50); transition: background-color .3s; }
+  .w-list { position: relative; background: var(--paper); }
+  .w-body-wrap { border-bottom: 1px solid var(--line); }
+  .w-body { display: grid; grid-template-columns: 280px 1fr; }
+  .w-side { border-right: 1px solid var(--line); }
+  .w-side__in { position: sticky; top: 73px; display: flex; flex-direction: column; }
+  .search { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--line); color: var(--ink-50); transition: background-color .3s, color .3s; }
   .search:focus-within { background: var(--ink-02); color: var(--ink); }
-  .search input { flex: 1; border: 0; outline: 0; background: transparent; font: inherit; font-size: 14px; color: var(--ink); height: 100%; min-height: 56px; }
+  .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 14px; color: var(--ink); min-height: 60px; }
   .search input::placeholder { color: var(--ink-50); }
   .search input::-webkit-search-cancel-button { display: none; }
   .search kbd { border: 1px solid var(--ink-15); border-radius: 4px; padding: 1px 6px; color: var(--ink-50); }
+  .w-side__label { color: var(--ink-50); padding: 24px 16px 8px; }
+  .filters { display: flex; flex-direction: column; padding: 0 8px 24px; }
+  .filter { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 8px 10px 14px; border-radius: 6px; color: var(--ink-50); text-align: left; transition: color .3s, background-color .3s; }
+  .filter::before { content: ""; position: absolute; left: 4px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: var(--blue); transform: scale(0); transition: transform .4s var(--ease-spring); }
+  .filter:hover { color: var(--ink); background: var(--ink-02); }
+  .filter.is-active { color: var(--ink); background: var(--ink-05); }
+  .filter.is-active::before { transform: none; }
+  .filter__n { color: var(--ink-50); padding: 2px 5px; border-radius: 3px; background: var(--ink-05); }
+  .filter.is-active .filter__n { background: var(--ink); color: #fff; }
 
-  .w-list { position: relative; background: var(--paper); }
-  .w-grid-wrap { border-bottom: 1px solid var(--line); }
-  .w-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .w-grid > :global(.mcard) { border-right: 1px dashed var(--ink-06); border-bottom: 1px dashed var(--ink-06); }
+  .w-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .w-grid > :global(.mcard) { border-bottom: 1px dashed var(--ink-06); }
+  .w-grid > :global(.mcard:nth-child(odd)) { border-right: 1px dashed var(--ink-06); }
   .w-grid > :global(.mcard[hidden]) { display: none; }
   .w-grid > :global(.mcard.is-in) { animation: cardIn .8s cubic-bezier(.22, 1, .36, 1) calc(var(--j, 0) * 40ms) both; }
   @keyframes cardIn { from { opacity: 0; filter: blur(8px); transform: translateY(10px); } }
@@ -128,13 +129,18 @@ const count = (t: string) => caseStudies.filter((c) => c.tags.includes(t as any)
   .w-spacer { height: 80px; }
 
   @media (max-width: 1199.98px) {
-    .w-grid { grid-template-columns: repeat(2, 1fr); }
-    .w-tools { flex-direction: column; }
-    .search { border-left: 0; border-top: 1px solid var(--line); padding: 0 var(--inner); }
+    .w-hero { padding: 150px 0 72px; }
+    .w-body { grid-template-columns: 220px 1fr; }
   }
   @media (max-width: 809.98px) {
-    .w-intro { flex-direction: column; align-items: flex-start; padding: 48px var(--inner) 40px; }
+    .w-hero { padding: 120px 0 56px; }
+    .w-intro { flex-direction: column; align-items: flex-start; }
+    .w-body { grid-template-columns: 1fr; }
+    .w-side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .w-side__in { position: static; }
+    .filters { flex-direction: row; overflow-x: auto; scrollbar-width: none; padding-bottom: 16px; }
+    .filter { flex: none; }
     .w-grid { grid-template-columns: 1fr; }
-    .search { min-width: 0; }
+    .w-grid > :global(.mcard:nth-child(odd)) { border-right: 0; }
   }
 </style>

@@ -43,8 +43,14 @@ const steps = [
   .card { flex: 1; display: flex; flex-direction: column; gap: 16px; }
   .card__img { background: var(--surface-2); border-radius: 6px; aspect-ratio: 1.15; display: grid; place-items: center; overflow: hidden; }
   /* each illustration drifts very gently, out of step with its neighbours */
-  .card__img img { width: 92%; height: auto; animation: drift 9s ease-in-out infinite; animation-delay: calc(var(--k) * -3s); }
-  @keyframes drift { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.01); } }
+  /* each illustration has its own slow, gentle loop */
+  .card__img img { width: 92%; height: auto; will-change: transform; }
+  .card:nth-child(1) .card__img img { animation: float 6s ease-in-out infinite; }
+  .card:nth-child(2) .card__img img { animation: sway 7s ease-in-out infinite; }
+  .card:nth-child(3) .card__img img { animation: breathe 6.5s ease-in-out infinite; }
+  @keyframes float { 0%, 100% { transform: translateY(6px); } 50% { transform: translateY(-6px); } }
+  @keyframes sway { 0%, 100% { transform: translate(-5px, 2px) rotate(-.6deg); } 50% { transform: translate(5px, -4px) rotate(.6deg); } }
+  @keyframes breathe { 0%, 100% { transform: scale(.975) translateY(3px); } 50% { transform: scale(1.025) translateY(-3px); } }
   .card__text { display: flex; flex-direction: column; gap: 8px; }
   .card__title { color: var(--blue); display: flex; align-items: center; gap: 6px; }
   .card__body { color: var(--ink-50); }

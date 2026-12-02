@@ -31,7 +31,7 @@ const { title = "Questions, answered" } = Astro.props;
               <span>{f.q}</span>
               <svg class="faq__icon" width="21" height="21" viewBox="0 0 21 21" aria-hidden="true"><path d="M10.5 3v15M3 10.5h15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
             </summary>
-            <div class="faq__a">{f.a.map((p) => <p class="t-15">{p}</p>)}</div>
+            <div class="faq__a"><div class="faq__a-in">{f.a.map((p) => <p class="t-15">{p}</p>)}</div></div>
             <span class="faq__corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </details>
         ))}
@@ -61,7 +61,7 @@ const { title = "Questions, answered" } = Astro.props;
       } else {
         item.classList.remove("is-open");
         if (reduce) { item.open = false; return; }
-        anim = body.animate([{ height: body.offsetHeight + "px" }, { height: "0px" }], { duration: 450, easing: "cubic-bezier(.4, 0, .2, 1)" });
+        anim = body.animate([{ height: body.offsetHeight + "px" }, { height: "0px" }], { duration: 500, easing: "cubic-bezier(.65, 0, .35, 1)" });
         anim.onfinish = () => { item.open = false; anim = null; };
       }
     });
@@ -79,7 +79,7 @@ const { title = "Questions, answered" } = Astro.props;
   .faq__btns { display: flex; gap: 8px; flex-wrap: wrap; }
   .faq__list { flex: 1; position: relative; }
   .faq__item:last-of-type { border-bottom: 0; }
-  .faq__item { position: relative; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); transition: background-color .4s; }
+  .faq__item { position: relative; border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; transition: background-color .4s; }
   .faq__item:hover, .faq__item[open] { background: var(--ink-02); }
   .faq__item summary {
     list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;
@@ -99,10 +99,10 @@ const { title = "Questions, answered" } = Astro.props;
   .faq__item summary span { transition: transform .5s var(--ease-spring); }
   .faq__item summary:hover span { transform: translateX(4px); }
   .faq__a { overflow: hidden; }
-  .faq__a p { opacity: 0; transform: translateY(-6px); transition: opacity .35s ease, transform .5s var(--ease-spring); }
-  .faq__item.is-open .faq__a p { opacity: 1; transform: none; transition-delay: .08s; }
+  .faq__a p { opacity: 0; transition: opacity .3s ease; }
+  .faq__item.is-open .faq__a p { opacity: 1; transition: opacity .5s ease .1s; }
   .faq__item.is-open .faq__a p + p { transition-delay: .14s; }
-  .faq__a { padding: 0 16px 24px; display: flex; flex-direction: column; gap: 12px; color: var(--ink-50); max-width: 640px; }
+  .faq__a-in { padding: 0 16px 24px; display: flex; flex-direction: column; gap: 12px; color: var(--ink-50); max-width: 640px; }
   @media (max-width: 1199.98px) {
     .faq__in { flex-direction: column; }
     .faq__contact { max-width: none; }

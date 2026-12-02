@@ -155,36 +155,35 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; font-weight: inherit; }
 @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
 
 /* ---------- grid formation ----------
-   Sections marked [data-grid] draw their grid when scrolled into view.
-   The real lines are always there (faint); a darker copy of each line sweeps
-   out from the centre (horizontals) or down from the top (rails), then fades
-   into the resting line. */
-:root { --draw: rgba(23, 23, 23, 0.22); }
-.dark { --draw: rgba(255, 255, 255, 0.3); }
-html.js [data-grid] :is(.sh-bar, .sh-title-wrap, .hline)::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; z-index: 2;
-  background: var(--draw); transform: scaleX(0); opacity: 0; pointer-events: none;
-}
+   Sections marked [data-grid] draw their grid lines when scrolled into view:
+   horizontal lines grow out from the centre, the side rails grow down from the
+   top. The lines are drawn in their final colour (no flash of a darker line). */
+:root { --draw: var(--line); }
+.dark { --draw: var(--line-dark); }
+html.js [data-grid] :is(.sh-bar, .sh-title-wrap, .hline) { border-bottom-color: transparent !important; }
+html.js [data-grid] .sh-bar { border-top-color: transparent !important; }
+html.js [data-grid] .rails > span { border-color: transparent !important; position: relative; }
+html.js [data-grid] :is(.sh-bar, .sh-title-wrap, .hline)::after,
 html.js [data-grid] .sh-bar::before {
-  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; z-index: 2;
-  background: var(--draw); transform: scaleX(0); opacity: 0; pointer-events: none;
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; z-index: 2;
+  background: var(--draw); transform: scaleX(0); pointer-events: none;
 }
+html.js [data-grid] .sh-bar::before { top: -1px; bottom: auto; }
 html.js [data-grid].grid-in :is(.sh-bar, .sh-title-wrap, .hline)::after,
-html.js [data-grid].grid-in .sh-bar::before { animation: lineX 1.8s cubic-bezier(.65, 0, .35, 1) var(--gd, 0s) both; }
-html.js [data-grid].grid-in .sh-title-wrap::after { --gd: .15s; }
-html.js [data-grid].grid-in .hline::after { --gd: .3s; }
-html.js [data-grid].grid-in .hline ~ .hline::after { --gd: .45s; }
-@keyframes lineX { 0% { transform: scaleX(0); opacity: 1; } 55% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+html.js [data-grid].grid-in .sh-bar::before { animation: lineX 1.4s cubic-bezier(.65, 0, .35, 1) var(--gd, 0s) forwards; }
+html.js [data-grid].grid-in .sh-title-wrap::after { --gd: .12s; }
+html.js [data-grid].grid-in .hline::after { --gd: .24s; }
+html.js [data-grid].grid-in .hline ~ .hline::after { --gd: .36s; }
+@keyframes lineX { to { transform: scaleX(1); } }
 
-html.js [data-grid] .rails > span { position: relative; }
 html.js [data-grid] .rails > span::before, html.js [data-grid] .rails > span::after {
   content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: var(--draw);
-  transform: scaleY(0); transform-origin: 50% 0; opacity: 0;
+  transform: scaleY(0); transform-origin: 50% 0;
 }
 html.js [data-grid] .rails > span::before { left: -1px; }
 html.js [data-grid] .rails > span::after { right: -1px; }
-html.js [data-grid].grid-in .rails > span::before, html.js [data-grid].grid-in .rails > span::after { animation: lineY 2.2s cubic-bezier(.65, 0, .35, 1) both; }
-@keyframes lineY { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+html.js [data-grid].grid-in .rails > span::before, html.js [data-grid].grid-in .rails > span::after { animation: lineY 1.8s cubic-bezier(.65, 0, .35, 1) forwards; }
+@keyframes lineY { to { transform: scaleY(1); } }
 
 /* blur-in used for cards and blocks: add .blur-in, set --i for the stagger */
 html.js .blur-in { opacity: 0; filter: blur(12px); transform: translateY(12px);
@@ -193,7 +192,7 @@ html.js .blur-in { opacity: 0; filter: blur(12px); transform: translateY(12px);
 html.js .grid-in .blur-in, html.js .blur-in.in { opacity: 1; filter: none; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  html.js [data-grid] *::before, html.js [data-grid] *::after { animation: none !important; }
+  html.js [data-grid] *::before, html.js [data-grid] *::after { animation: none !important; transform: none !important; }
   html.js .blur-in { opacity: 1; filter: none; transform: none; }
   .reveal, .mount, .words .w { opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; transition: none !important; }
   .pulse { animation: none; }

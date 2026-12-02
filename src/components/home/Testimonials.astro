@@ -76,9 +76,9 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
       const t = list[next % list.length];
       turn++; next++;
       card.classList.add("is-out");
-      setTimeout(() => { fill(card, t); card.classList.remove("is-out"); }, 700);
+      setTimeout(() => { fill(card, t); card.classList.remove("is-out"); }, 380);
     };
-    const start = () => { clearInterval(timer); timer = window.setInterval(step, 3600); };
+    const start = () => { clearInterval(timer); timer = window.setInterval(step, 1500); };
     new IntersectionObserver(([e]) => (e.isIntersecting ? start() : clearInterval(timer))).observe(grid);
   }
 </script>
@@ -91,7 +91,7 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
   .tcard { padding: 24px 16px 32px; border-right: 1px solid var(--line-dark); }
   .tcard:last-child { border-right: 0; }
   .tcard__fade { display: flex; flex-direction: column; gap: 32px; height: 100%;
-    transition: opacity .7s cubic-bezier(.4, 0, .2, 1), filter .7s cubic-bezier(.4, 0, .2, 1), transform .7s cubic-bezier(.4, 0, .2, 1); }
+    transition: opacity .38s cubic-bezier(.4, 0, .2, 1), filter .38s cubic-bezier(.4, 0, .2, 1), transform .38s cubic-bezier(.4, 0, .2, 1); }
   .tcard.is-out .tcard__fade { opacity: 0; filter: blur(10px); transform: translateY(-4px); }
   .tcard__fade :global(.kearney) { font-size: 17px; letter-spacing: 0.28em; color: #fff; line-height: 19px; }
   .tcard__fade :global(.tcard__logo) { height: 19px; width: auto; }

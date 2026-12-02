@@ -21,6 +21,9 @@ const {
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://app.cal.com" crossorigin />
+    <link rel="preconnect" href="https://cal.com" crossorigin />
+    <link rel="dns-prefetch" href="https://app.cal.com" />
     <script is:inline>
       // Marks JS as on before the page paints (used by the scroll animations).
       document.documentElement.classList.add("js");
@@ -41,6 +44,9 @@ const {
       (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
       Cal("init", { origin: "https://cal.com" });
       Cal("ui", { theme: "light", hideEventTypeDetails: false, layout: "month_view" });
+      // Warm up the booking calendar in the background so the overlay opens instantly.
+      var warm = function () { try { Cal("preload", { calLink: "betwn-studios/15min" }); } catch (e) {} };
+      if ("requestIdleCallback" in window) requestIdleCallback(warm, { timeout: 3000 }); else setTimeout(warm, 2000);
       // Every "Let's chat" / booking link opens the Cal.com calendar as an overlay on this page.
       document.addEventListener("click", function (e) {
         var a = e.target.closest && e.target.closest("[data-cal]");
