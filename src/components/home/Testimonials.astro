@@ -64,7 +64,7 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
   if (grid && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const list = JSON.parse(grid.dataset.tst || "[]") as { quote: string; name: string; role: string; logo: string }[];
     const cards = [...grid.querySelectorAll<HTMLElement>("[data-slot]")];
-    let next = 3, turn = 0, timer = 0;
+    let next = 3, last = -1, timer = 0;
     const fill = (card: HTMLElement, t: (typeof list)[number]) => {
       card.querySelector(".tcard__quote")!.textContent = t.quote;
       card.querySelector(".tcard__name")!.textContent = t.name;
@@ -72,13 +72,17 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
       card.querySelector(".tcard__brand")!.innerHTML = t.logo === "kearney" ? '<span class="kearney">KEARNEY</span>' : `<img src="${t.logo}" alt="" height="19" class="tcard__logo">`;
     };
     const step = () => {
-      const card = cards[turn % cards.length];
+      // pick a random card (never the same one twice in a row)
+      let k: number;
+      do { k = Math.floor(Math.random() * cards.length); } while (k === last && cards.length > 1);
+      last = k;
+      const card = cards[k];
       const t = list[next % list.length];
-      turn++; next++;
+      next++;
       card.classList.add("is-out");
-      setTimeout(() => { fill(card, t); card.classList.remove("is-out"); }, 380);
+      setTimeout(() => { fill(card, t); card.classList.remove("is-out"); }, 550);
     };
-    const start = () => { clearInterval(timer); timer = window.setInterval(step, 1500); };
+    const start = () => { clearInterval(timer); timer = window.setInterval(step, 2600); };
     new IntersectionObserver(([e]) => (e.isIntersecting ? start() : clearInterval(timer))).observe(grid);
   }
 </script>
@@ -91,8 +95,8 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
   .tcard { padding: 24px 16px 32px; border-right: 1px solid var(--line-dark); }
   .tcard:last-child { border-right: 0; }
   .tcard__fade { display: flex; flex-direction: column; gap: 32px; height: 100%;
-    transition: opacity .38s cubic-bezier(.4, 0, .2, 1), filter .38s cubic-bezier(.4, 0, .2, 1), transform .38s cubic-bezier(.4, 0, .2, 1); }
-  .tcard.is-out .tcard__fade { opacity: 0; filter: blur(10px); transform: translateY(-4px); }
+    transition: opacity .55s cubic-bezier(.4, 0, .2, 1), filter .55s cubic-bezier(.4, 0, .2, 1), transform .55s cubic-bezier(.4, 0, .2, 1); }
+  .tcard.is-out .tcard__fade { opacity: 0; filter: blur(12px); transform: translateY(-4px); }
   .tcard__fade :global(.kearney) { font-size: 17px; letter-spacing: 0.28em; color: #fff; line-height: 19px; }
   .tcard__fade :global(.tcard__logo) { height: 19px; width: auto; }
   .tcard__top { display: flex; justify-content: space-between; align-items: center; }

@@ -13,7 +13,11 @@ const count = (t: string) => caseStudies.filter((c) => c.tags.includes(t as any)
     <div class="wrap">
       <div class="inner w-intro">
         <div class="w-intro__main">
-          <span class="avail mount" style="--d:.1s;--y:10px"><i class="pulse"></i><span class="t-14">{String(caseStudies.length).padStart(2, "0")} case studies</span></span>
+          <div class="eyebrow mount" style="--d:.1s;--y:10px">
+            <span class="avail"><i class="pulse"></i><span class="t-14">Available for Q3</span></span>
+            <span class="slash">/</span>
+            <span class="mono-14 eyebrow-mono">{caseStudies.length} case studies</span>
+          </div>
           <h1 class="t-h1 words w-title">{"Selected work from teams that ship at scale".split(" ").map((w, i) => <span class="w" style={`--i:${i}`}>{w} </span>)}</h1>
           <p class="t-15 w-lede mount" style="--d:.45s">Websites, product design and design systems for growth-stage and enterprise companies.</p>
         </div>
@@ -24,21 +28,22 @@ const count = (t: string) => caseStudies.filter((c) => c.tags.includes(t as any)
 
   <section class="w-list">
     <div class="rails"><span></span></div>
+    <div class="w-spacer"></div>
     <div class="wrap hline w-body-wrap">
       <div class="inner w-body">
         <!-- sidebar: search on top, filters stacked below -->
         <aside class="w-side">
           <div class="w-side__in">
-            <label class="search">
+            <label class="search" data-searchbox>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
               <input type="search" placeholder="Search work…" aria-label="Search case studies" data-search />
-              <kbd class="mono-10">/</kbd>
+              <button type="button" class="kbd" data-open-palette aria-label="Open command palette"><kbd>⌘</kbd><kbd>K</kbd></button>
             </label>
-            <p class="mono-12 w-side__label">Filter</p>
+            <p class="mono-12 w-side__label">Filter by discipline</p>
             <div class="filters" role="tablist" aria-label="Filter case studies" aria-orientation="vertical">
-              <button class="filter is-active" role="tab" aria-selected="true" data-filter="all"><span class="t-14">All work</span><span class="mono-10 filter__n">{String(caseStudies.length).padStart(2, "0")}</span></button>
+              <button class="filter is-active" role="tab" aria-selected="true" data-filter="all"><span class="t-14">All work</span><span class="mono-10 filter__n">{String(caseStudies.length).padStart(2, "0")}</span><span class="fc" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
               {used.map((t) => (
-                <button class="filter" role="tab" aria-selected="false" data-filter={t}><span class="t-14">{TAGS[t].label}</span><span class="mono-10 filter__n">{String(count(t)).padStart(2, "0")}</span></button>
+                <button class="filter" role="tab" aria-selected="false" data-filter={t}><span class="t-14">{TAGS[t].label}</span><span class="mono-10 filter__n">{String(count(t)).padStart(2, "0")}</span><span class="fc" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
               ))}
             </div>
           </div>
@@ -56,26 +61,60 @@ const count = (t: string) => caseStudies.filter((c) => c.tags.includes(t as any)
     </div>
     <div class="w-spacer"></div>
   </section>
+  <!-- Command palette (⌘K / Ctrl+K) -->
+  <div class="pal" hidden data-palette role="dialog" aria-modal="true" aria-label="Search case studies">
+    <div class="pal__backdrop" data-close-palette></div>
+    <div class="pal__box">
+      <label class="pal__search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" placeholder="Jump to a case study…" aria-label="Search case studies" data-pal-input autocomplete="off" />
+        <kbd class="mono-10">esc</kbd>
+      </label>
+      <p class="mono-10 pal__label">Case studies</p>
+      <ul class="pal__list" role="listbox" data-pal-list>
+        {caseStudies.map((c) => (
+          <li role="option" data-pal-item data-href={`/work/${c.slug}`} data-search={`${c.client} ${c.industry} ${c.title}`.toLowerCase()}>
+            <span class="pal__client t-14">{c.client}</span>
+            <span class="pal__title t-14">{c.title}</span>
+            <span class="mono-10 pal__ind">{c.industry}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="t-14 pal__empty" hidden data-pal-empty>No matches.</p>
+      <div class="pal__foot mono-10"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span></div>
+    </div>
+  </div>
 </Base>
 
 <script>
-  const cards = [...document.querySelectorAll<HTMLElement>("[data-grid-list] .mcard")];
+  const list = document.querySelector<HTMLElement>("[data-grid-list]")!;
+  const cards = [...list.querySelectorAll<HTMLElement>(".mcard")];
   const filters = [...document.querySelectorAll<HTMLButtonElement>("[data-filter]")];
   const input = document.querySelector<HTMLInputElement>("[data-search]")!;
   const empty = document.querySelector<HTMLElement>("[data-empty]")!;
+  const body = document.querySelector<HTMLElement>(".w-body")!;
   let tag = "all";
+
   const apply = () => {
+    // keep the page from jumping when the list gets shorter
+    body.style.minHeight = body.offsetHeight + "px";
     const q = input.value.trim().toLowerCase();
     let shown = 0;
     cards.forEach((c) => {
       const ok = (tag === "all" || c.dataset.tags!.split(" ").includes(tag)) && (!q || c.dataset.search!.includes(q));
+      c.hidden = !ok;
       if (ok) {
-        if (c.hidden) { c.hidden = false; c.classList.remove("is-in"); c.style.setProperty("--j", String(shown)); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add("is-in"))); }
+        c.classList.toggle("odd", shown % 2 === 0);
+        c.classList.remove("is-in"); c.style.setProperty("--j", String(shown));
+        requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add("is-in")));
         shown++;
-      } else c.hidden = true;
+      }
     });
     empty.hidden = shown > 0;
-    document.querySelector("[data-grid-list]")!.setAttribute("data-count", String(shown));
+    // if the list top is above the viewport, glide back up to it
+    const top = body.getBoundingClientRect().top + scrollY - 73;
+    if (scrollY > top) { const l = (window as any).lenis; l ? l.scrollTo(top, { duration: 0.8 }) : scrollTo({ top, behavior: "smooth" }); }
+    setTimeout(() => (body.style.minHeight = ""), 900);
   };
   filters.forEach((f) => f.addEventListener("click", () => {
     tag = f.dataset.filter!;
@@ -84,16 +123,48 @@ const count = (t: string) => caseStudies.filter((c) => c.tags.includes(t as any)
   }));
   input.addEventListener("input", apply);
   document.querySelector("[data-reset]")?.addEventListener("click", () => { input.value = ""; filters[0].click(); });
-  addEventListener("keydown", (e) => { if (e.key === "/" && document.activeElement !== input) { e.preventDefault(); input.focus(); } });
+  cards.forEach((c, i) => c.classList.toggle("odd", i % 2 === 0));
+
+  // Command palette: only opens with ⌘K / Ctrl+K (or the ⌘K button)
+  const pal = document.querySelector<HTMLElement>("[data-palette]")!;
+  const pin = pal.querySelector<HTMLInputElement>("[data-pal-input]")!;
+  const items = [...pal.querySelectorAll<HTMLElement>("[data-pal-item]")];
+  const pempty = pal.querySelector<HTMLElement>("[data-pal-empty]")!;
+  let sel = 0;
+  const visible = () => items.filter((i) => !i.hidden);
+  const mark = () => visible().forEach((it, k) => { it.classList.toggle("is-sel", k === sel); if (k === sel) it.scrollIntoView({ block: "nearest" }); });
+  const filterPal = () => {
+    const q = pin.value.trim().toLowerCase();
+    items.forEach((it) => (it.hidden = !!q && !it.dataset.search!.includes(q)));
+    pempty.hidden = visible().length > 0; sel = 0; mark();
+  };
+  const open = () => { pal.hidden = false; (window as any).lenis?.stop(); requestAnimationFrame(() => pal.classList.add("is-open")); pin.value = ""; filterPal(); setTimeout(() => pin.focus(), 30); };
+  const close = () => { pal.classList.remove("is-open"); (window as any).lenis?.start(); setTimeout(() => (pal.hidden = true), 250); };
+  addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); pal.hidden ? open() : close(); return; }
+    if (pal.hidden) return;
+    const v = visible();
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowDown") { e.preventDefault(); sel = (sel + 1) % Math.max(1, v.length); mark(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); sel = (sel - 1 + v.length) % Math.max(1, v.length); mark(); }
+    else if (e.key === "Enter" && v[sel]) location.href = v[sel].dataset.href!;
+  });
+  pin.addEventListener("input", filterPal);
+  items.forEach((it) => { it.addEventListener("click", () => (location.href = it.dataset.href!)); it.addEventListener("mousemove", () => { sel = visible().indexOf(it); mark(); }); });
+  pal.querySelector("[data-close-palette]")!.addEventListener("click", close);
+  document.querySelector("[data-open-palette]")!.addEventListener("click", (e) => { e.preventDefault(); open(); });
 </script>
 
 <style>
   .muted { color: var(--ink-50); }
-  .w-hero { position: relative; padding: 180px 0 96px; }
-  .w-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; position: relative; z-index: 1; }
+  .w-hero { position: relative; padding: 193px 0 120px; }
+  .w-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; position: relative; z-index: 1; padding: 0 var(--inner); }
   .w-intro__main { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
   .w-title { color: #fff; max-width: 900px; text-wrap: balance; }
   .w-lede { color: var(--white-60); max-width: 520px; }
+  .eyebrow { display: flex; align-items: center; gap: 8px; }
+  .slash { color: #fff; font-size: 14px; }
+  .eyebrow-mono { color: var(--white-50); }
   .avail { display: inline-flex; align-items: center; gap: 8px; color: #fff; }
   .avail i { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px 2px rgba(255,80,17,.5); }
 
@@ -107,20 +178,49 @@ const count = (t: string) => caseStudies.filter((c) => c.tags.includes(t as any)
   .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 14px; color: var(--ink); min-height: 60px; }
   .search input::placeholder { color: var(--ink-50); }
   .search input::-webkit-search-cancel-button { display: none; }
-  .search kbd { border: 1px solid var(--ink-15); border-radius: 4px; padding: 1px 6px; color: var(--ink-50); }
-  .w-side__label { color: var(--ink-50); padding: 24px 16px 8px; }
-  .filters { display: flex; flex-direction: column; padding: 0 8px 24px; }
-  .filter { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 8px 10px 14px; border-radius: 6px; color: var(--ink-50); text-align: left; transition: color .3s, background-color .3s; }
-  .filter::before { content: ""; position: absolute; left: 4px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: var(--blue); transform: scale(0); transition: transform .4s var(--ease-spring); }
+  .kbd { display: inline-flex; gap: 3px; }
+  .kbd kbd, .pal kbd { font: 500 11px/1 var(--font-display); border: 1px solid var(--ink-15); border-radius: 4px; padding: 3px 5px; color: var(--ink-50); background: var(--paper); }
+  .kbd:hover kbd { color: var(--ink); border-color: var(--ink-50); }
+  .w-side__label { color: var(--ink-50); padding: 24px 16px 12px; }
+  .filters { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .filter { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px; color: var(--ink-50); text-align: left; border-bottom: 1px solid var(--line); transition: color .3s, background-color .3s; }
   .filter:hover { color: var(--ink); background: var(--ink-02); }
-  .filter.is-active { color: var(--ink); background: var(--ink-05); }
-  .filter.is-active::before { transform: none; }
-  .filter__n { color: var(--ink-50); padding: 2px 5px; border-radius: 3px; background: var(--ink-05); }
+  .filter.is-active { color: var(--ink); background: var(--ink-02); }
+  .filter__n { color: var(--ink-50); padding: 2px 5px; border-radius: 3px; background: var(--ink-05); transition: background-color .3s, color .3s; }
   .filter.is-active .filter__n { background: var(--ink); color: #fff; }
+  /* black corners on the active filter */
+  .fc { position: absolute; inset: -1px; pointer-events: none; z-index: 2; }
+  .fc i { position: absolute; width: 7px; height: 7px; border: 0 solid var(--ink); opacity: 0; transition: opacity .3s, transform .5s var(--ease-spring); }
+  .fc i:nth-child(1) { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; transform: translate(5px, 5px); }
+  .fc i:nth-child(2) { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; transform: translate(-5px, 5px); }
+  .fc i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; transform: translate(5px, -5px); }
+  .fc i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; transform: translate(-5px, -5px); }
+  .filter.is-active .fc i { opacity: 1; transform: none; }
+
+  /* command palette */
+  .pal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: start center; padding-top: 14vh; }
+  .pal__backdrop { position: absolute; inset: 0; background: rgba(12,17,21,.45); backdrop-filter: blur(4px); opacity: 0; transition: opacity .25s ease; }
+  .pal__box { position: relative; width: min(620px, calc(100vw - 32px)); background: var(--paper); border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.3), 0 0 0 1px var(--ink-06); overflow: hidden;
+    opacity: 0; transform: translateY(-8px) scale(.98); transition: opacity .25s ease, transform .35s var(--ease-spring); }
+  .pal.is-open .pal__backdrop { opacity: 1; }
+  .pal.is-open .pal__box { opacity: 1; transform: none; }
+  .pal__search { display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid var(--line); color: var(--ink-50); }
+  .pal__search input { flex: 1; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: var(--ink); min-height: 58px; }
+  .pal__label { color: var(--ink-50); padding: 12px 16px 6px; }
+  .pal__list { list-style: none; margin: 0; padding: 0 8px 8px; max-height: 50vh; overflow-y: auto; }
+  .pal__list li { display: grid; grid-template-columns: 120px 1fr auto; gap: 12px; align-items: center; padding: 10px; border-radius: 6px; cursor: pointer; }
+  .pal__list li[hidden] { display: none; }
+  .pal__list li.is-sel { background: var(--ink-05); }
+  .pal__client { color: var(--ink); }
+  .pal__title { color: var(--ink-50); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pal__ind { color: var(--ink-50); }
+  .pal__empty { padding: 16px; color: var(--ink-50); }
+  .pal__foot { display: flex; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--line); color: var(--ink-50); }
+  .pal__foot kbd { margin-right: 2px; }
 
   .w-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
   .w-grid > :global(.mcard) { border-bottom: 1px dashed var(--ink-06); }
-  .w-grid > :global(.mcard:nth-child(odd)) { border-right: 1px dashed var(--ink-06); }
+  .w-grid > :global(.mcard.odd) { border-right: 1px dashed var(--ink-06); }
   .w-grid > :global(.mcard[hidden]) { display: none; }
   .w-grid > :global(.mcard.is-in) { animation: cardIn .8s cubic-bezier(.22, 1, .36, 1) calc(var(--j, 0) * 40ms) both; }
   @keyframes cardIn { from { opacity: 0; filter: blur(8px); transform: translateY(10px); } }
@@ -129,18 +229,21 @@ const count = (t: string) => caseStudies.filter((c) => c.tags.includes(t as any)
   .w-spacer { height: 80px; }
 
   @media (max-width: 1199.98px) {
-    .w-hero { padding: 150px 0 72px; }
+    .w-hero { padding: 160px 0 80px; }
     .w-body { grid-template-columns: 220px 1fr; }
   }
   @media (max-width: 809.98px) {
-    .w-hero { padding: 120px 0 56px; }
+    .w-hero { padding: 120px 0 60px; }
     .w-intro { flex-direction: column; align-items: flex-start; }
     .w-body { grid-template-columns: 1fr; }
     .w-side { border-right: 0; border-bottom: 1px solid var(--line); }
     .w-side__in { position: static; }
-    .filters { flex-direction: row; overflow-x: auto; scrollbar-width: none; padding-bottom: 16px; }
+    .filters { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+    .filter { border-right: 1px solid var(--line); }
     .filter { flex: none; }
     .w-grid { grid-template-columns: 1fr; }
-    .w-grid > :global(.mcard:nth-child(odd)) { border-right: 0; }
+    .w-grid > :global(.mcard.odd) { border-right: 0; }
+    .pal__list li { grid-template-columns: 1fr; gap: 2px; }
+    .pal__ind { display: none; }
   }
 </style>
