@@ -1,10 +1,11 @@
 ---
 import SectionHead from "../SectionHead.astro";
+import ProcessArt from "./ProcessArt.astro";
 const ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 0 1 9 9M12 7a5 5 0 0 1 5 5M12 11a1 1 0 0 1 1 1M3 12a9 9 0 0 1 9-9M7 12a5 5 0 0 1 5-5M5 17a9 9 0 0 0 7 4M9 15a5 5 0 0 0 3 2"/></svg>`;
 const steps = [
-  { title: "Discovery & scoping", img: "/images/process-meeting.png", body: "We align on goals, stakeholders and constraints, then agree a fixed scope, timeline and price before work begins." },
-  { title: "Design & build", img: "/images/process-build.png", body: "Work ships in short, reviewable increments, so your team sees progress daily and decisions never wait for a big reveal." },
-  { title: "Handoff & enablement", img: "/images/process-handoff.png", body: "Documented components, clean files and a walkthrough for your team, so you own the work from the day it launches." },
+  { title: "Discovery & scoping", art: "meet", body: "We align on goals, stakeholders and constraints, then agree a fixed scope, timeline and price before work begins." },
+  { title: "Design & build", art: "build", body: "Work ships in short, reviewable increments, so your team sees progress daily and decisions never wait for a big reveal." },
+  { title: "Handoff & enablement", art: "launch", body: "Documented components, clean files and a walkthrough for your team, so you own the work from the day it launches." },
 ];
 ---
 <section class="process" id="process">
@@ -15,7 +16,7 @@ const steps = [
       <div class="cards">
         {steps.map((s, i) => (
           <div class="card blur-in" style={`--i:${i};--b:.25s`}>
-            <div class="card__img"><img src={s.img} alt="" width="1024" height="768" loading="lazy" style={`--k:${i}`} /></div>
+            <div class="card__img"><ProcessArt kind={s.art as any} /></div>
             <div class="card__text">
               <p class="t-16 card__title"><Fragment set:html={ICON} />{s.title}</p>
               <p class="t-14 card__body">{s.body}</p>
@@ -41,16 +42,8 @@ const steps = [
   .process__in { display: flex; flex-direction: column; align-items: center; gap: 60px; padding: 80px var(--inner); }
   .cards { display: flex; gap: 24px; width: 100%; }
   .card { flex: 1; display: flex; flex-direction: column; gap: 16px; }
-  .card__img { background: var(--surface-2); border-radius: 6px; aspect-ratio: 1.15; display: grid; place-items: center; overflow: hidden; }
+  .card__img { position: relative; background: var(--surface-2); border-radius: 6px; aspect-ratio: 1.15; overflow: hidden; }
   /* each illustration drifts very gently, out of step with its neighbours */
-  /* each illustration has its own slow, gentle loop */
-  .card__img img { width: 92%; height: auto; will-change: transform; }
-  .card:nth-child(1) .card__img img { animation: float 6s ease-in-out infinite; }
-  .card:nth-child(2) .card__img img { animation: sway 7s ease-in-out infinite; }
-  .card:nth-child(3) .card__img img { animation: breathe 6.5s ease-in-out infinite; }
-  @keyframes float { 0%, 100% { transform: translateY(6px); } 50% { transform: translateY(-6px); } }
-  @keyframes sway { 0%, 100% { transform: translate(-5px, 2px) rotate(-.6deg); } 50% { transform: translate(5px, -4px) rotate(.6deg); } }
-  @keyframes breathe { 0%, 100% { transform: scale(.975) translateY(3px); } 50% { transform: scale(1.025) translateY(-3px); } }
   .card__text { display: flex; flex-direction: column; gap: 8px; }
   .card__title { color: var(--blue); display: flex; align-items: center; gap: 6px; }
   .card__body { color: var(--ink-50); }
@@ -65,5 +58,5 @@ const steps = [
     .cards { flex-direction: column; }
     .process__in { padding: 40px var(--inner); gap: 40px; }
   }
-  @media (prefers-reduced-motion: reduce) { .card__img img { animation: none; } .pi { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .pi { opacity: 1; transform: none; } }
 </style>

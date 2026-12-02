@@ -2,12 +2,12 @@
 import SectionHead from "./SectionHead.astro";
 import Button from "./Button.astro";
 import { faqs } from "../data/faqs";
-interface Props { title?: string }
-const { title = "Questions, answered" } = Astro.props;
+interface Props { title?: string; num?: string }
+const { title = "Questions, answered", num = "[07]" } = Astro.props;
 ---
 <section class="faq" id="faqs">
   <div class="rails"><span></span></div>
-  <SectionHead num="[07]" label="FAQs" right="Before you book" title={title} />
+  <SectionHead num={num} label="FAQs" right="Before you book" title={title} />
   <div class="wrap faq__wrap hline">
     <div class="inner faq__in reveal" style="--d:.4s">
       <div class="faq__contact">

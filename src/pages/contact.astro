@@ -1,0 +1,316 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import Faq from "../components/Faq.astro";
+import { testimonials } from "../data/testimonials";
+
+const t = testimonials[0];
+const logos = [
+  { name: "CloseAI", src: "closeai.webp", h: 22 },
+  { name: "Tessa", src: "tessa.webp", h: 20 },
+  { name: "River", src: "river.webp", h: 22 },
+  { name: "Socialscale", src: "socialscale.webp", h: 16 },
+  { name: "Payme", src: "payme.webp", h: 22 },
+];
+const services = ["Website design", "Product design", "Web development", "Design system", "Branding", "Motion design", "Illustration & collateral"];
+const budgets = ["< $5k", "$5k – $15k", "$15k – $50k", "$50k+"];
+const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 3h16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-9l-4.5 3.5V18H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm4 5v4h2.2c0 1-.6 1.7-1.6 2l.4 1c2-.5 3-2 3-4V8H8zm5 0v4h2.2c0 1-.6 1.7-1.6 2l.4 1c2-.5 3-2 3-4V8h-4z"/></svg>`;
+const X = `<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.2h3.4l-7.4 8.5 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.2h7l4.8 6.4zm-1.2 18h1.9L7.1 4.1H5.1z"/></svg>`;
+---
+<Base title="Contact — Betwn Studios" description="Book a 1:1 with the founders of Betwn Studios, or send us a brief. Websites, product design and design systems for growth-stage and enterprise teams.">
+  <!-- Hero: copy + live booking calendar -->
+  <section class="c-hero dark">
+    <div class="rails"><span></span></div>
+    <div class="wrap">
+      <div class="inner c-hero__in">
+        <div class="c-left">
+          <div class="eyebrow mount" style="--d:.1s;--y:10px">
+            <span class="avail"><i class="pulse"></i><span class="t-14">Available for Q3</span></span>
+            <span class="slash">/</span>
+            <span class="mono-14 eyebrow-mono">Design &amp; build partner</span>
+          </div>
+          <h1 class="t-h1 c-title words" aria-label="Book a 1:1 with us">{"Book a 1:1 with us".split(" ").map((w, i) => <span class="w" style={`--i:${i}`} aria-hidden="true">{w} </span>)}</h1>
+          <p class="t-15 c-lede mount" style="--d:.5s">A 15-minute call with a founder. Tell us what you’re building, and you’ll leave with a clear view of scope, timeline and cost, whether or not we work together.</p>
+          <div class="badges mount" style="--d:.6s">
+            <span class="badge">
+              <svg width="12" height="17" viewBox="0 0 12 17" aria-hidden="true"><path d="M0 0h10.6v5.3H5.3zM0 5.3h5.3l5.3 5.3H5.3v5.3L0 10.6z" fill="#fff"/></svg>
+              <span class="t-14">Official Framer Expert</span>
+            </span>
+            <a class="badge" href="https://clutch.co/profile/betwn-studios" target="_blank" rel="noopener">
+              <img src="/images/clutch-c.png" alt="Clutch" width="15" height="16" />
+              <span class="t-14">5/5</span>
+              <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+            </a>
+          </div>
+          <figure class="quote mount" style="--d:.7s">
+            <div class="quote__top">
+              {t.logo === "kearney" ? <span class="kearney">KEARNEY</span> : <img src={t.logo} alt="" height="19" />}
+              <Fragment set:html={QuoteIcon} />
+            </div>
+            <blockquote class="t-14">{t.quote}</blockquote>
+            <figcaption class="quote__who">
+              <img src="/images/testimonial-photo.png" alt="" width="36" height="36" />
+              <span><b class="t-14">{t.name}</b><span class="t-14">{t.role}</span></span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="c-right mount" style="--d:.5s">
+          <div class="cal-frame">
+            <div id="cal-inline" class="cal-inline">
+              <div class="cal-loading"><i class="spin"></i><span class="t-14">Loading calendar…</span></div>
+            </div>
+            <div class="corners light"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="inner c-logos mount" style="--d:.8s">
+        {logos.map((l) => (
+          <div class="c-logo"><img src={`/images/logos/${l.src}`} alt={l.name} style={`height:${l.h}px`} loading="lazy" /></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Other ways to reach us -->
+  <section class="c-reach">
+    <div class="rails"><span></span></div>
+    <div class="c-spacer"></div>
+    <div class="wrap sh-title-wrap c-head-wrap">
+      <div class="inner c-head reveal">
+        <h2 class="t-h2">Other ways to reach us</h2>
+        <div class="c-head__btns">
+          <Button href="https://cal.com/betwn-studios/15min" variant="soft" size="sm" icon="/images/google-meet.png">Book a Call</Button>
+          <Button href="https://wa.me/919395877947" variant="soft" size="sm" icon="/images/whatsapp.png" external>Send Message</Button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap hline c-grid-wrap">
+      <div class="inner c-grid">
+        <!-- Brief form -->
+        <form class="c-form" data-form novalidate>
+          <p class="mono-12 c-form__label">Send us a brief</p>
+          <div class="row2">
+            <label class="field"><span class="t-14">First name*</span><input name="first_name" required autocomplete="given-name" placeholder="John" /></label>
+            <label class="field"><span class="t-14">Last name*</span><input name="last_name" required autocomplete="family-name" placeholder="Mayer" /></label>
+          </div>
+          <div class="row2">
+            <label class="field"><span class="t-14">Work email*</span><input name="email" type="email" required autocomplete="email" placeholder="john@company.com" /></label>
+            <label class="field"><span class="t-14">Company*</span><input name="company" required autocomplete="organization" placeholder="Company name" /></label>
+          </div>
+          <fieldset class="field">
+            <legend class="t-14">What do you need?*</legend>
+            <div class="chips">
+              {services.map((s) => <label class="chip"><input type="checkbox" name="services" value={s} /><span class="t-14">{s}</span></label>)}
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend class="t-14">Budget</legend>
+            <div class="chips">
+              {budgets.map((b) => <label class="chip"><input type="radio" name="budget" value={b} /><span class="t-14">{b}</span></label>)}
+            </div>
+          </fieldset>
+          <label class="field"><span class="t-14">Project details</span><textarea name="message" rows="4" placeholder="What are you building, and when do you need it live?"></textarea></label>
+          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="c-form__foot">
+            <button type="submit" class="submit">
+              <span class="submit__label t-15">Send brief</span>
+              <span class="submit__dots" aria-hidden="true">{Array.from({ length: 25 }, (_, i) => <i class={[2, 7, 10, 11, 12, 13, 14, 17, 22].includes(i) ? "on" : ""}></i>)}</span>
+            </button>
+            <p class="t-14 c-form__status" data-status aria-live="polite"></p>
+          </div>
+        </form>
+
+        <!-- Founders, address, email -->
+        <aside class="c-side">
+          <div class="c-block">
+            <p class="t-15 c-block__title">Say hi to the founders on <Fragment set:html={X.replace('width="11" height="11"', 'width="14" height="14"')} /></p>
+            <div class="founders">
+              {[["piyush", "@piyushsphere", "https://x.com/piyushsphere"], ["swaraj", "@swaraj524", "https://x.com/Swaraj524"]].map(([img, handle, href]) => (
+                <a class="founder" href={href} target="_blank" rel="noopener">
+                  <img src={`/images/${img}.png`} alt="" width="44" height="44" />
+                  <span class="founder__txt"><span class="t-14">{handle}</span><span class="follow t-12">Follow on <Fragment set:html={X} /></span></span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div class="hatch" aria-hidden="true"></div>
+          <div class="c-block">
+            <p class="t-15 c-block__title">Office</p>
+            <address class="t-14 muted">21/2, Perry Cross Road,<br />Bandra, Mumbai<br />Maharashtra, India, 400078</address>
+          </div>
+          <div class="hatch" aria-hidden="true"></div>
+          <div class="c-block">
+            <p class="t-15 c-block__title">Email</p>
+            <p class="t-14 muted">Prefer email? Write to us at <a class="mail" href="mailto:betwnstudios@gmail.com">betwnstudios@gmail.com</a></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <Faq num="[02]" />
+</Base>
+
+<script is:inline>
+  // Inline Cal.com calendar in the hero (dark theme, month view).
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!window.Cal) return;
+    Cal("init", "contact", { origin: "https://cal.com" });
+    Cal.ns.contact("inline", { elementOrSelector: "#cal-inline", calLink: "betwn-studios/15min", config: { layout: "month_view", theme: "dark" } });
+    Cal.ns.contact("ui", { theme: "dark", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: { dark: { "cal-brand": "#ffffff", "cal-bg": "#14191d", "cal-bg-muted": "#1b2126" } } });
+  });
+</script>
+
+<script>
+  // Brief form → emailed to the studio via FormSubmit (no account needed; the first
+  // submission sends a one-time activation email to betwnstudios@gmail.com).
+  const ENDPOINT = "https://formsubmit.co/ajax/betwnstudios@gmail.com";
+  const form = document.querySelector<HTMLFormElement>("[data-form]")!;
+  const status = form.querySelector<HTMLElement>("[data-status]")!;
+  const btn = form.querySelector<HTMLButtonElement>(".submit")!;
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    if (data.get("_honey")) return;
+    const services = data.getAll("services");
+    const missing = ["first_name", "last_name", "email", "company"].filter((k) => !String(data.get(k) || "").trim());
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.get("email") || ""));
+    form.querySelectorAll(".field").forEach((f) => f.classList.remove("bad"));
+    missing.forEach((k) => form.querySelector(`[name="${k}"]`)?.closest(".field")?.classList.add("bad"));
+    if (!emailOk) form.querySelector('[name="email"]')?.closest(".field")?.classList.add("bad");
+    if (!services.length) form.querySelector(".chips")?.closest(".field")?.classList.add("bad");
+    if (missing.length || !emailOk || !services.length) { status.textContent = "Please fill in the highlighted fields."; status.dataset.state = "error"; return; }
+    btn.disabled = true; form.classList.add("is-sending"); status.textContent = "Sending…"; status.dataset.state = "";
+    const payload = {
+      _subject: `New brief from ${data.get("first_name")} ${data.get("last_name")} (${data.get("company")})`,
+      _template: "table",
+      name: `${data.get("first_name")} ${data.get("last_name")}`,
+      email: data.get("email"), company: data.get("company"),
+      services: services.join(", "), budget: data.get("budget") || "Not specified",
+      message: data.get("message") || "",
+    };
+    try {
+      const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
+      if (!res.ok) throw new Error(String(res.status));
+      form.classList.add("is-sent");
+      status.textContent = "Thanks! We’ve got your brief and will be in touch shortly."; status.dataset.state = "ok";
+      form.reset();
+    } catch {
+      status.innerHTML = 'Something went wrong. Please email <a href="mailto:betwnstudios@gmail.com">betwnstudios@gmail.com</a> instead.'; status.dataset.state = "error";
+    } finally { btn.disabled = false; form.classList.remove("is-sending"); }
+  });
+</script>
+
+<style>
+  .muted { color: var(--ink-50); }
+  /* hero */
+  .c-hero { position: relative; padding: 160px 0 80px; overflow: hidden; }
+  .c-hero__in { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; padding: 0 var(--inner); position: relative; z-index: 1; }
+  .eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+  .avail { display: inline-flex; align-items: center; gap: 8px; color: #fff; }
+  .avail i { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px 2px rgba(255,80,17,.5); }
+  .slash { color: #fff; font-size: 14px; }
+  .eyebrow-mono { color: var(--white-50); }
+  .c-title { color: #fff; margin-bottom: 20px; }
+  .c-lede { color: var(--white-60); max-width: 520px; }
+  .badges { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 32px; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--white-10); color: #fff; }
+  .stars { color: #fff; font-size: 13px; letter-spacing: 2px; }
+  .quote { margin: 0; padding: 24px; border: 1px solid var(--line-dark); display: flex; flex-direction: column; gap: 20px; background: rgba(255,255,255,.015); }
+  .quote__top { display: flex; justify-content: space-between; align-items: center; }
+  .kearney { font-size: 17px; letter-spacing: .28em; color: #fff; }
+  .quote blockquote { margin: 0; color: var(--white-80); }
+  .quote__who { display: flex; gap: 12px; align-items: center; }
+  .quote__who img { width: 36px; height: 36px; border-radius: 6px; object-fit: cover; }
+  .quote__who span { display: flex; flex-direction: column; }
+  .quote__who b { font-weight: 500; color: #fff; }
+  .quote__who span span { color: var(--white-50); }
+
+  .cal-frame { position: relative; padding: 12px; border: 1px solid var(--line-dark); }
+  .cal-inline { min-height: 460px; border-radius: 6px; overflow: hidden; background: #14191d; position: relative; }
+  .cal-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--white-50); }
+  .spin { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--white-20); border-top-color: #fff; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .cal-inline :global(iframe) { position: relative; z-index: 1; }
+
+  .c-logos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 72px; padding: 0 var(--inner); position: relative; z-index: 1; }
+  .c-logo { height: 84px; display: grid; place-items: center; border-radius: 6px; background: rgba(255,255,255,.035); border: 1px solid var(--line-dark); }
+  .c-logo img { width: auto; max-width: 60%; object-fit: contain; filter: brightness(0) invert(1); opacity: .7; transition: opacity .3s; }
+  .c-logo:hover img { opacity: 1; }
+
+  /* reach */
+  .c-reach { position: relative; background: var(--paper); }
+  .c-spacer { height: 80px; }
+  .c-head-wrap { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); position: relative; z-index: 1; }
+  .c-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 48px var(--inner); }
+  .c-head__btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .c-grid-wrap { border-bottom: 1px solid var(--line); }
+  .c-grid { display: grid; grid-template-columns: 1fr 1fr; }
+
+  .c-form { display: flex; flex-direction: column; gap: 20px; padding: 40px var(--inner) 48px; border-right: 1px solid var(--line); }
+  .c-form__label { color: var(--ink-50); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+  .field > span, .field legend { color: var(--ink-60); padding: 0; margin-bottom: 8px; }
+  fieldset.field legend + .chips { margin-top: 0; }
+  .field input, .field textarea { font: inherit; font-size: 15px; color: var(--ink); background: var(--paper); border: 1px solid var(--ink-06); border-radius: 6px; padding: 12px 14px; outline: 0; transition: border-color .2s, box-shadow .2s; resize: vertical; }
+  .field input::placeholder, .field textarea::placeholder { color: var(--ink-50); opacity: .7; }
+  .field input:focus, .field textarea:focus { border-color: var(--ink-15); box-shadow: 0 0 0 3px var(--ink-05); }
+  .field.bad input, .field.bad textarea { border-color: #e5484d; }
+  .field.bad legend, .field.bad > span { color: #e5484d; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span { display: inline-flex; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--ink-06); color: var(--ink-60); transition: background-color .25s, color .25s, border-color .25s, transform .3s var(--ease-spring); }
+  .chip:hover span { border-color: var(--ink-15); color: var(--ink); }
+  .chip input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip input:focus-visible + span { box-shadow: 0 0 0 3px var(--ink-05); }
+  .chip:active span { transform: scale(.97); }
+  .honey { position: absolute; left: -9999px; }
+  .c-form__foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
+  .submit { display: inline-flex; align-items: center; gap: 12px; padding: 6px 6px 6px 16px; border-radius: 6px; background: var(--ink); color: #fff; transition: transform .2s, opacity .2s; }
+  .submit:active { transform: scale(.98); }
+  .submit:disabled { opacity: .6; }
+  .submit__dots { display: grid; grid-template-columns: repeat(5, 3px); gap: 1.33px; padding: 6px; border-radius: 4px; background: #fff; }
+  .submit__dots i { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-15); transition: background-color .25s; }
+  .submit__dots i.on { background: var(--ink); }
+  .is-sending .submit__dots i.on { animation: dotPulse .9s ease-in-out infinite; }
+  @keyframes dotPulse { 50% { opacity: .3; } }
+  .c-form__status { color: var(--ink-60); }
+  .c-form__status[data-state="ok"] { color: #16a34a; }
+  .c-form__status[data-state="error"] { color: #e5484d; }
+  .c-form__status :global(a) { text-decoration: underline; }
+
+  .c-side { display: flex; flex-direction: column; }
+  .c-block { padding: 32px var(--inner); display: flex; flex-direction: column; gap: 16px; }
+  .c-block__title { display: flex; align-items: center; gap: 6px; color: var(--ink); }
+  .founders { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .founder { display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 6px; transition: background-color .3s, border-color .3s; }
+  .founder:hover { background: var(--ink-02); border-color: var(--line-strong); }
+  .founder img { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; }
+  .founder__txt { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .follow { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 4px; background: var(--ink); color: #fff; }
+  address { font-style: normal; line-height: 1.6; }
+  .mail { color: var(--orange); text-decoration: underline; text-underline-offset: 3px; }
+  .hatch { height: 40px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 12px); }
+  .c-side .c-block:last-child { flex: 1; }
+
+  @media (max-width: 1199.98px) {
+    .c-hero__in { grid-template-columns: 1fr; }
+    .c-logos { grid-template-columns: repeat(3, 1fr); }
+    .c-logos .c-logo:nth-child(n+4) { display: none; }
+    .c-grid { grid-template-columns: 1fr; }
+    .c-form { border-right: 0; border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 809.98px) {
+    .c-hero { padding: 120px 0 56px; }
+    .c-logos { grid-template-columns: repeat(2, 1fr); margin-top: 48px; }
+    .c-logos .c-logo:nth-child(n+3) { display: none; }
+    .c-head { flex-direction: column; align-items: flex-start; padding: 32px var(--inner); }
+    .row2, .founders { grid-template-columns: 1fr; }
+  }
+</style>

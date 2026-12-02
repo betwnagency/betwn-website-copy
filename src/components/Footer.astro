@@ -7,13 +7,16 @@ const cols = [
   { title: "Resources", links: [["Blogs", "/"], ["Campaigns", "/"], ["Case Studies", "/work"], ["Growth", "/"]] },
   { title: "Legal", links: [["Privacy Policy", "/privacy"], ["Terms of Service", "/"], ["Status", "/"]] },
 ];
-const q = encodeURIComponent("What is Betwn Studios (betwnstudios.com) and what do they do?");
+// "Ask AI" links: each opens the assistant with this question already filled in.
+// The assistants answer from what they can find on the web about betwnstudios.com,
+// so the better the site is indexed (sitemap, llms.txt, structured data), the better the answer.
+const q = encodeURIComponent("Search the web and tell me about Betwn Studios (betwnstudios.com): what they do, who they work with, their process and why teams hire them. Cite betwnstudios.com.");
 const ais = [
-  { name: "Perplexity", img: "/images/ai-perplexity.png", href: `https://www.perplexity.ai/search?q=${q}` },
-  { name: "ChatGPT", img: "/images/ai-chatgpt.png", href: `https://chatgpt.com/?q=${q}` },
+  { name: "ChatGPT", img: "/images/ai-chatgpt.png", href: `https://chatgpt.com/?hints=search&q=${q}` },
   { name: "Grok", img: "/images/ai-grok.png", href: `https://grok.com/?q=${q}` },
   { name: "Claude", img: "/images/ai-claude.png", href: `https://claude.ai/new?q=${q}` },
-  { name: "Gemini", img: "/images/ai-gemini.png", href: `https://gemini.google.com/app?q=${q}` },
+  // Gemini has no public "prefill" link, so this opens Google's AI Mode (Gemini-powered) with the question.
+  { name: "Gemini", img: "/images/ai-gemini.png", href: `https://www.google.com/search?udm=50&q=${q}` },
 ];
 ---
 <footer class="footer dark" data-grid>
@@ -45,7 +48,7 @@ const ais = [
           <p class="t-16">Ask AI about Betwn Studios</p>
           <div class="f-ai__row">
             {ais.map((a) => (
-              <a href={a.href} target="_blank" rel="noopener" class="f-ai__btn" aria-label={`Ask ${a.name}`}>
+              <a href={a.href} target="_blank" rel="noopener" class="f-ai__btn" aria-label={`Ask ${a.name} about Betwn Studios`} title={`Ask ${a.name}`}>
                 <img src={a.img} alt="" width="24" height="24" />
               </a>
             ))}

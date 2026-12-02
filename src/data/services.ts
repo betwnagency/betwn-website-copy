@@ -29,7 +29,7 @@ export const services: Service[] = [
   },
   {
     tab: "Illustrations & Collateral", heading: "Illustrations in",
-    tools: [],
+    tools: [{ name: "Figma" }],
     body: "Custom illustrations, product visuals, pitch decks and social assets that keep your brand consistent everywhere it shows up.",
     price: "$2,500", image: "/images/process-meeting.png",
   },

@@ -28,6 +28,20 @@ const {
       // Marks JS as on before the page paints (used by the scroll animations).
       document.documentElement.classList.add("js");
     </script>
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      name: "Betwn Studios",
+      url: "https://betwnstudios.com",
+      logo: "https://betwnstudios.com/favicon.svg",
+      description: "Founder-led design and build partner for growth-stage and enterprise teams: websites, product design and design systems.",
+      email: "betwnstudios@gmail.com",
+      address: { "@type": "PostalAddress", streetAddress: "21/2, Perry Cross Road, Bandra", addressLocality: "Mumbai", addressRegion: "Maharashtra", postalCode: "400078", addressCountry: "IN" },
+      founder: [{ "@type": "Person", name: "Piyush", sameAs: "https://x.com/piyushsphere" }, { "@type": "Person", name: "Swaraj", sameAs: "https://x.com/Swaraj524" }],
+      sameAs: ["https://clutch.co/profile/betwn-studios"],
+    })} />
   </head>
   <body>
     <Nav />
