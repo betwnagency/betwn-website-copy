@@ -1,9 +1,10 @@
 ---
 import SectionHead from "./SectionHead.astro";
 import Button from "./Button.astro";
-import { faqs } from "../data/faqs";
-interface Props { title?: string; num?: string }
-const { title = "Questions, answered", num = "[07]" } = Astro.props;
+import { faqs as defaultFaqs } from "../data/faqs";
+interface Props { title?: string; num?: string; items?: { q: string; a: string[] }[] }
+const { title = "Questions, answered", num = "[07]", items = defaultFaqs } = Astro.props;
+const faqs = items;
 ---
 <section class="faq" id="faqs">
   <div class="rails"><span></span></div>
