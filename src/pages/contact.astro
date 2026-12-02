@@ -57,7 +57,7 @@ const X = `<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><p
 
         <div class="c-right mount" style="--d:.5s">
           <div class="cal-frame">
-            <div id="cal-inline" class="cal-inline">
+            <div id="cal-inline" class="cal-inline" data-lenis-prevent>
               <div class="cal-loading"><i class="spin"></i><span class="t-14">Loading calendar…</span></div>
             </div>
             <div class="corners light"><i></i><i></i><i></i><i></i></div>
@@ -231,7 +231,8 @@ const X = `<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><p
   .quote__who span span { color: var(--white-50); }
 
   .cal-frame { position: relative; padding: 12px; border: 1px solid var(--line-dark); }
-  .cal-inline { min-height: 460px; border-radius: 6px; overflow: hidden; background: #14191d; position: relative; }
+  /* the calendar grows when a day is picked (time slots appear below), so it scrolls inside a fixed frame */
+  .cal-inline { height: 560px; border-radius: 6px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; background: #14191d; position: relative; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent; }
   .cal-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--white-50); }
   .spin { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--white-20); border-top-color: #fff; animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
