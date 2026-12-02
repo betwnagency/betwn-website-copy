@@ -37,7 +37,7 @@ const count = (t: string) => caseStudies.filter((c) => c.tags.includes(t as any)
             <label class="search" data-searchbox>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
               <input type="search" placeholder="Search work…" aria-label="Search case studies" data-search />
-              <button type="button" class="kbd" data-open-palette aria-label="Open command palette"><kbd>⌘</kbd><kbd>K</kbd></button>
+              <button type="button" class="kbd" data-open-palette aria-label="Open command palette"><kbd>⌘K</kbd></button>
             </label>
             <p class="mono-12 w-side__label">Filter by discipline</p>
             <div class="filters" role="tablist" aria-label="Filter case studies" aria-orientation="vertical">
@@ -74,9 +74,10 @@ const count = (t: string) => caseStudies.filter((c) => c.tags.includes(t as any)
       <ul class="pal__list" role="listbox" data-pal-list>
         {caseStudies.map((c) => (
           <li role="option" data-pal-item data-href={`/work/${c.slug}`} data-search={`${c.client} ${c.industry} ${c.title}`.toLowerCase()}>
+            <span class="pal__logo" aria-hidden="true">{c.client.charAt(0)}</span>
             <span class="pal__client t-14">{c.client}</span>
-            <span class="pal__title t-14">{c.title}</span>
-            <span class="mono-10 pal__ind">{c.industry}</span>
+            <span class="pal__title">{c.title}</span>
+            <span class="t-12 pal__chip">{c.industry}</span>
           </li>
         ))}
       </ul>
@@ -169,7 +170,7 @@ const count = (t: string) => caseStudies.filter((c) => c.tags.includes(t as any)
   .avail i { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px 2px rgba(255,80,17,.5); }
 
   .w-list { position: relative; background: var(--paper); }
-  .w-body-wrap { border-bottom: 1px solid var(--line); }
+  .w-body-wrap { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .w-body { display: grid; grid-template-columns: 280px 1fr; }
   .w-side { border-right: 1px solid var(--line); }
   .w-side__in { position: sticky; top: 73px; display: flex; flex-direction: column; }
@@ -179,7 +180,7 @@ const count = (t: string) => caseStudies.filter((c) => c.tags.includes(t as any)
   .search input::placeholder { color: var(--ink-50); }
   .search input::-webkit-search-cancel-button { display: none; }
   .kbd { display: inline-flex; gap: 3px; }
-  .kbd kbd, .pal kbd { font: 500 11px/1 var(--font-display); border: 1px solid var(--ink-15); border-radius: 4px; padding: 3px 5px; color: var(--ink-50); background: var(--paper); }
+  .kbd kbd, .pal kbd { font: 500 11px/1 var(--font-display); letter-spacing: .04em; border: 1px solid var(--ink-15); border-radius: 4px; padding: 3px 5px; color: var(--ink-50); background: var(--paper); }
   .kbd:hover kbd { color: var(--ink); border-color: var(--ink-50); }
   .w-side__label { color: var(--ink-50); padding: 24px 16px 12px; }
   .filters { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
@@ -208,12 +209,15 @@ const count = (t: string) => caseStudies.filter((c) => c.tags.includes(t as any)
   .pal__search input { flex: 1; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: var(--ink); min-height: 58px; }
   .pal__label { color: var(--ink-50); padding: 12px 16px 6px; }
   .pal__list { list-style: none; margin: 0; padding: 0 8px 8px; max-height: 50vh; overflow-y: auto; }
-  .pal__list li { display: grid; grid-template-columns: 120px 1fr auto; gap: 12px; align-items: center; padding: 10px; border-radius: 6px; cursor: pointer; }
+  .pal__list li { display: grid; grid-template-columns: 28px 110px 1fr auto; gap: 12px; align-items: center; padding: 8px 10px; border-radius: 6px; cursor: pointer; }
   .pal__list li[hidden] { display: none; }
   .pal__list li.is-sel { background: var(--ink-05); }
   .pal__client { color: var(--ink); }
-  .pal__title { color: var(--ink-50); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pal__ind { color: var(--ink-50); }
+  .pal__title { color: var(--ink-50); font-size: 13px; font-weight: 400; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pal__logo { width: 28px; height: 28px; border-radius: 6px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--ink-06); display: grid; place-items: center; font-size: 13px; font-weight: 600; color: var(--ink-50); }
+  .pal__list li.is-sel .pal__logo { background: var(--paper); }
+  .pal__chip { padding: 4px 8px; border-radius: 6px; background: var(--surface); color: var(--ink-60); white-space: nowrap; }
+  .pal__list li.is-sel .pal__chip { background: var(--paper); }
   .pal__empty { padding: 16px; color: var(--ink-50); }
   .pal__foot { display: flex; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--line); color: var(--ink-50); }
   .pal__foot kbd { margin-right: 2px; }
@@ -243,7 +247,7 @@ const count = (t: string) => caseStudies.filter((c) => c.tags.includes(t as any)
     .filter { flex: none; }
     .w-grid { grid-template-columns: 1fr; }
     .w-grid > :global(.mcard.odd) { border-right: 0; }
-    .pal__list li { grid-template-columns: 1fr; gap: 2px; }
-    .pal__ind { display: none; }
+    .pal__list li { grid-template-columns: 28px 1fr; }
+    .pal__title, .pal__chip { display: none; }
   }
 </style>
