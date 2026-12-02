@@ -1,48 +1,52 @@
 ---
 import SectionHead from "../SectionHead.astro";
 import Button from "../Button.astro";
-const tabs = ["Web design", "Product Design", "Web Development", "Illustrations & Collateral", "Motion Design"];
-// Each tab has its own panel. They all show the same placeholder content on the Framer site today.
-const panels = tabs.map(() => ({
-  heading: "Website Design in",
-  tool: "Figma",
-  body: "The goal was to build a website that establishes trust in the private equity market and clearly communicates Tractorbeam’s end-to-end AI expertise.",
-  price: "$2,000",
-  image: "/images/case-enroute.webp",
-}));
+import { services } from "../../data/services";
+const FIGMA = `<svg class="tool__svg" viewBox="0 0 38 57" aria-hidden="true"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>`;
 ---
-<section class="svc" id="services">
+<section class="svc" id="services" data-grid>
   <div class="rails"><span></span></div>
-  <SectionHead title="Helping Companies Scale" />
+  <SectionHead num="[06]" label="Services" right="Capabilities" title="One partner for brand, web and product" />
   <div class="svc__tabs-wrap" data-tabs>
-    <div class="svc__tabs" role="tablist">
-      {tabs.map((t, i) => (
-        <button role="tab" class:list={["t-15 svc__tab", { "is-active": i === 0 }]} aria-selected={i === 0 ? "true" : "false"} data-tab={i}>{t}</button>
+    <div class="wrap hline"><div class="inner svc__tabs" role="tablist">
+      {services.map((s, i) => (
+        <button role="tab" class:list={["t-15 svc__tab", { "is-active": i === 0 }]} aria-selected={i === 0 ? "true" : "false"} data-tab={i}>{s.tab}</button>
       ))}
-    </div>
-    {panels.map((p, i) => (
-      <div class="wrap svc__panel-wrap" role="tabpanel" data-panel={i} hidden={i !== 0}>
-        <div class="inner svc__panel">
-          <div class="svc__left">
-            <div class="svc__top">
-              <h3 class="t-h6 svc__heading">{p.heading} <span class="svc__tool"><svg class="figma-color" viewBox="0 0 38 57" aria-hidden="true"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>{p.tool}</span></h3>
-              <p class="t-15 muted">{p.body}</p>
-            </div>
-            <div class="svc__bottom">
-              <div>
-                <p class="t-16 muted">Starts from</p>
-                <p class="t-price">{p.price}</p>
+      <span class="svc__indicator" aria-hidden="true"></span>
+    </div></div>
+    <div class="wrap hline">
+      <div class="inner svc__stage">
+        {services.map((s, i) => (
+          <div class:list={["svc__panel", { "is-active": i === 0 }]} role="tabpanel" data-panel={i} aria-hidden={i === 0 ? "false" : "true"}>
+            <div class="svc__left">
+              <div class="svc__top">
+                <h3 class="t-h6 svc__heading">
+                  <span class="svc__word">{s.heading}</span>
+                  {s.tools.map((t, k) => (
+                    <span class="tool" style={`--k:${k}`}>
+                      {t.name === "Figma" ? <Fragment set:html={FIGMA} /> : t.icon && <img src={t.icon} alt="" width="22" height="22" />}
+                      {t.name}{k < s.tools.length - 1 ? "," : ""}
+                    </span>
+                  ))}
+                </h3>
+                <p class="t-15 muted">{s.body}</p>
               </div>
-              <div class="svc__btns">
-                <Button variant="chat-dark" size="sm">Let’s chat?</Button>
-                <Button href="https://wa.me/919395877947" variant="soft" size="sm" icon="/images/whatsapp.png" external>Send Message</Button>
+              <div class="svc__bottom">
+                <div>
+                  <p class="t-16 muted">Starts from</p>
+                  <p class="t-price">{s.price}</p>
+                </div>
+                <div class="svc__btns">
+                  <Button variant="chat-dark" size="sm">Let’s chat?</Button>
+                  <Button href="https://wa.me/919395877947" variant="soft" size="sm" icon="/images/whatsapp.png" external>Send Message</Button>
+                </div>
               </div>
             </div>
+            <div class="svc__right"><img src={s.image} alt="" loading="lazy" /></div>
           </div>
-          <div class="svc__right"><img src={p.image} alt="" width="1024" height="768" loading="lazy" /></div>
-        </div>
+        ))}
       </div>
-    ))}
+    </div>
   </div>
 </section>
 
@@ -50,40 +54,58 @@ const panels = tabs.map(() => ({
   document.querySelectorAll<HTMLElement>("[data-tabs]").forEach((root) => {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-tab]")];
     const panels = [...root.querySelectorAll<HTMLElement>("[data-panel]")];
-    tabs.forEach((t, i) => t.addEventListener("click", () => {
+    const bar = root.querySelector<HTMLElement>(".svc__indicator");
+    const moveBar = (t: HTMLElement) => { if (bar) { bar.style.width = t.offsetWidth + "px"; bar.style.transform = `translateX(${t.offsetLeft}px)`; } };
+    const select = (i: number) => {
       tabs.forEach((x, k) => { x.classList.toggle("is-active", k === i); x.setAttribute("aria-selected", String(k === i)); });
-      panels.forEach((p, k) => (p.hidden = k !== i));
-    }));
+      panels.forEach((p, k) => { p.classList.toggle("is-active", k === i); p.setAttribute("aria-hidden", String(k !== i)); });
+      moveBar(tabs[i]);
+    };
+    tabs.forEach((t, i) => t.addEventListener("click", () => select(i)));
+    addEventListener("resize", () => moveBar(tabs.find((t) => t.classList.contains("is-active")) || tabs[0]));
+    requestAnimationFrame(() => moveBar(tabs[0]));
   });
 </script>
 
 <style>
-  .svc { position: relative; background: #fff; padding: 80px 0; }
+  .svc { position: relative; background: var(--paper); padding: 80px 0; }
   .svc__tabs-wrap { position: relative; z-index: 1; }
-  .svc__tabs { display: flex; max-width: var(--content-max); margin: 0 auto; border-bottom: 1px solid var(--line); }
-  .svc__tabs-wrap > .svc__tabs { width: calc(100% - 2 * var(--gutter)); }
-  .svc__tab {
-    flex: 1; padding: 16px 8px; text-align: center; color: var(--ink);
-    border-right: 1px solid var(--line); position: relative;
-  }
-  .svc__tab:last-child { border-right: 0; }
-  .svc__tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--blue); transform: scaleX(0); transition: transform .3s; }
-  .svc__tab.is-active::after { transform: scaleX(1); }
-  .svc__panel-wrap { border-bottom: 1px solid var(--line); }
-  .svc__panel { display: flex; gap: 48px; padding: 48px var(--inner); }
+  .svc__tabs { display: flex; position: relative; }
+  .svc__tab { flex: 1; padding: 16px 8px; text-align: center; color: var(--ink-50); border-right: 1px solid var(--line); transition: color .3s, background-color .3s; }
+  .svc__tab:last-of-type { border-right: 0; }
+  .svc__tab:hover { color: var(--ink); background: var(--ink-02); }
+  .svc__tab.is-active { color: var(--ink); }
+  .svc__indicator { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--blue); transition: transform .6s var(--ease-spring), width .6s var(--ease-spring); }
+
+  .svc__stage { display: grid; }
+  .svc__panel { grid-area: 1 / 1; display: flex; gap: 48px; padding: 48px var(--inner);
+    opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
+  .svc__panel.is-active { opacity: 1; visibility: visible; transition: opacity .5s ease, visibility 0s; }
   .svc__left { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 80px; padding: 32px 0; }
   .svc__top { display: flex; flex-direction: column; gap: 16px; max-width: 600px; }
-  .svc__heading { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .svc__tool { display: inline-flex; align-items: center; gap: 4px; }
-  .figma-color { width: 16px; height: 24px; object-fit: contain; }
+  .svc__heading { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tool { display: inline-flex; align-items: center; gap: 6px; }
+  .tool img, .tool :global(.tool__svg) { width: 20px; height: 22px; object-fit: contain; border-radius: 5px; }
   .muted { color: var(--ink-50); }
   .svc__bottom { display: flex; flex-direction: column; gap: 16px; }
   .svc__btns { display: flex; gap: 8px; flex-wrap: wrap; }
   .svc__right { flex: 1; aspect-ratio: 1.15556; background: var(--surface); border-radius: 12px; display: grid; place-items: center; overflow: hidden; }
-  .svc__right img { width: 88%; height: 88%; object-fit: contain; mix-blend-mode: multiply; }
+  .svc__right img { width: 86%; height: 86%; object-fit: contain; }
+
+  /* panel content animates in piece by piece when its tab is selected */
+  .svc__panel .svc__word, .svc__panel .tool, .svc__panel .muted, .svc__panel .t-price, .svc__panel .svc__btns, .svc__panel .svc__right img {
+    opacity: 0; transform: translateY(14px); filter: blur(6px);
+    transition: opacity .5s ease, transform .8s var(--ease-spring), filter .6s ease;
+  }
+  .svc__panel.is-active .svc__word { opacity: 1; transform: none; filter: none; transition-delay: .05s; }
+  .svc__panel.is-active .tool { opacity: 1; transform: none; filter: none; transition-delay: calc(.12s + var(--k) * .06s); }
+  .svc__panel.is-active .muted, .svc__panel.is-active .t-price { opacity: 1; transform: none; filter: none; transition-delay: .2s; }
+  .svc__panel.is-active .svc__btns { opacity: 1; transform: none; filter: none; transition-delay: .28s; }
+  .svc__panel .svc__right img { transform: scale(.96) translateY(14px); }
+  .svc__panel.is-active .svc__right img { opacity: 1; transform: none; filter: none; transition-delay: .1s; }
 
   @media (max-width: 1199.98px) {
-    .svc__tabs { overflow-x: auto; }
+    .svc__tabs { overflow-x: auto; scrollbar-width: none; }
     .svc__tab { flex: none; padding: 16px 20px; }
     .svc__panel { flex-direction: column; }
   }

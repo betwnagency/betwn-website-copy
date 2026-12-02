@@ -30,6 +30,10 @@ const links = [
       <a class="nav__figma" href="/work" aria-label="Our design work">
         <svg width="14" height="20" viewBox="0 0 38 57" aria-hidden="true"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>
       </a>
+      <button class="nav__theme" type="button" aria-label="Switch to dark theme" data-theme-toggle>
+        <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.1A8.5 8.5 0 1 1 9.9 3.5a6.6 6.6 0 0 0 10.6 10.6z"/></svg>
+        <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+      </button>
       <a class="nav__cta" href="https://cal.com/betwn-studios/15min" data-cal-link="betwn-studios/15min" data-cal-config='{"layout":"month_view"}'>
         <img src="/images/google-meet.png" alt="" width="20" height="20" />
         <span>Let's chat?</span>
@@ -47,6 +51,24 @@ const links = [
 </header>
 
 <script>
+  // Light / dark theme switch. The choice is remembered in this browser.
+  document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]").forEach((btn) => {
+    const label = () => btn.setAttribute("aria-label", document.documentElement.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    label();
+    btn.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      const apply = () => { document.documentElement.dataset.theme = next; label(); };
+      const vt = (document as any).startViewTransition;
+      if (vt && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const r = btn.getBoundingClientRect();
+        document.documentElement.style.setProperty("--vt-x", r.left + r.width / 2 + "px");
+        document.documentElement.style.setProperty("--vt-y", r.top + r.height / 2 + "px");
+        vt.call(document, apply);
+      } else apply();
+      try { localStorage.setItem("betwn-theme", next); } catch (e) {}
+    });
+  });
+
   const nav = document.getElementById("nav");
   const burger = nav?.querySelector<HTMLButtonElement>(".nav__burger");
   const menu = document.getElementById("mobile-menu");
@@ -92,6 +114,16 @@ const links = [
     background: var(--white-10); border: 1px solid var(--white-10);
     display: grid; place-items: center;
   }
+  .nav__theme {
+    width: 40px; height: 40px; border-radius: 6px; position: relative; overflow: hidden;
+    background: var(--white-10); border: 1px solid var(--white-10); color: #fff;
+    display: grid; place-items: center; transition: background-color .2s;
+  }
+  .nav__theme:hover { background: var(--white-20); }
+  .nav__theme svg { grid-area: 1 / 1; transition: transform .6s var(--ease-spring), opacity .4s; }
+  .i-sun { transform: translateY(24px) rotate(-90deg); opacity: 0; }
+  :global(html[data-theme="dark"]) .i-moon { transform: translateY(-24px) rotate(90deg); opacity: 0; }
+  :global(html[data-theme="dark"]) .i-sun { transform: none; opacity: 1; }
   .nav__cta {
     height: 40px; padding: 0 12px; border-radius: 6px;
     display: inline-flex; align-items: center; gap: 8px;
@@ -112,6 +144,7 @@ const links = [
 
   @media (max-width: 1199.98px) {
     .nav__links, .nav__figma, .nav__cta { display: none; }
+    .nav__theme { order: -1; }
     .nav__burger { display: block; }
   }
 </style>

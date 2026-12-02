@@ -16,14 +16,14 @@ const ais = [
   { name: "Gemini", img: "/images/ai-gemini.png", href: `https://gemini.google.com/app?q=${q}` },
 ];
 ---
-<footer class="footer dark">
+<footer class="footer dark" data-grid>
   <div class="rails"><span></span></div>
   <div class="wrap">
     <div class="inner">
       <div class="f-top">
         <div class="f-brand">
           <LogoMark size={32} />
-          <p class="t-14 f-tagline">Websites and Product built to convert, scale, and stay fast</p>
+          <p class="t-14 f-tagline">Websites, products and design systems for teams that ship at scale.</p>
           <Button variant="chat-light" size="sm">Let’s chat?</Button>
         </div>
         <div class="f-cols">
@@ -35,7 +35,11 @@ const ais = [
           ))}
         </div>
       </div>
+    </div>
+  </div>
 
+  <div class="wrap f-band hline">
+    <div class="inner">
       <div class="f-mid">
         <div class="f-ai">
           <p class="t-16">Ask AI about Betwn Studios</p>
@@ -56,6 +60,11 @@ const ais = [
           <a class="t-15 f-clutch__link" href="https://clutch.co/profile/betwn-studios" target="_blank" rel="noopener">Read all reviews</a>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="inner">
 
       <div class="f-bottom">
         <p class="t-12">© 2026 Betwn - All Rights Reserved</p>
@@ -67,7 +76,7 @@ const ais = [
       </div>
     </div>
   </div>
-  <div class="f-lines" aria-hidden="true"></div>
+  <div class="wrap f-band f-band--last hline" aria-hidden="true"><div class="inner f-lines"></div></div>
 </footer>
 
 <style>
@@ -82,12 +91,10 @@ const ais = [
   .f-col a { color: var(--white); transition: opacity .2s; }
   .f-col a:hover { opacity: .7; }
 
-  .f-mid {
-    display: flex; justify-content: space-between; align-items: center; gap: 32px;
-    padding: 50px var(--inner); margin: 0 calc(-1 * var(--inner));
-    border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark);
-  }
-  .f-mid > * { padding: 0 var(--inner); }
+  /* full-width horizontal bands; their content lines up with the rails */
+  .f-band { border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); position: relative; z-index: 1; }
+  .f-band--last { border-bottom: 0; }
+  .f-mid { display: flex; justify-content: space-between; align-items: center; gap: 32px; padding: 50px var(--inner); }
   .f-ai { display: flex; flex-direction: column; gap: 16px; }
   .f-ai__row { display: flex; gap: 16px; }
   .f-ai__btn {
@@ -110,9 +117,11 @@ const ais = [
   .f-social a { color: #fff; opacity: .9; transition: opacity .2s; }
   .f-social a:hover { opacity: .6; }
 
+  /* vertical hatch inside the rails: starts and ends exactly on the rail lines */
   .f-lines {
-    height: 80px; border-top: 1px solid var(--line-dark);
-    background: repeating-linear-gradient(90deg, transparent 0 25px, var(--line-dark) 25px 26px);
+    height: 80px;
+    background: repeating-linear-gradient(90deg, var(--line-dark) 0 1px, transparent 1px 24px);
+    background-position: -1px 0;
   }
 
   @media (max-width: 809.98px) {

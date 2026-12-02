@@ -1,16 +1,20 @@
 ---
 import SectionHead from "../SectionHead.astro";
-const points = Array.from({ length: 6 }, () => ({
-  strong: "Slow execution cycles.",
-  rest: "By the time your website, app, or marketing assets are ready, the opportunity has already passed.",
-}));
+const points = [
+  { strong: "Slow execution cycles.", rest: "By the time the website or feature ships, the launch window it was meant for has closed." },
+  { strong: "Layers of account management.", rest: "Feedback passes through several people before it reaches the designer doing the work." },
+  { strong: "Junior teams on senior briefs.", rest: "You meet the leads in the pitch, then the work is handed to whoever is available." },
+  { strong: "Designs that don’t survive build.", rest: "Handoffs miss states, edge cases and specs, so engineering fills the gaps on its own." },
+  { strong: "No system behind the pixels.", rest: "Every new page starts from scratch, and the brand drifts a little further each quarter." },
+  { strong: "Opaque scope and pricing.", rest: "Change requests turn into new invoices, and nobody can say when the project ends." },
+];
 ---
 <section class="pain dark">
   <div class="rails"><span></span></div>
-  <SectionHead title="" cta={false} />
+  <SectionHead title="" num="[02]" label="The problem" right="Why teams switch" cta={false} />
   <div class="wrap pain__head-wrap">
     <div class="inner pain__head reveal">
-      <h2 class="t-h2"><span class="w">Traditional agencies bury your momentum</span><br /><span class="g">under layers of process, timelines, and approvals.</span></h2>
+      <h2 class="t-h2"><span class="w">Most agencies add process.</span><br /><span class="g">Your roadmap needs momentum.</span></h2>
     </div>
   </div>
   <div class="wrap pain__grid-wrap">

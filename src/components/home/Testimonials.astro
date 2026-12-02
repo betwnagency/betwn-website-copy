@@ -7,7 +7,7 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
 ---
 <section class="tst dark" id="testimonials">
   <div class="rails"><span></span></div>
-  <SectionHead title="Comprehensive Design Process" dark />
+  <SectionHead num="[05]" label="Testimonials" right="Client voices" title="What our clients say" dark />
   <div class="wrap tst__wrap">
     <div class="inner tst__in reveal" style="--d:.4s">
       <div class="tst__grid">
@@ -42,10 +42,10 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
           </div>
         </div>
         <div class="big__stats">
-          {[1, 2, 3].map(() => (
+          {[["50+", "Product launches shipped"], ["2–6 wks", "Typical time to launch"], ["5/5", "Average rating on Clutch"]].map(([n, l]) => (
             <div class="stat">
-              <p class="t-stat">50+</p>
-              <p class="t-16 stat__label">Successful product launches</p>
+              <p class="t-stat">{n}</p>
+              <p class="t-16 stat__label">{l}</p>
             </div>
           ))}
         </div>

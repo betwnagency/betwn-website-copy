@@ -6,7 +6,7 @@ import Footer from "../components/Footer.astro";
 interface Props { title?: string; description?: string }
 const {
   title = "Betwn Studios",
-  description = "We help growing startups and mid-size teams ship modern, high-performing marketing sites that look sharp, load fast, and convert.",
+  description = "Betwn Studios is a founder-led design and build partner for growth-stage and enterprise teams: websites, product design and design systems, delivered on schedule.",
 } = Astro.props;
 ---
 <!doctype html>
@@ -21,6 +21,17 @@ const {
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Runs before the page paints: marks JS as on and applies the saved
+      // light/dark theme so there is no flash of the wrong colours.
+      (function () {
+        var d = document.documentElement, t = null;
+        d.classList.add("js");
+        try { t = localStorage.getItem("betwn-theme"); } catch (e) {}
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        d.dataset.theme = t;
+      })();
+    </script>
   </head>
   <body>
     <Nav />
@@ -54,6 +65,28 @@ const {
         check();
       }
 
+      // Smooth, eased scrolling (Lenis). Skipped for people who prefer reduced motion.
+      import Lenis from "lenis";
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const lenis = new Lenis({ duration: 1.1, easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), anchors: { offset: -80 } });
+        const raf = (time: number) => { lenis.raf(time); requestAnimationFrame(raf); };
+        requestAnimationFrame(raf);
+        (window as any).lenis = lenis;
+      }
+
+      // Grid formation: every section after the hero draws its grid lines
+      // from a centre point when it scrolls into view.
+      const sections = [...document.querySelectorAll<HTMLElement>("main > section:not(.hero), [data-grid]")];
+      sections.forEach((s) => {
+        s.setAttribute("data-grid", "");
+        if (!s.querySelector(":scope > .grid-dot")) { const dot = document.createElement("span"); dot.className = "grid-dot"; dot.setAttribute("aria-hidden", "true"); s.prepend(dot); }
+      });
+      const gridIO = new IntersectionObserver(
+        (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("grid-in"); gridIO.unobserve(e.target); } }),
+        { rootMargin: "0px 0px -15% 0px" }
+      );
+      sections.forEach((s) => gridIO.observe(s));
+
       // fade + slide-up when elements scroll into view (Framer "appear" effect)
       const io = new IntersectionObserver(
         (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
@@ -69,12 +102,12 @@ const {
         writing-mode: vertical-rl;
         display: flex; align-items: center; gap: 8px;
         padding: 12px 6px; border-radius: 6px;
-        background: #fff; border: 1px solid var(--ink-06);
+        background: var(--paper); border: 1px solid var(--ink-06);
         color: var(--ink); font-size: 12px; font-weight: 500;
         transition: background-color .4s, color .4s, border-color .4s;
       }
       .expert-tab path { fill: var(--ink); transition: fill .4s; }
-      .expert-tab.on-dark { background: var(--ink); color: #fff; border-color: var(--white-20); }
+      .expert-tab.on-dark { background: #171717; color: #fff; border-color: var(--white-20); }
       .expert-tab.on-dark path { fill: #fff; }
       .expert-tab svg { transform: rotate(90deg); }
       @media (max-width: 809.98px) { .expert-tab { display: none; } }

@@ -1,50 +1,50 @@
 // FAQ copy — edit questions and answers here. Each answer can have one or two paragraphs.
 export const faqs: { q: string; a: string[] }[] = [
   {
-    q: "How can Betwn help you?",
+    q: "What kind of teams do you work with?",
     a: [
-      "If you're building or growing a digital product and need a partner who can help move faster, we're the best fit.",
-      "Whether you're launching an MVP, redesigning your website, improving conversions, or shipping new features, we work alongside your team to turn ideas into polished products.",
+      "Growth-stage and enterprise companies with an in-house product or marketing team that needs senior design capacity.",
+      "Typical engagements include a website rebuild ahead of a launch or raise, a redesign of core product flows, or a design system to bring several teams into line.",
     ],
   },
   {
-    q: "Why should I choose Betwn over traditional design agencies?",
+    q: "How is Betwn different from a traditional agency?",
     a: [
-      "You're not just hiring designers or developers - you're gaining a product partner.",
-      "By bringing strategy, design, and development together, we help you move faster, make better product decisions, and launch with confidence, all without the overhead of managing multiple teams.",
+      "There are no account managers or hand-offs to junior staff. The founders you speak to are the people who design and build your work.",
+      "Strategy, design and development sit in one small team, so decisions are made quickly and nothing is lost between disciplines.",
     ],
   },
   {
-    q: "Can Betwn work with our existing team?",
-    a: ["Absolutely. We often work alongside internal founders, product managers, marketers, designers, and engineers. We integrate into your existing workflow and collaborate through the tools you already use."],
+    q: "Can you work alongside our existing team?",
+    a: ["Yes, and most of our clients work this way. We join your Slack, work in your Figma and tools, follow your review process and hand over in the formats your engineers already use."],
   },
   {
-    q: "Why work with Betwn instead of hiring in-house?",
-    a: ["Building a product often requires strategy, design, and development - not just one specialist. Instead of hiring multiple people, you get an experienced team that's ready to collaborate from day one, helping you move faster while maintaining quality."],
+    q: "Why not hire in-house instead?",
+    a: ["Hiring a senior designer takes months, and a single hire rarely covers brand, web, product and development. We give you that range from the first week, and you can scale the engagement up or down as your roadmap changes."],
   },
   {
-    q: "How long does a project usually take?",
+    q: "How long does a project take?",
     a: [
-      "Every project is different, but most landing pages are delivered within 2 weeks, while larger websites typically take 4–6 weeks.",
-      "You'll receive a clear roadmap, milestones, and timeline before we begin.",
+      "Most landing pages are delivered within 2 weeks; larger websites typically take 4–6 weeks. Product and design system work is scoped in phases.",
+      "You get a roadmap with milestones and a delivery date before work starts.",
     ],
   },
   {
-    q: "What platforms does Betwn build on?",
-    a: ["From marketing websites in Framer and Webflow to custom web applications built with Next.js, we choose the right technology based on your product, performance, and scalability requirements - not a one-size-fits-all approach."],
+    q: "Which platforms do you build on?",
+    a: ["Marketing sites in Framer and Webflow, and custom web applications in Next.js. We recommend a platform based on your team’s workflow, performance needs and who will maintain the site after launch."],
   },
   {
-    q: "How much does it cost?",
+    q: "How is pricing structured?",
     a: [
-      "Pricing depends on the project's scope and complexity.",
-      "After a short discovery call, we'll provide a transparent proposal with deliverables, timeline, and fixed pricing, so you know exactly what you're getting.",
+      "Every project is fixed-scope and fixed-price.",
+      "After a discovery call we send a proposal with deliverables, timeline and cost, so procurement and finance know exactly what is being approved.",
     ],
   },
   {
-    q: "Do you offer ongoing support after launch?",
+    q: "Do you offer support after launch?",
     a: [
-      "Launching is just the beginning.",
-      "Whether it's new features, performance improvements, design updates, or ongoing maintenance, we're here to help your product evolve as your business grows.",
+      "Yes. Many clients keep us on for new pages, features, design updates and performance work after launch.",
+      "We also document everything we deliver, so your team can run it independently if you prefer.",
     ],
   },
 ];

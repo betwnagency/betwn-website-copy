@@ -1,124 +1,156 @@
 ---
 import SectionHead from "../SectionHead.astro";
 import Button from "../Button.astro";
+import { caseStudies, TAGS, STACK } from "../../data/caseStudies";
 
-// 10 client tiles. Swap logos/case studies here as real ones come in.
-const tiles = Array.from({ length: 10 }, (_, i) => ({ logo: "/images/metricbooks.png", name: "Metricbooks", tag: [0, 3, 4, 7].includes(i) }));
-const cases = [
-  {
-    tags: [{ label: "Product Design", bg: "rgb(230,240,234)", fg: "rgb(19,77,47)" }, { label: "Branding", bg: "rgb(239,230,240)", fg: "rgb(77,19,73)" }],
-    title: "Enroute Health — Brand and launch website for performance-focused health lab",
-    body: "The goal was to build a website that establishes trust in the private equity market and clearly communicates Tractorbeam’s end-to-end AI expertise.",
-    image: "/images/case-enroute.webp",
-  },
-];
+
 ---
-<section class="work" id="our-work">
+<section class="work" id="our-work" data-grid>
   <div class="rails"><span></span></div>
   <div class="work__spacer"></div>
-  <SectionHead title="Helping Companies Scale" />
+  <SectionHead num="[01]" label="Selected work" right="Clients and projects" title="Work for teams that ship at scale" />
 
-  <div class="wrap tiles-wrap">
-    <div class="inner tiles reveal" style="--d:.4s" data-tiles>
-      {tiles.map((t, i) => (
-        <button class:list={["tile", { "is-active": i === 0 }]} data-index={i} aria-label={`Show ${t.name} case study`}>
-          <img src={t.logo} alt={t.name} width="137" height="24" />
-          {t.tag && <span class="mono-10 tile__tag">Case study</span>}
+  <div class="wrap tiles-wrap hline">
+    <div class="inner tiles" data-tiles>
+      {caseStudies.map((c, i) => (
+        <button class:list={["tile", { "is-active": i === 0 }]} style={`--i:${i}`} data-index={i} aria-label={`Show ${c.client} case study`} aria-pressed={i === 0 ? "true" : "false"}>
+          {c.logo && <img src={c.logo} alt={c.client} style={`height:${c.logoH ?? 22}px`} loading="lazy" />}
+          {(!c.logo || c.logo.includes("/icon-")) && <span class="tile__word">{c.client}</span>}
           <span class="tile__bar"><i></i></span>
+          <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </button>
       ))}
-      <div class="corners"><i></i><i></i><i></i><i></i></div>
+      <a class="tile-cta" href="https://cal.com/betwn-studios/15min" data-cal-link="betwn-studios/15min" data-cal-config='{"layout":"month_view"}' style={`--i:${caseStudies.length}`}>
+        <span class="t-14">Your company?</span>
+        <span class="mono-10 tile-cta__sub">Book a call →</span>
+      </a>
     </div>
   </div>
 
-  {cases.map((c) => (
-    <div class="wrap case-wrap">
-      <div class="inner case reveal" style="--d:.5s">
-        <div class="case__left">
-          <div class="case__top">
-            <div class="case__tags">{c.tags.map((t) => <span class="t-12 chip" style={`background:${t.bg};color:${t.fg}`}>{t.label}</span>)}</div>
-            <h3 class="t-h6">{c.title}</h3>
-            <p class="t-15 muted">{c.body}</p>
-          </div>
-          <div class="case__bottom">
-            <p class="mono-12 muted">Tech stack</p>
-            <div class="stack">
-              <svg width="20" height="20" viewBox="0 0 20 20" aria-label="Framer"><path d="M4 2h12v6h-6zM4 8h6l6 6h-6v6l-6-6z" fill="none" stroke="#171717" stroke-width="1.6" stroke-linejoin="round"/></svg>
-              <img src="/images/figma-icon.png" alt="Figma" width="20" height="20" />
-              <svg width="26" height="16" viewBox="0 0 26 16" aria-label="Webflow"><path d="M25 1s-3.3 10.2-3.5 10.8C21.4 11.3 19.3 3 19.3 3c-4.5 0-6.8 3.2-8 6.6 0 0-3.4-.7-1.6-6.4C9.4 3.2 6.6 1.8 4.5 1.8L8 15h1.9c2.3-1.5 4.3-4.7 5.7-7.7 0 0 1 7.3 1.6 7.7h1.9C21.4 10.6 25 1 25 1z" fill="#171717"/></svg>
+  <div class="wrap case-wrap hline">
+    <div class="inner case-stage" data-cases>
+      {caseStudies.map((c, i) => (
+        <article class:list={["case", { "is-active": i === 0 }]} data-case={i} aria-hidden={i === 0 ? "false" : "true"}>
+          <div class="case__left">
+            <div class="case__top">
+              <div class="case__tags">{c.tags.map((t) => <span class="t-12 chip" style={`background:${TAGS[t].bg};color:${TAGS[t].fg}`}>{TAGS[t].label}</span>)}</div>
+              <p class="mono-12 muted">{c.client} · {c.industry}</p>
+              <h3 class="t-h6">{c.title}</h3>
+              <p class="t-15 muted">{c.summary}</p>
             </div>
-            <div class="case__btns">
-              <Button variant="chat-dark" size="sm">Get similar results</Button>
-              <Button href="/work" variant="soft" size="sm">View results</Button>
+            <div class="case__bottom">
+              <p class="mono-12 muted">Tech stack</p>
+              <div class="stack">
+                {c.stack.map((s) => <img src={STACK[s].src} alt={STACK[s].alt} width={STACK[s].w} height={STACK[s].h} class:list={["stack__logo", `stack__logo--${s}`]} />)}
+              </div>
+              <div class="case__btns">
+                <Button variant="chat-dark" size="sm">Get similar results</Button>
+                <Button href={`/work/${c.slug}`} variant="soft" size="sm">View results</Button>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="case__right">
-          <img src={c.image} alt={c.title} width="1024" height="768" loading="lazy" />
-        </div>
-      </div>
+          <div class="case__right">
+            <img src={c.image} alt={c.title} loading="lazy" />
+          </div>
+        </article>
+      ))}
     </div>
-  ))}
+  </div>
 </section>
 
 <script>
-  // rotate the active client tile every 5s; click to choose one
-  const wrap = document.querySelector<HTMLElement>("[data-tiles]");
-  if (wrap) {
-    const tiles = [...wrap.querySelectorAll<HTMLButtonElement>(".tile")];
+  // Client tiles: auto-advance every 7s (like the Framer site); click a tile to jump to it.
+  const tilesWrap = document.querySelector<HTMLElement>("[data-tiles]");
+  const stage = document.querySelector<HTMLElement>("[data-cases]");
+  if (tilesWrap && stage) {
+    const tiles = [...tilesWrap.querySelectorAll<HTMLButtonElement>(".tile")];
+    const cases = [...stage.querySelectorAll<HTMLElement>(".case")];
     let i = 0, timer: number | undefined;
-    const set = (n: number) => { tiles.forEach((t, k) => t.classList.toggle("is-active", k === n)); i = n; };
+    const set = (n: number) => {
+      tiles.forEach((t, k) => { t.classList.toggle("is-active", k === n); t.setAttribute("aria-pressed", String(k === n)); });
+      cases.forEach((c, k) => { c.classList.toggle("is-active", k === n); c.setAttribute("aria-hidden", String(k !== n)); });
+      i = n;
+    };
     const start = () => { clearInterval(timer); timer = window.setInterval(() => set((i + 1) % tiles.length), 7000); };
     tiles.forEach((t, k) => t.addEventListener("click", () => { set(k); start(); }));
-    start();
+    // only run the timer while the section is on screen
+    new IntersectionObserver(([e]) => (e.isIntersecting ? start() : clearInterval(timer))).observe(tilesWrap);
   }
 </script>
 
 <style>
-  .work { position: relative; background: #fff; padding-bottom: 80px; }
+  .work { position: relative; background: var(--paper); padding-bottom: 80px; }
   .work__spacer { height: 80px; }
-  .tiles-wrap { border-bottom: 1px solid var(--line); }
-  .tiles { display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
-  .tile {
-    position: relative; height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-    border-right: 1px dashed var(--ink-06); border-bottom: 1px dashed var(--ink-06); background: #fff; transition: background-color .3s;
+  .tiles { display: grid; grid-template-columns: repeat(6, 1fr); position: relative; }
+  .tile, .tile-cta {
+    position: relative; height: 96px; display: flex; align-items: center; justify-content: center; gap: 8px;
+    border-right: 1px dashed var(--ink-06); border-bottom: 1px dashed var(--ink-06);
+    background: transparent; transition: background-color .4s var(--ease-spring);
   }
-  .tile:nth-child(5n) { border-right: 0; }
-  .tile:nth-child(n+6) { border-bottom: 0; }
-  .tile img { height: 24px; width: auto; opacity: .9; }
-  .tile__tag { background: var(--surface-2); color: var(--grey-text); padding: 2px 6px; border-radius: 4px; }
-  .tile__bar { position: absolute; inset: 0; pointer-events: none; }
+  .tiles > :nth-child(6n) { border-right: 0; }
+  .tiles > :nth-child(n+7) { border-bottom: 0; }
+  .tile:hover, .tile-cta:hover { background: var(--ink-02); }
+  .tile__word { font-size: 20px; font-weight: 600; letter-spacing: -0.04em; color: var(--ink); opacity: .55; transition: opacity .4s, transform .5s var(--ease-spring); }
+  .tile:hover .tile__word, .tile.is-active .tile__word { opacity: 1; transform: scale(1.04); }
+  .tile-cta { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--ink); text-align: center; }
+  .tile-cta__sub { color: var(--blue); transition: transform .4s var(--ease-spring); }
+  .tile-cta:hover .tile-cta__sub { transform: translateX(4px); }
+  .tile img { width: auto; max-width: 70%; object-fit: contain; opacity: .55; filter: grayscale(1) var(--logo-filter); transition: opacity .4s, transform .5s var(--ease-spring); position: relative; z-index: 1; }
+  .tile:hover img, .tile.is-active img { opacity: 1; transform: scale(1.04); }
+  .tile__bar { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
   .tile__bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--ink-05); }
   .tile.is-active .tile__bar i { animation: tileFill 7s linear forwards; }
   @keyframes tileFill { to { width: 100%; } }
 
-  .case-wrap { border-bottom: 1px solid var(--line); }
-  .case { display: flex; align-items: center; gap: 48px; padding: 48px var(--inner); }
+  /* black corners only on the active tile */
+  .tile .corners { position: absolute; inset: -1px; pointer-events: none; z-index: 2; }
+  .tile .corners i { position: absolute; width: 8px; height: 8px; border: 0 solid var(--ink); opacity: 0; transition: opacity .3s, transform .5s var(--ease-spring); }
+  .tile .corners i:nth-child(1) { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; transform: translate(6px, 6px); }
+  .tile .corners i:nth-child(2) { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; transform: translate(-6px, 6px); }
+  .tile .corners i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; transform: translate(6px, -6px); }
+  .tile .corners i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; transform: translate(-6px, -6px); }
+  .tile.is-active .corners i { opacity: 1; transform: none; }
+
+  /* grid "forms" when the section scrolls in */
+  :global(html.js [data-grid]) :is(.tile, .tile-cta) { opacity: 0; transform: scale(.96); }
+  :global(html.js [data-grid].grid-in) :is(.tile, .tile-cta) { opacity: 1; transform: none; transition: opacity .7s var(--ease-spring) calc(.25s + var(--i) * .05s), transform .9s var(--ease-spring) calc(.25s + var(--i) * .05s), background-color .4s; }
+
+  .case-stage { display: grid; }
+  .case { grid-area: 1 / 1; display: flex; align-items: center; gap: 48px; padding: 48px var(--inner);
+    opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .5s ease, transform .8s var(--ease-spring), visibility 0s .5s; }
+  .case.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .6s ease .1s, transform .9s var(--ease-spring) .1s, visibility 0s; }
   .case__left { flex: 1; display: flex; flex-direction: column; gap: 80px; padding: 32px 0; }
   .case__top { display: flex; flex-direction: column; gap: 16px; max-width: 600px; }
-  .case__tags { display: flex; gap: 8px; }
+  .case__tags { display: flex; gap: 8px; flex-wrap: wrap; }
   .chip { padding: 4px 8px; border-radius: 6px; }
   .muted { color: var(--ink-50); }
   .case__bottom { display: flex; flex-direction: column; gap: 16px; }
   .stack { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
-  .stack img { width: 20px; height: 20px; }
+  .stack__logo { width: auto; height: 20px; object-fit: contain; }
+  .stack__logo--webflow { height: 15px; }
+  :global(html[data-theme="dark"]) .stack__logo--framer, :global(html[data-theme="dark"]) .stack__logo--nextjs { filter: invert(1); }
   .case__btns { display: flex; gap: 12px; flex-wrap: wrap; }
-  .case__right {
-    flex: 1; aspect-ratio: 1.15556; background: var(--surface); border-radius: 12px;
-    display: grid; place-items: center; overflow: hidden;
-  }
-  .case__right img { width: 88%; height: 88%; object-fit: contain; mix-blend-mode: multiply; }
+  .case__right { flex: 1; aspect-ratio: 1.15556; background: var(--surface); border-radius: 12px; display: grid; place-items: center; overflow: hidden; }
+  .case__right img { width: 88%; height: 88%; object-fit: contain; transform: scale(1.04); transition: transform 1.2s var(--ease-spring); }
+  .case.is-active .case__right img { transform: none; }
+  .case__right:hover img { transform: scale(1.02); }
 
+  @media (max-width: 1199.98px) and (min-width: 810px) {
+    .tiles { grid-template-columns: repeat(4, 1fr); }
+    .tiles > :nth-child(n) { border-right: 1px dashed var(--ink-06); border-bottom: 1px dashed var(--ink-06); }
+    .tiles > :nth-child(4n) { border-right: 0; }
+    .tiles > :nth-child(n+9) { border-bottom: 0; }
+  }
   @media (max-width: 1199.98px) {
-    .tiles { grid-template-columns: repeat(5, minmax(120px, 1fr)); overflow-x: auto; }
     .case { flex-direction: column; align-items: stretch; }
     .case__left { gap: 40px; }
   }
   @media (max-width: 809.98px) {
     .tiles { grid-template-columns: repeat(2, 1fr); }
-    .tile:nth-child(5n) { border-right: 1px dashed var(--ink-06); }
-    .tile:nth-child(2n) { border-right: 0; }
-    .tile:nth-child(n+6) { border-bottom: 1px dashed var(--ink-06); }
+    .tiles > :nth-child(n) { border-right: 1px dashed var(--ink-06); border-bottom: 1px dashed var(--ink-06); }
+    .tiles > :nth-child(2n) { border-right: 0; }
+    .tiles > :nth-child(n+11) { border-bottom: 0; }
+    .tile:nth-child(n+9) { border-bottom: 0; }
     .case { padding: 32px var(--inner); }
   }
 </style>

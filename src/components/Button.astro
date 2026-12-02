@@ -53,7 +53,7 @@ const dots = Array.from({ length: 25 }, (_, k) => { const key = `${Math.floor(k 
   .btn--sm.btn--chat-light, .btn--sm.btn--chat-dark { padding: 4px 4px 4px 12px; }
 
   .btn--chat-light { background: var(--white); color: var(--ink); }
-  .btn--chat-dark { background: var(--ink); color: var(--white); }
+  .btn--chat-dark { background: var(--ink); color: var(--paper); }
   .btn--glass { background: var(--white-20); color: var(--white); backdrop-filter: blur(6px); }
   .btn--glass:hover { background: rgba(255,255,255,.26); }
   .btn--soft { background: var(--surface); color: var(--ink); }
@@ -70,7 +70,7 @@ const dots = Array.from({ length: 25 }, (_, k) => { const key = `${Math.floor(k 
   .btn__dots { width: 32px; height: 32px; border-radius: 4px; padding: 4px; display: inline-grid; place-items: center; flex: none; }
   .btn--sm .btn__dots { width: 32px; height: 32px; }
   .btn--chat-light .btn__dots { background: var(--ink); --dot-on: #fff; --dot-off: rgba(255,255,255,.15); }
-  .btn--chat-dark .btn__dots { background: var(--white); --dot-on: var(--ink); --dot-off: var(--ink-15); }
+  .btn--chat-dark .btn__dots { background: var(--paper); --dot-on: var(--ink); --dot-off: var(--ink-15); }
   .btn__grid { display: grid; grid-template-columns: repeat(5, 3px); gap: 1.33px; }
   .btn__grid i { width: 3px; height: 3px; border-radius: 50%; background: var(--dot-off); transition: background-color .3s ease; }
   .btn__grid i.a { background: var(--dot-on); }

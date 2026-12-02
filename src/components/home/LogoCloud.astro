@@ -1,35 +1,104 @@
 ---
 import Button from "../Button.astro";
-const logos = ["twospoon", "prismport", "river", "closeai", "tessa", "sourcify", "titlecat", "infinify", "yunilabs", "likedby"];
-const names: Record<string, string> = { twospoon: "Two Spoon", prismport: "Prismport", river: "River", closeai: "CloseAI", tessa: "Tessa", sourcify: "Sourcify", titlecat: "TitleCat", infinify: "Infinify", yunilabs: "Yunilabs", likedby: "Likedby" };
+// Client logos (HD exports from the Framer file). Icon-only marks get their name set in text next to them.
+type Logo = { name: string; src: string; h?: number; word?: boolean };
+const pool: Logo[] = [
+  { name: "Two Spoon", src: "twospoon.webp", h: 24 },
+  { name: "Prismport", src: "icon-prismport.webp", word: true },
+  { name: "River", src: "river.webp" },
+  { name: "CloseAI", src: "closeai.webp" },
+  { name: "Tessa", src: "tessa.webp", h: 18 },
+  { name: "Sourcify", src: "icon-sourcify.webp", word: true },
+  { name: "TitleCat", src: "titlecat.webp" },
+  { name: "Infinify", src: "icon-infinify.webp", word: true },
+  { name: "Yunilabs", src: "yunilabs.webp" },
+  { name: "Likedby", src: "likedby.webp" },
+  { name: "Payme", src: "payme.webp" },
+  { name: "Steadwing", src: "steadwing.webp" },
+  { name: "Socialscale", src: "socialscale.webp", h: 16 },
+  { name: "Magicfeed", src: "magicfeed.webp", h: 18 },
+  { name: "Hypesonic", src: "hypesonic.webp", h: 15 },
+  { name: "Demand Experts", src: "demandexperts.webp", h: 16 },
+  { name: "Economize", src: "economize.webp" },
+  { name: "Iverson", src: "iverson.webp" },
+  { name: "Lens", src: "lens.webp", h: 26 },
+  { name: "Faktu", src: "icon-faktu.webp", word: true },
+  { name: "Ceternity", src: "icon-ceternity.webp", word: true },
+];
+const CELLS = 10;
 ---
 <section class="lc">
   <div class="rails"><span></span></div>
   <div class="lc__spacer"></div>
-  <div class="wrap lc__wrap">
+  <div class="wrap lc__wrap hline">
     <div class="inner lc__in">
       <div class="lc__top reveal">
         <div class="lc__head">
           <span class="avail"><i class="pulse"></i><span class="t-14">Available for Q3</span></span>
-          <h2 class="t-h2">Start building without the delays of traditional agencies</h2>
+          <h2 class="t-h2">Senior design capacity, without the hiring cycle</h2>
         </div>
         <Button variant="chat-dark" size="sm">Let’s chat?</Button>
       </div>
-      <p class="mono-12 lc__label">Industry leaders trusts our work</p>
-      <div class="lc__grid reveal" style="--d:.4s">
-        {logos.map((l) => (
-          <div class="lc__cell"><img src={`/images/clients/${l}.png`} alt={names[l]} loading="lazy" /></div>
+      <p class="mono-12 lc__label">Trusted by product teams at</p>
+      <div class="lc__grid" data-logos>
+        {pool.slice(0, CELLS).map((l, i) => (
+          <div class="lc__cell" style={`--i:${i}`}>
+            <span class="lc__logo is-shown">
+              <img src={`/images/logos/${l.src}`} alt={l.name} style={`--h:${l.h ?? 22}px`} loading="lazy" />
+              {l.word && <span class="lc__word">{l.name}</span>}
+            </span>
+          </div>
         ))}
       </div>
+      <template id="logo-pool">
+        {pool.map((l) => (
+          <span class="lc__logo" data-name={l.name}>
+            <img src={`/images/logos/${l.src}`} alt={l.name} style={`--h:${l.h ?? 22}px`} />
+            {l.word && <span class="lc__word">{l.name}</span>}
+          </span>
+        ))}
+      </template>
     </div>
   </div>
   <div class="lc__spacer"></div>
 </section>
 
+<script>
+  // Designme-style logo shuffle: every ~1.8s one random cell swaps its logo.
+  // The old one slides up and blurs out, the new one rises in from below.
+  const grid = document.querySelector<HTMLElement>("[data-logos]");
+  const tpl = document.getElementById("logo-pool") as HTMLTemplateElement | null;
+  if (grid && tpl && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const pool = [...tpl.content.querySelectorAll<HTMLElement>(".lc__logo")];
+    const cells = [...grid.querySelectorAll<HTMLElement>(".lc__cell")];
+    // preload so swaps never flash
+    pool.forEach((p) => { const i = new Image(); i.src = p.querySelector("img")!.src; });
+    let last = -1, timer = 0;
+    const shown = () => new Set(cells.map((c) => c.querySelector(".is-shown img")?.getAttribute("alt")));
+    const swap = () => {
+      let ci: number;
+      do { ci = Math.floor(Math.random() * cells.length); } while (ci === last && cells.length > 1);
+      last = ci;
+      const used = shown();
+      const options = pool.filter((p) => !used.has(p.dataset.name));
+      if (!options.length) return;
+      const next = options[Math.floor(Math.random() * options.length)].cloneNode(true) as HTMLElement;
+      const cell = cells[ci];
+      const old = cell.querySelector<HTMLElement>(".is-shown");
+      cell.appendChild(next);
+      next.getBoundingClientRect();
+      next.classList.add("is-shown");
+      if (old) { old.classList.remove("is-shown"); old.classList.add("is-leaving"); setTimeout(() => old.remove(), 900); }
+    };
+    const start = () => { clearInterval(timer); timer = window.setInterval(swap, 1800); };
+    new IntersectionObserver(([e]) => (e.isIntersecting ? start() : clearInterval(timer))).observe(grid);
+  }
+</script>
+
 <style>
-  .lc { position: relative; background: #fff; }
+  .lc { position: relative; background: var(--paper); }
   .lc__spacer { height: 80px; }
-  .lc__wrap { background: rgba(23,23,23,.02); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .lc__wrap { background: var(--ink-02); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .lc__in { padding: 48px var(--inner) 60px; display: flex; flex-direction: column; }
   .lc__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; margin-bottom: 48px; }
   .lc__head { display: flex; flex-direction: column; gap: 12px; }
@@ -38,12 +107,25 @@ const names: Record<string, string> = { twospoon: "Two Spoon", prismport: "Prism
   .avail i { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px 2px rgba(255,80,17,.35); }
   .lc__label { align-self: flex-end; color: var(--ink-50); margin-bottom: 16px; }
   .lc__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-  .lc__cell { background: var(--cell); border-radius: 6px; height: 101px; display: grid; place-items: center; transition: background-color .3s; }
-  .lc__cell:hover { background: #ececec; }
-  .lc__cell img { max-height: 40px; max-width: 70%; width: auto; }
-  @media (max-width: 1199.98px) { .lc__grid { grid-template-columns: repeat(3, 1fr); } }
+  .lc__cell { position: relative; overflow: hidden; background: var(--cell); border-radius: 6px; height: 96px; transition: background-color .3s;
+    opacity: 0; transform: scale(.9); }
+  :global(.grid-in) .lc__cell, :global(html:not(.js)) .lc__cell { opacity: 1; transform: none; transition: opacity .7s var(--ease-spring) calc(.3s + var(--i) * .06s), transform .9s var(--ease-spring) calc(.3s + var(--i) * .06s), background-color .3s; }
+  .lc__cell:hover { background: var(--cell-hover); }
+
+  .lc__logo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+    opacity: 0; transform: translateY(70%); filter: blur(8px);
+    transition: opacity .6s ease, transform .9s var(--ease-spring), filter .7s ease; }
+  .lc__logo.is-shown { opacity: 1; transform: none; filter: none; }
+  .lc__logo.is-leaving { opacity: 0; transform: translateY(-70%); filter: blur(8px); transition: opacity .45s ease, transform .8s var(--ease-spring), filter .5s ease; }
+  .lc__logo img { height: var(--h, 22px); width: auto; max-width: 62%; object-fit: contain; filter: var(--logo-filter); }
+  .lc__word { font-size: 17px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
+  .lc__logo:has(.lc__word) img { height: 22px; }
+
+  @media (max-width: 1199.98px) { .lc__grid { grid-template-columns: repeat(3, 1fr); } .lc__cell:nth-child(n+10) { display: none; } }
   @media (max-width: 809.98px) {
     .lc__grid { grid-template-columns: repeat(2, 1fr); }
+    .lc__cell:nth-child(n+9) { display: none; }
+    .lc__cell { height: 80px; }
     .lc__top { flex-direction: column; align-items: flex-start; gap: 24px; }
     .lc__label { align-self: flex-start; }
   }
