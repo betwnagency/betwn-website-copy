@@ -19,7 +19,7 @@ const cursor = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 19.5
           <span class="talk"><i></i><i></i><i></i><i></i></span>
           <span class="live mono"><b></b>00:<span class="tick">14</span></span>
         </div>
-        <span class="tile tile--cal">Cal</span>
+        <span class="tile tile--cal"><img src="/images/cal-logo.png" alt="" /></span>
         <span class="tile tile--zoom">zoom</span>
         <span class="tile tile--meet"><img src="/images/google-meet.png" alt="" /></span>
         <div class="bar">
@@ -72,7 +72,6 @@ const cursor = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 19.5
         </div>
         <span class="go">
           <span class="go__a"><i class="spin"></i>Launching</span>
-          <span class="go__b">● Live</span>
         </span>
         <span class="cur cur--go" set:html={cursor}></span>
         <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span><span class="spark s5"></span><span class="spark s6"></span>
@@ -97,7 +96,7 @@ const cursor = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 19.5
   .photo img { width: 100%; height: 100%; object-fit: cover; animation: kenburns 14s ease-in-out infinite alternate; transform-origin: 50% 35%; }
   @keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.09) translateY(-1.5%); } }
   .talk { position: absolute; left: 1.8em; bottom: 1.8em; display: flex; align-items: center; gap: .22em; height: 2.4em; padding: 0 .8em; border-radius: 1.2em; background: rgba(23,23,23,.55); backdrop-filter: blur(6px); }
-  .talk i { width: .3em; height: 1em; border-radius: .2em; background: #4ade80; animation: talk 1.1s ease-in-out infinite; }
+  .talk i { width: .3em; height: 1em; border-radius: .2em; background: #6d8bff; animation: talk 1.1s ease-in-out infinite; }
   .talk i:nth-child(2) { animation-delay: -.3s; } .talk i:nth-child(3) { animation-delay: -.6s; } .talk i:nth-child(4) { animation-delay: -.15s; }
   @keyframes talk { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1.1); } }
   .live { position: absolute; right: 1.8em; top: 1.8em; display: flex; align-items: center; gap: .45em; font-size: 1.05em; color: #fff; padding: .45em .8em; border-radius: 1em; background: rgba(23,23,23,.55); backdrop-filter: blur(6px); }
@@ -105,7 +104,8 @@ const cursor = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 19.5
   @keyframes blink { 50% { opacity: .25; } }
   .tile { position: absolute; width: 5.8em; height: 5.8em; border-radius: 1.3em; display: grid; place-items: center; background: #fff; box-shadow: 0 0 0 .1em rgba(0,0,0,.04), 0 .8em 1.6em -.8em rgba(0,0,0,.25); }
   /* tiles whose own font-size changes use em values scaled to match the 5.8em tile */
-  .tile--cal { left: 1.58em; top: 1.16em; width: 3.05em; height: 3.05em; border-radius: .68em; font-size: 1.9em; font-weight: 600; background: #262626; color: #fff; animation: bob 5s ease-in-out infinite; }
+  .tile--cal { left: 3em; top: 2.2em; overflow: hidden; background: #292929; animation: bob 5s ease-in-out infinite; }
+  .tile--cal img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); }
   .tile--zoom { left: 1.8em; top: 10.6em; width: 4.4em; height: 4.4em; border-radius: 1em; font-size: 1.32em; font-weight: 700; letter-spacing: -.02em; color: #0b5cff; animation: bob 6s ease-in-out -2s infinite; }
   .tile--meet { right: 2.4em; top: 9.4em; animation: bob 5.5s ease-in-out -1s infinite; }
   .tile--meet img { width: 3.1em; }
@@ -115,11 +115,11 @@ const cursor = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 19.5
   .ctl svg { width: 1.7em; height: 1.7em; fill: none; stroke: #555; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .ctl--end { background: #ef2b2b; }
   .ctl--mic { animation: micPulse 2.4s ease-in-out infinite; }
-  @keyframes micPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(74,222,128,.0); } 50% { box-shadow: 0 0 0 .45em rgba(74,222,128,.28); } }
+  @keyframes micPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(59,91,255,0); } 50% { box-shadow: 0 0 0 .45em rgba(59,91,255,.22); } }
   .toast { position: absolute; left: 50%; top: 21.4em; display: flex; align-items: center; gap: .6em; white-space: nowrap; font-size: 1.15em; padding: .6em 1em .6em .6em; border-radius: 1.2em; background: #fff;
     box-shadow: 0 0 0 .08em rgba(0,0,0,.05), 0 .8em 1.6em -.6em rgba(0,0,0,.22); animation: toast 7s cubic-bezier(.22,1,.36,1) 1.2s infinite both; }
-  .toast b { width: 1.5em; height: 1.5em; border-radius: 50%; background: #22a55a; color: #fff; display: grid; place-items: center; font-size: .8em; }
-  @keyframes toast { 0%, 8% { opacity: 0; transform: translate(-50%, .8em) scale(.96); filter: blur(4px); } 16%, 62% { opacity: 1; transform: translate(-50%, 0); filter: none; } 72%, 100% { opacity: 0; transform: translate(-50%, -.4em); filter: blur(4px); } }
+  .toast b { width: 1.5em; height: 1.5em; border-radius: 50%; background: #171717; color: #fff; display: grid; place-items: center; font-size: .8em; }
+  @keyframes toast { 0%, 8% { opacity: 0; transform: translate(-50%, .8em) scale(.96); } 16%, 62% { opacity: 1; transform: translate(-50%, 0) scale(1); } 72%, 100% { opacity: 0; transform: translate(-50%, -.4em) scale(.98); } }
 
   /* ---------- 2 · build ---------- */
   .tray { position: absolute; left: 14.6em; top: 1.6em; display: flex; gap: .7em; padding: .7em; border-radius: 1.6em; background: #ececec; box-shadow: inset 0 0 0 .1em rgba(0,0,0,.03); }
@@ -167,7 +167,7 @@ const cursor = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 19.5
   .check li { display: flex; align-items: center; gap: .8em; font-size: 1.75em; letter-spacing: -.02em; }
   .c { flex: none; width: 1.55em; height: 1.55em; border-radius: 50%; border: .08em solid #dcdcdc; display: grid; place-items: center; position: relative; }
   .c svg { width: 1em; height: 1em; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14; stroke-dashoffset: 14; }
-  .c::before { content: ""; position: absolute; inset: -.08em; border-radius: 50%; background: #22a55a; transform: scale(0); }
+  .c::before { content: ""; position: absolute; inset: -.08em; border-radius: 50%; background: #171717; transform: scale(0); }
   .c svg { position: relative; z-index: 1; }
   .r1 .c::before { animation: dot 9s cubic-bezier(.34,1.56,.64,1) infinite; } .r1 .c svg { animation: tick 9s ease-out infinite; }
   .r2 .c::before { animation: dot 9s cubic-bezier(.34,1.56,.64,1) .9s infinite; } .r2 .c svg { animation: tick 9s ease-out .9s infinite; }
@@ -176,22 +176,19 @@ const cursor = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 19.5
   @keyframes tick { 0%, 9% { stroke-dashoffset: 14; } 14%, 82% { stroke-dashoffset: 0; } 90%, 100% { stroke-dashoffset: 14; } }
   .r3 { animation: rowWait 9s ease infinite; }
   @keyframes rowWait { 0%, 30% { opacity: .55; } 36%, 100% { opacity: 1; } }
-  .go { position: absolute; left: 50%; top: 14.7em; transform: translateX(-50%); display: grid; font-size: 2em; color: #fff; border-radius: .4em; overflow: hidden;
-    box-shadow: 0 0 0 .05em rgba(0,0,0,.06), 0 .5em 1em -.4em rgba(27,61,245,.6); animation: goBg 9s ease infinite; }
+  /* the button is clicked, then disappears once everything is ticked off; it comes back when the loop restarts */
+  .go { position: absolute; left: 50%; top: 14.7em; transform: translateX(-50%); display: grid; font-size: 2em; color: #fff; border-radius: .4em; overflow: hidden; background: #1b3df5;
+    box-shadow: 0 0 0 .05em rgba(0,0,0,.06), 0 .5em 1em -.4em rgba(27,61,245,.6); animation: goOut 9s cubic-bezier(.22,1,.36,1) infinite; }
   .go > span { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: .45em; padding: .5em 1.1em; white-space: nowrap; }
-  .go__a { animation: goA 9s ease infinite; }
-  .go__b { animation: goB 9s ease infinite; }
-  @keyframes goBg { 0%, 44% { background: #1b3df5; transform: translateX(-50%); } 46% { transform: translateX(-50%) scale(.94); } 50%, 86% { background: #16a34a; transform: translateX(-50%); } 92%, 100% { background: #1b3df5; } }
-  @keyframes goA { 0%, 46% { opacity: 1; transform: none; } 50%, 88% { opacity: 0; transform: translateY(-.6em); } 94%, 100% { opacity: 1; transform: none; } }
-  @keyframes goB { 0%, 46% { opacity: 0; transform: translateY(.6em); } 52%, 86% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; } }
+  @keyframes goOut { 0%, 44% { opacity: 1; transform: translateX(-50%) scale(1); filter: none; } 46.5% { transform: translateX(-50%) scale(.93); } 54%, 90% { opacity: 0; transform: translateX(-50%) scale(.85) translateY(.3em); filter: blur(6px); } 96%, 100% { opacity: 1; transform: translateX(-50%) scale(1); filter: none; } }
   .spin { width: .8em; height: .8em; border-radius: 50%; border: .12em solid rgba(255,255,255,.35); border-top-color: #fff; animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .cur--go { left: 26em; top: 36em; animation: goCur 9s cubic-bezier(.65,0,.35,1) infinite; }
   @keyframes goCur { 0%, 28% { transform: translate(4em, 3em); opacity: 0; } 34% { opacity: 1; } 42% { transform: translate(-1.4em, -3.6em); } 45% { transform: translate(-1.4em, -3.6em) scale(.82); } 48%, 80% { transform: translate(-1.4em, -3.6em); opacity: 1; } 90%, 100% { transform: translate(4em, 3em); opacity: 0; } }
   .spark { position: absolute; left: 50%; top: 31em; width: .7em; height: .7em; border-radius: 50%; opacity: 0; animation: spark 9s cubic-bezier(.2,.8,.2,1) infinite; }
-  .s1 { background: #22a55a; --x: -9em; --y: -4em; } .s2 { background: #1b3df5; --x: 9em; --y: -4.6em; } .s3 { background: #febc2e; --x: -6em; --y: 3em; }
-  .s4 { background: #ff5f57; --x: 7em; --y: 3.4em; } .s5 { background: #22a55a; --x: -1.4em; --y: -6em; } .s6 { background: #1b3df5; --x: 2em; --y: 4.6em; }
+  .s1 { background: #171717; --x: -9em; --y: -4em; } .s2 { background: #1b3df5; --x: 9em; --y: -4.6em; } .s3 { background: #6d8bff; --x: -6em; --y: 3em; }
+  .s4 { background: #171717; --x: 7em; --y: 3.4em; } .s5 { background: #171717; --x: -1.4em; --y: -6em; } .s6 { background: #1b3df5; --x: 2em; --y: 4.6em; }
   @keyframes spark { 0%, 49% { opacity: 0; transform: translate(0, 0) scale(.4); } 51% { opacity: 1; } 64% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1); } 100% { opacity: 0; } }
 
-  @media (prefers-reduced-motion: reduce) { .art * { animation: none !important; } .h--b, .go__b { opacity: 0; } .c::before { transform: scale(1); } .c svg { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .art * { animation: none !important; } .h--b { opacity: 0; } .c::before { transform: scale(1); } .c svg { stroke-dashoffset: 0; } }
 </style>

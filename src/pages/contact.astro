@@ -5,12 +5,20 @@ import Faq from "../components/Faq.astro";
 import { testimonials } from "../data/testimonials";
 
 const t = testimonials[0];
+// Client logos shown under the calendar; five at a time, swapping like the homepage grid.
 const logos = [
   { name: "CloseAI", src: "closeai.webp", h: 22 },
   { name: "Tessa", src: "tessa.webp", h: 20 },
   { name: "River", src: "river.webp", h: 22 },
   { name: "Socialscale", src: "socialscale.webp", h: 16 },
   { name: "Payme", src: "payme.webp", h: 22 },
+  { name: "Hypesonic", src: "hypesonic.webp", h: 14 },
+  { name: "TitleCat", src: "titlecat.webp", h: 22 },
+  { name: "Yunilabs", src: "yunilabs.webp", h: 20 },
+  { name: "Likedby", src: "likedby.webp", h: 20 },
+  { name: "Two Spoon", src: "twospoon.webp", h: 22 },
+  { name: "Steadwing", src: "steadwing.webp", h: 20 },
+  { name: "Magicfeed", src: "magicfeed.webp", h: 16 },
 ];
 const services = ["Website design", "Product design", "Web development", "Design system", "Branding", "Motion design", "Illustration & collateral"];
 const budgets = ["< $5k", "$5k – $15k", "$15k – $50k", "$50k+"];
@@ -66,11 +74,14 @@ const X = `<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><p
       </div>
     </div>
     <div class="wrap">
-      <div class="inner c-logos mount" style="--d:.8s">
-        {logos.map((l) => (
-          <div class="c-logo"><img src={`/images/logos/${l.src}`} alt={l.name} style={`height:${l.h}px`} loading="lazy" /></div>
+      <div class="inner c-logos mount" style="--d:.8s" data-clogos>
+        {logos.slice(0, 5).map((l) => (
+          <div class="c-logo" data-cell><span class="c-logo__i is-shown" data-logo data-name={l.name}><img src={`/images/logos/${l.src}`} alt={l.name} style={`height:${l.h}px`} loading="lazy" /></span></div>
         ))}
       </div>
+      <template id="clogo-pool">
+        {logos.map((l) => <span class="c-logo__i" data-logo data-name={l.name}><img src={`/images/logos/${l.src}`} alt={l.name} style={`height:${l.h}px`} /></span>)}
+      </template>
     </div>
   </section>
 
@@ -166,6 +177,26 @@ const X = `<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><p
 </script>
 
 <script>
+  import { logoShuffle } from "../scripts/logoShuffle";
+  const lg = document.querySelector<HTMLElement>("[data-clogos]");
+  const lt = document.getElementById("clogo-pool") as HTMLTemplateElement | null;
+  if (lg && lt) logoShuffle(lg, lt);
+
+  // Picking a date inside the Cal.com calendar makes the embed scroll itself into view,
+  // which nudged the whole page. While the calendar has focus and the visitor isn't
+  // scrolling themselves, keep the page where it was.
+  const calBox = document.getElementById("cal-inline");
+  let lastInput = 0, keepY = scrollY;
+  ["wheel", "touchmove", "keydown", "pointerdown"].forEach((t) => addEventListener(t, () => (lastInput = Date.now()), { passive: true }));
+  addEventListener("scroll", () => {
+    const calFocused = document.activeElement?.tagName === "IFRAME" && calBox?.contains(document.activeElement);
+    if (calFocused && Date.now() - lastInput > 600 && Math.abs(scrollY - keepY) < 400) {
+      const l = (window as any).lenis; l ? l.scrollTo(keepY, { immediate: true, force: true }) : scrollTo(0, keepY);
+      return;
+    }
+    keepY = scrollY;
+  }, { passive: true });
+
   // Brief form → emailed to the studio via FormSubmit (no account needed; the first
   // submission sends a one-time activation email to betwnstudios@gmail.com).
   const ENDPOINT = "https://formsubmit.co/ajax/betwnstudios@gmail.com";
@@ -232,16 +263,19 @@ const X = `<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><p
 
   .cal-frame { position: relative; padding: 12px; border: 1px solid var(--line-dark); }
   /* the calendar grows when a day is picked (time slots appear below), so it scrolls inside a fixed frame */
-  .cal-inline { height: 560px; border-radius: 6px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; background: #14191d; position: relative; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent; }
+  .cal-inline { height: 560px; border-radius: 6px; overflow-x: hidden; overflow-y: auto; scrollbar-gutter: stable; overflow-anchor: none; overscroll-behavior: contain; background: #14191d; position: relative; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent; }
   .cal-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--white-50); }
   .spin { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--white-20); border-top-color: #fff; animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .cal-inline :global(iframe) { position: relative; z-index: 1; }
 
   .c-logos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 72px; padding: 0 var(--inner); position: relative; z-index: 1; }
-  .c-logo { height: 84px; display: grid; place-items: center; border-radius: 6px; background: rgba(255,255,255,.035); border: 1px solid var(--line-dark); }
-  .c-logo img { width: auto; max-width: 60%; object-fit: contain; filter: brightness(0) invert(1); opacity: .7; transition: opacity .3s; }
-  .c-logo:hover img { opacity: 1; }
+  .c-logo { position: relative; overflow: hidden; height: 84px; border-radius: 6px; background: rgba(255,255,255,.035); border: 1px solid var(--line-dark); }
+  .c-logo__i { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(70%); filter: blur(8px);
+    transition: opacity .6s ease, transform .9s var(--ease-spring), filter .7s ease; }
+  .c-logo__i.is-shown { opacity: 1; transform: none; filter: none; }
+  .c-logo__i.is-leaving { opacity: 0; transform: translateY(-70%); filter: blur(8px); transition: opacity .45s ease, transform .8s var(--ease-spring), filter .5s ease; }
+  .c-logo img { width: auto; max-width: 60%; object-fit: contain; filter: brightness(0) invert(1); opacity: .75; }
 
   /* reach */
   .c-reach { position: relative; background: var(--paper); }
@@ -268,7 +302,7 @@ const X = `<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><p
   .chip input { position: absolute; opacity: 0; pointer-events: none; }
   .chip span { display: inline-flex; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--ink-06); color: var(--ink-60); transition: background-color .25s, color .25s, border-color .25s, transform .3s var(--ease-spring); }
   .chip:hover span { border-color: var(--ink-15); color: var(--ink); }
-  .chip input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip input:checked + span { background: rgba(255,80,17,.06); border-color: var(--orange); color: var(--ink); box-shadow: inset 0 0 0 .5px var(--orange); }
   .chip input:focus-visible + span { box-shadow: 0 0 0 3px var(--ink-05); }
   .chip:active span { transform: scale(.97); }
   .honey { position: absolute; left: -9999px; }
