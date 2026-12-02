@@ -1,0 +1,313 @@
+---
+import Base from "../../layouts/Base.astro";
+import Button from "../../components/Button.astro";
+import SectionHead from "../../components/SectionHead.astro";
+import Faq from "../../components/Faq.astro";
+import CaseCard from "../../components/work/CaseCard.astro";
+import ServiceCta from "../../components/services/ServiceCta.astro";
+import * as icons from "lucide-static";
+import { servicePages, getServicePage } from "../../data/servicePages";
+import { caseStudies } from "../../data/caseStudies";
+
+export function getStaticPaths() {
+  return servicePages.map((s) => ({ params: { slug: s.slug } }));
+}
+const s = getServicePage(Astro.params.slug!)!;
+const ic = (n: string) => (icons as Record<string, string>)[n] ?? "";
+const work = caseStudies.filter((c) => c.tags.some((t) => s.workTags.includes(t))).slice(0, 2);
+const others = servicePages.filter((o) => o.slug !== s.slug);
+const n = s.timeline.units.length;
+const logos = [
+  { name: "CloseAI", src: "closeai.webp", h: 22 }, { name: "Tessa", src: "tessa.webp", h: 20 }, { name: "River", src: "river.webp", h: 22 },
+  { name: "Socialscale", src: "socialscale.webp", h: 16 }, { name: "Payme", src: "payme.webp", h: 22 }, { name: "Hypesonic", src: "hypesonic.webp", h: 14 },
+  { name: "TitleCat", src: "titlecat.webp", h: 22 }, { name: "Yunilabs", src: "yunilabs.webp", h: 20 }, { name: "Likedby", src: "likedby.webp", h: 20 },
+  { name: "Two Spoon", src: "twospoon.webp", h: 22 },
+];
+const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2.5L12 5.5"/></svg>`;
+---
+<Base title={`${s.name} — Betwn Studios`} description={s.lede}>
+  <!-- Hero -->
+  <section class="s-hero dark">
+    <div class="rails"><span></span></div>
+    <div class="wrap">
+      <div class="inner s-hero__in">
+        <div class="eyebrow mount" style="--d:.1s;--y:10px">
+          <span class="avail"><i class="pulse"></i><span class="t-14">Available for Q3</span></span>
+          <span class="slash">/</span>
+          <a href="/services" class="mono-14 eyebrow-mono">Services</a>
+          <span class="slash">/</span>
+          <span class="mono-14 eyebrow-mono">{s.name}</span>
+        </div>
+        <h1 class="t-h1 s-title words" aria-label={s.title}>{s.title.split(" ").map((w, i) => <span class="w" style={`--i:${i}`} aria-hidden="true">{w} </span>)}</h1>
+        <div class="s-hero__row">
+          <p class="t-15 s-lede mount" style="--d:.45s">{s.lede}</p>
+          <div class="s-meta mount" style="--d:.55s">
+            <div class="s-meta__item">
+              <span class="mono-12 dim">{s.price ? "Starts from" : "Pricing"}</span>
+              <span class="t-h6 s-price">{s.price ?? "Scoped per project"}</span>
+            </div>
+            <div class="s-meta__item">
+              <span class="mono-12 dim">Tools</span>
+              <span class="s-tools">{s.tools.map((t) => <img src={t.icon} alt={t.name} title={t.name} width="22" height="22" />)}</span>
+            </div>
+          </div>
+        </div>
+        <div class="s-ctas mount" style="--d:.6s">
+          <Button variant="chat-light">Start a project</Button>
+          <Button href="#how" variant="glass">See how it works</Button>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="inner s-logos mount" style="--d:.8s" data-slogos>
+        {logos.slice(0, 5).map((l) => (
+          <div class="s-logo" data-cell><span class="s-logo__i is-shown" data-logo data-name={l.name}><img src={`/images/logos/${l.src}`} alt={l.name} style={`height:${l.h}px`} loading="lazy" /></span></div>
+        ))}
+      </div>
+      <template id="slogo-pool">{logos.map((l) => <span class="s-logo__i" data-logo data-name={l.name}><img src={`/images/logos/${l.src}`} alt={l.name} style={`height:${l.h}px`} /></span>)}</template>
+    </div>
+  </section>
+
+  <!-- What you get -->
+  <section class="s-sec">
+    <div class="rails"><span></span></div>
+    <SectionHead num="[01]" label="What you get" right={s.name} title="Everything the project needs, in one team" cta={false} />
+    <div class="wrap hline s-bwrap">
+      <div class="inner s-grid3">
+        {s.deliverables.map((d, i) => (
+          <div class="s-cell blur-in" style={`--i:${i % 3}`}>
+            <span class="ibox" set:html={ic(d.icon)} />
+            <h3 class="t-h6">{d.t}</h3>
+            <p class="t-15 muted">{d.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="s-sec" id="how">
+    <div class="rails"><span></span></div>
+    <SectionHead num="[02]" label="How a project runs" right="Our process" title={s.timeline.label} cta={false} />
+    <div class="wrap hline s-bwrap">
+      <div class="inner tl" style={`--n:${n}`} data-tl>
+        <div class="tl__head">
+          <span class="mono-12 muted">Step</span>
+          {s.timeline.units.map((u) => <span class="mono-12 muted">{u}</span>)}
+        </div>
+        {s.timeline.phases.map((p, i) => (
+          <button type="button" class="tl__row" data-note={p.note} data-name={p.name} data-who={p.who} style={`--i:${i}`}>
+            <span class="tl__name t-14"><i class:list={["tl__dot", p.who]}></i>{p.name}</span>
+            <span class:list={["tl__bar", p.who]} style={`grid-column:${p.from + 1} / ${p.to + 2}`}><span class="t-12">{p.who === "you" ? "You" : "Betwn"}</span></span>
+          </button>
+        ))}
+        <div class="tl__note">
+          <span class="mono-12 muted tl__legend"><i class="tl__dot us"></i>Betwn <i class="tl__dot you"></i>You</span>
+          <p class="t-15" data-tl-note>{s.timeline.note}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Checks -->
+  <section class="s-sec">
+    <div class="rails"><span></span></div>
+    <SectionHead num="[03]" label="Quality" right="Before launch" title={s.checks.title} cta={false} />
+    <div class="wrap hline s-bwrap">
+      <div class="inner s-grid3">
+        {s.checks.items.map((c, i) => (
+          <div class="s-check blur-in" style={`--i:${i % 3}`}>
+            <span class="tick" set:html={Check} />
+            <div><h3 class="t-16">{c.t}</h3><p class="t-15 muted">{c.d}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  {work.length > 0 && (
+    <section class="s-sec">
+      <div class="rails"><span></span></div>
+      <SectionHead num="[04]" label="Selected work" right="Case studies" title={`Recent ${s.name.toLowerCase()} work`} cta={false} />
+      <div class="wrap hline s-bwrap">
+        <div class="inner s-work">
+          {work.map((c, i) => <CaseCard c={c} delay={i} class="blur-in" />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Models -->
+  <section class="s-sec">
+    <div class="rails"><span></span></div>
+    <SectionHead num="[05]" label="Ways to work" right={s.price ? `From ${s.price}` : "Scoped per project"} title="One project, or a team every month" cta={false} />
+    <div class="wrap hline s-bwrap">
+      <div class="inner s-models">
+        {s.models.map((m, i) => (
+          <div class="s-model blur-in" style={`--i:${i}`}>
+            <h3 class="t-h6">{m.t}</h3>
+            <p class="t-15 muted">{m.d}</p>
+            <ul>{m.bullets.map((b) => <li class="t-15">{b}</li>)}</ul>
+            <div class="s-model__cta"><Button variant="chat-dark" size="sm">Let’s chat?</Button></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Faq num="[06]" title={`Questions about ${s.name.toLowerCase()}`} items={s.faqs} />
+
+  <!-- Other services -->
+  <section class="s-sec">
+    <div class="rails"><span></span></div>
+    <SectionHead num="[07]" label="More services" right="One partner" title={`Need more than ${s.name.toLowerCase()}?`} cta={false} />
+    <div class="wrap hline s-bwrap">
+      <div class="inner s-others">
+        {others.map((o, i) => (
+          <a class="s-other blur-in" href={`/services/${o.slug}`} style={`--i:${i % 3}`}>
+            <span class="ibox" set:html={ic(o.icon)} />
+            <span class="t-16">{o.name}</span>
+            <span class="s-other__arrow" set:html={ic("ArrowRight")} />
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="s-spacer"></div>
+  </section>
+
+  <ServiceCta />
+</Base>
+
+<script>
+  import { logoShuffle } from "../../scripts/logoShuffle";
+  const lg = document.querySelector<HTMLElement>("[data-slogos]");
+  const lt = document.getElementById("slogo-pool") as HTMLTemplateElement | null;
+  if (lg && lt) logoShuffle(lg, lt);
+
+  // timeline: point at (or tap) a step to read what happens in it
+  const tl = document.querySelector<HTMLElement>("[data-tl]");
+  const note = tl?.querySelector<HTMLElement>("[data-tl-note]");
+  if (tl && note) {
+    const base = note.textContent;
+    tl.querySelectorAll<HTMLElement>(".tl__row").forEach((r) => {
+      const show = () => { tl.querySelectorAll(".tl__row").forEach((x) => x.classList.toggle("is-on", x === r)); note.innerHTML = `<b>${r.dataset.name}.</b> ${r.dataset.note}`; };
+      r.addEventListener("pointerenter", show); r.addEventListener("focus", show); r.addEventListener("click", show);
+    });
+    tl.addEventListener("pointerleave", () => { tl.querySelectorAll(".tl__row").forEach((x) => x.classList.remove("is-on")); note.textContent = base; });
+  }
+</script>
+
+<style>
+  .muted { color: var(--ink-50); }
+  .dim { color: var(--white-50); }
+  .s-hero { position: relative; padding: 193px 0 0; overflow: hidden; }
+  .s-hero__in { padding: 0 var(--inner); position: relative; z-index: 1; }
+  .eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .avail { display: inline-flex; align-items: center; gap: 8px; color: #fff; }
+  .avail i { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px 2px rgba(255,80,17,.5); }
+  .slash { color: #fff; font-size: 14px; }
+  .eyebrow-mono { color: var(--white-50); }
+  a.eyebrow-mono:hover { color: #fff; }
+  .s-title { color: #fff; max-width: 980px; text-wrap: balance; }
+  .s-hero__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; margin-top: 24px; }
+  .s-lede { color: var(--white-60); max-width: 560px; }
+  .s-meta { display: flex; border: 1px solid var(--line-dark); }
+  .s-meta__item { display: flex; flex-direction: column; gap: 8px; padding: 16px 24px; }
+  .s-meta__item + .s-meta__item { border-left: 1px solid var(--line-dark); }
+  .s-price { color: #fff; }
+  .s-tools { display: flex; gap: 10px; align-items: center; height: 29px; }
+  .s-tools img { width: 22px; height: 22px; object-fit: contain; border-radius: 5px; }
+  .s-ctas { display: flex; gap: 8px; margin-top: 32px; flex-wrap: wrap; }
+  .s-logos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 96px 0 80px; padding: 0 var(--inner); position: relative; z-index: 1; }
+  .s-logo { position: relative; overflow: hidden; height: 84px; border-radius: 6px; background: rgba(255,255,255,.035); border: 1px solid var(--line-dark); }
+  .s-logo__i { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(70%); filter: blur(8px); transition: opacity .6s ease, transform .9s var(--ease-spring), filter .7s ease; }
+  .s-logo__i.is-shown { opacity: 1; transform: none; filter: none; }
+  .s-logo__i.is-leaving { opacity: 0; transform: translateY(-70%); filter: blur(8px); transition: opacity .45s ease, transform .8s var(--ease-spring), filter .5s ease; }
+  .s-logo img { width: auto; max-width: 60%; object-fit: contain; filter: brightness(0) invert(1); opacity: .75; }
+
+  .s-sec { position: relative; background: var(--paper); padding-top: 80px; }
+  .s-bwrap { border-bottom: 1px solid var(--line); }
+  .s-spacer { height: 80px; }
+  .ibox { width: 44px; height: 44px; flex: none; border-radius: 8px; background: #fafafa; box-shadow: inset 0 0 0 1px #ededed; display: grid; place-items: center; color: var(--ink); }
+  .ibox :global(svg) { width: 20px; height: 20px; stroke-width: 1.6; }
+  .s-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .s-cell { display: flex; flex-direction: column; gap: 10px; padding: 40px var(--inner) 44px; border-right: 1px dashed var(--ink-06); border-bottom: 1px dashed var(--ink-06); }
+  .s-cell .ibox { margin-bottom: 18px; }
+  .s-cell:nth-child(3n), .s-check:nth-child(3n) { border-right: 0; }
+  .s-cell:nth-child(n+4), .s-check:nth-child(n+4) { border-bottom: 0; }
+  .s-cell p { max-width: 340px; }
+
+  /* timeline */
+  .tl { display: grid; grid-template-columns: 240px repeat(var(--n), 1fr); padding: 8px var(--inner) 0; }
+  .tl__head, .tl__row { display: contents; }
+  .tl__head span { padding: 16px 12px; border-bottom: 1px solid var(--line); }
+  .tl__head span:first-child { padding-left: 0; }
+  .tl__row > * { border-bottom: 1px dashed var(--ink-06); }
+  .tl__name { display: flex; align-items: center; gap: 10px; padding: 14px 12px 14px 0; color: var(--ink-60); text-align: left; transition: color .25s; grid-column: 1; }
+  .tl__row.is-on .tl__name { color: var(--ink); }
+  .tl__dot { width: 8px; height: 8px; border-radius: 2px; flex: none; display: inline-block; }
+  .tl__dot.us { background: var(--ink); }
+  .tl__dot.you { background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink-50); }
+  .tl__bar { align-self: center; height: 30px; margin: 9px 4px; border-radius: 6px; display: flex; align-items: center; padding: 0 10px; transform-origin: 0 50%; transform: scaleX(0);
+    transition: transform .9s var(--ease-spring) calc(.2s + var(--i) * .08s), box-shadow .25s, background-color .25s; }
+  :global(.grid-in) .tl__bar, :global(html:not(.js)) .tl__bar { transform: none; }
+  .tl__bar.us { background: var(--ink); color: #fff; }
+  .tl__bar.you { background: #fafafa; color: var(--ink-60); box-shadow: inset 0 0 0 1px #e4e4e4; }
+  .tl__bar span { white-space: nowrap; overflow: hidden; }
+  .tl__row.is-on .tl__bar.us { box-shadow: 0 0 0 3px rgba(23,23,23,.12); }
+  .tl__row.is-on .tl__bar.you { box-shadow: inset 0 0 0 1px var(--orange), 0 0 0 3px rgba(255,80,17,.12); }
+  .tl__row { cursor: default; }
+  .tl__note { grid-column: 1 / -1; display: flex; align-items: center; gap: 32px; padding: 20px 0 28px; min-height: 76px; }
+  .tl__legend { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+  .tl__legend .tl__dot + * { margin-left: 4px; }
+  .tl__note p { color: var(--ink-60); }
+  .tl__note :global(b) { color: var(--ink); font-weight: 500; }
+
+  .s-check { display: flex; gap: 14px; padding: 32px var(--inner); border-right: 1px dashed var(--ink-06); border-bottom: 1px dashed var(--ink-06); }
+  .s-check h3 { margin-bottom: 4px; }
+  .s-check p { max-width: 320px; }
+  .tick { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; margin-top: 1px; }
+  .tick :global(svg) { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .s-work { display: grid; grid-template-columns: 1fr 1fr; }
+  .s-work > :global(.mcard:first-child) { border-right: 1px dashed var(--ink-06); }
+
+  .s-models { display: grid; grid-template-columns: 1fr 1fr; }
+  .s-model { display: flex; flex-direction: column; gap: 12px; padding: 40px var(--inner) 44px; border-right: 1px dashed var(--ink-06); }
+  .s-model:last-child { border-right: 0; }
+  .s-model ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .s-model li { display: flex; gap: 10px; color: var(--ink-80); }
+  .s-model li::before { content: ""; flex: none; width: 5px; height: 5px; margin-top: 8px; background: var(--orange); }
+  .s-model__cta { margin-top: 16px; }
+
+  .s-others { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .s-other { display: flex; align-items: center; gap: 16px; padding: 24px var(--inner); border-right: 1px dashed var(--ink-06); border-bottom: 1px dashed var(--ink-06); transition: background-color .3s; }
+  .s-other:nth-child(3n) { border-right: 0; }
+  .s-other:nth-last-child(-n+3) { border-bottom: 0; }
+  .s-other:hover { background: var(--ink-02); }
+  .s-other__arrow { margin-left: auto; display: inline-grid; color: var(--ink-50); transition: transform .4s var(--ease-spring), color .25s; }
+  .s-other__arrow :global(svg) { width: 18px; height: 18px; }
+  .s-other:hover .s-other__arrow { transform: translateX(4px); color: var(--ink); }
+
+  @media (max-width: 1199.98px) {
+    .s-hero { padding-top: 150px; }
+    .s-hero__row { flex-direction: column; align-items: flex-start; }
+    .s-logos { grid-template-columns: repeat(3, 1fr); } .s-logos .s-logo:nth-child(n+4) { display: none; }
+    .s-grid3, .s-others { grid-template-columns: 1fr 1fr; }
+    .s-cell:nth-child(n), .s-check:nth-child(n), .s-other:nth-child(n) { border-right: 1px dashed var(--ink-06); border-bottom: 1px dashed var(--ink-06); }
+    .s-cell:nth-child(2n), .s-check:nth-child(2n), .s-other:nth-child(2n) { border-right: 0; }
+    .tl { grid-template-columns: 180px repeat(var(--n), 1fr); }
+  }
+  @media (max-width: 809.98px) {
+    .s-hero { padding-top: 120px; }
+    .s-logos { grid-template-columns: 1fr 1fr; margin: 56px 0; } .s-logos .s-logo:nth-child(n+3) { display: none; }
+    .s-grid3, .s-others, .s-work, .s-models { grid-template-columns: 1fr; }
+    .s-cell, .s-check, .s-other, .s-model { border-right: 0 !important; }
+    .s-work > :global(.mcard:first-child) { border-right: 0; border-bottom: 1px dashed var(--ink-06); }
+    .tl { grid-template-columns: 130px repeat(var(--n), 1fr); padding: 0 16px; }
+    .tl__head span { font-size: 9px; padding: 12px 2px; }
+    .tl__bar span { display: none; }
+    .tl__note { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+</style>

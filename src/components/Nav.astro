@@ -3,21 +3,21 @@ import LogoMark from "./LogoMark.astro";
 import Button from "./Button.astro";
 import { Monitor, LayoutDashboard, Component, PenTool, Clapperboard, Shapes, Frame, Globe, CodeXml, Plug, Handshake, BookOpen, Repeat, Calendar, ArrowRight, Plus } from "lucide-static";
 
-// Services mega menu. Items that match a homepage service tab open that tab (/#services-N).
+// Services mega menu: each item opens its service page.
 const mega = [
   { title: "Design", items: [
-    { icon: Monitor, label: "Website design", href: "/#services-0" },
-    { icon: LayoutDashboard, label: "Product design", href: "/#services-1" },
-    { icon: Component, label: "Design systems", href: "/work/ordina" },
-    { icon: PenTool, label: "Brand identity", href: "/work/molto" },
-    { icon: Clapperboard, label: "Motion design", href: "/#services-4" },
-    { icon: Shapes, label: "Illustrations & decks", href: "/#services-3" },
+    { icon: Monitor, label: "Website design", href: "/services/website-design" },
+    { icon: LayoutDashboard, label: "Product design", href: "/services/product-design" },
+    { icon: Component, label: "Design systems", href: "/services/design-systems" },
+    { icon: PenTool, label: "Brand identity", href: "/services/brand-identity" },
+    { icon: Clapperboard, label: "Motion design", href: "/services/motion-design" },
+    { icon: Shapes, label: "Illustrations & decks", href: "/services/illustrations" },
   ] },
   { title: "Development", items: [
-    { icon: Frame, label: "Framer", href: "/#services-2" },
-    { icon: Globe, label: "Webflow", href: "/#services-2" },
-    { icon: CodeXml, label: "Custom (Next.js)", href: "/#services-2" },
-    { icon: Plug, label: "CMS & integrations", href: "/#services-2" },
+    { icon: Frame, label: "Framer", href: "/services/web-development" },
+    { icon: Globe, label: "Webflow", href: "/services/web-development" },
+    { icon: CodeXml, label: "Custom (Next.js)", href: "/services/web-development" },
+    { icon: Plug, label: "CMS & integrations", href: "/services/web-development" },
   ] },
   { title: "Work with us", items: [
     { icon: Handshake, label: "White-label for agencies", href: "/partners" },
@@ -29,7 +29,7 @@ const mega = [
 
 const links = [
   { label: "Work", href: "/work" },
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/services" },
   { label: "Process", href: "/#process" },
   { label: "About", href: "/#about-us" },
   { label: "Partners", href: "/partners" },
@@ -86,7 +86,7 @@ const links = [
         ))}
       </div>
       <div class="mega__foot">
-        <a href="/#services-0" class="mega__all t-14"><span>All services</span><span class="mega__arrow" set:html={ArrowRight} /></a>
+        <a href="/services" class="mega__all t-14"><span>All services</span><span class="mega__arrow" set:html={ArrowRight} /></a>
         <span class="mega__proof t-14"><b>50+</b> launches shipped</span>
         <span class="mega__proof t-14"><span class="stars">★★★★★</span> <b>5/5</b> on Clutch</span>
         <span class="mega__proof t-14">Official Framer Expert</span>
@@ -167,30 +167,31 @@ const links = [
   .mega-open .nav__plus { transform: rotate(45deg); }
 
   /* mega menu */
-  .mega { position: absolute; left: 0; right: 0; top: 100%; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease-spring); pointer-events: none; }
-  .mega-open .mega { grid-template-rows: 1fr; pointer-events: auto; }
-  .mega__in { overflow: hidden; max-width: var(--content-max); width: calc(100% - 2 * var(--gutter)); margin: 0 auto; background: #0c1115 url(/images/noise-bg.webp); background-size: 200px;
-    border: 1px solid var(--line-dark); border-top: 0; border-radius: 0 0 8px 8px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
+  .mega { position: absolute; left: 0; right: 0; top: calc(100% + 1px); display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .5s var(--ease-spring), visibility 0s .5s; pointer-events: none; }
+  .mega-open .mega { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .5s var(--ease-spring), visibility 0s; pointer-events: auto; }
+  /* white panel; the nav's divider line always stays visible above it */
+  .mega__in { overflow: hidden; max-width: var(--content-max); width: calc(100% - 2 * var(--gutter)); margin: 0 auto; background: #fff; color: #171717;
+    border: 1px solid #e6e6e6; border-top: 0; border-radius: 0 0 8px 8px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 24px 48px -16px rgba(0,0,0,.28); }
   .mega__cols { display: grid; grid-template-columns: 1fr 1fr 1fr; }
-  .mega__col { border-right: 1px solid var(--line-dark); }
+  .mega__col { border-right: 1px solid #ededed; }
   .mega__col:last-child { border-right: 0; }
-  .mega__label { color: var(--white-50); padding: 18px 24px; border-bottom: 1px solid var(--line-dark); }
+  .mega__label { color: rgba(23,23,23,.5); padding: 18px 24px; border-bottom: 1px solid #ededed; }
   .mega__items { display: flex; flex-direction: column; padding: 10px 12px 14px; }
-  .mega__item { display: flex; align-items: center; gap: 14px; padding: 9px 12px; border-radius: 6px; color: #fff; transition: background-color .25s;
+  .mega__item { display: flex; align-items: center; gap: 14px; padding: 9px 12px; border-radius: 6px; color: #171717; transition: background-color .25s;
     opacity: 0; transform: translateY(6px); }
   .mega-open .mega__item { opacity: 1; transform: none; transition: opacity .4s ease calc(.06s + var(--i) * .025s), transform .5s var(--ease-spring) calc(.06s + var(--i) * .025s), background-color .25s; }
-  .mega__item:hover { background: var(--white-10); }
-  .mega__icon { width: 34px; height: 34px; flex: none; border-radius: 6px; display: grid; place-items: center; border: 1px solid var(--line-dark); background: rgba(255,255,255,.03); color: var(--white-80); transition: color .25s, border-color .25s; }
+  .mega__item:hover { background: #f6f6f6; }
+  .mega__icon { width: 34px; height: 34px; flex: none; border-radius: 6px; display: grid; place-items: center; border: 1px solid #ededed; background: #fafafa; color: rgba(23,23,23,.75); transition: color .25s, border-color .25s, background-color .25s; }
   .mega__icon :global(svg) { width: 17px; height: 17px; stroke-width: 1.6; }
-  .mega__item:hover .mega__icon { color: #fff; border-color: var(--white-20); }
-  .mega__arrow { margin-left: auto; display: inline-grid; opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .35s var(--ease-spring); color: var(--white-60); }
+  .mega__item:hover .mega__icon { color: #171717; border-color: #dcdcdc; background: #fff; }
+  .mega__arrow { margin-left: auto; display: inline-grid; opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .35s var(--ease-spring); color: rgba(23,23,23,.5); }
   .mega__arrow :global(svg) { width: 15px; height: 15px; }
   .mega__item:hover .mega__arrow, .mega__all:hover .mega__arrow { opacity: 1; transform: none; }
-  .mega__foot { display: flex; align-items: center; gap: 32px; padding: 16px 24px; border-top: 1px solid var(--line-dark); color: var(--white-50); }
-  .mega__all { display: inline-flex; align-items: center; gap: 10px; color: #fff; margin-right: auto; }
+  .mega__foot { display: flex; align-items: center; gap: 32px; padding: 16px 24px; border-top: 1px solid #ededed; background: #fafafa; color: rgba(23,23,23,.5); }
+  .mega__all { display: inline-flex; align-items: center; gap: 10px; color: #171717; margin-right: auto; }
   .mega__all .mega__arrow { margin-left: 0; opacity: .7; transform: none; }
-  .mega__proof b { color: #fff; font-weight: 500; }
-  .mega__proof .stars { color: #fff; letter-spacing: 1px; font-size: 12px; }
+  .mega__proof b { color: #171717; font-weight: 500; }
+  .mega__proof .stars { color: #171717; letter-spacing: 1px; font-size: 12px; }
   @media (max-width: 1199.98px) { .mega { display: none; } }
 
   .nav__right { display: flex; align-items: center; gap: 12px; }
