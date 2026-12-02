@@ -64,7 +64,7 @@ const CELLS = 10;
 </section>
 
 <script>
-  // Designme-style logo shuffle: every ~1.8s one random cell swaps its logo.
+  // Designme-style logo shuffle: two random cells swap their logos together.
   // The old one slides up and blurs out, the new one rises in from below.
   const grid = document.querySelector<HTMLElement>("[data-logos]");
   const tpl = document.getElementById("logo-pool") as HTMLTemplateElement | null;
@@ -73,24 +73,33 @@ const CELLS = 10;
     const cells = [...grid.querySelectorAll<HTMLElement>(".lc__cell")];
     // preload so swaps never flash
     pool.forEach((p) => { const i = new Image(); i.src = p.querySelector("img")!.src; });
-    let last = -1, timer = 0;
-    const shown = () => new Set(cells.map((c) => c.querySelector(".is-shown img")?.getAttribute("alt")));
-    const swap = () => {
-      let ci: number;
-      do { ci = Math.floor(Math.random() * cells.length); } while (ci === last && cells.length > 1);
-      last = ci;
-      const used = shown();
+    let timer = 0, tick = 0;
+    const lastSwap = cells.map(() => 0);
+    const visible = () => cells.filter((c) => c.offsetParent !== null);
+    const swapCell = (cell: HTMLElement, used: Set<string | null | undefined>) => {
       const options = pool.filter((p) => !used.has(p.dataset.name));
       if (!options.length) return;
       const next = options[Math.floor(Math.random() * options.length)].cloneNode(true) as HTMLElement;
-      const cell = cells[ci];
+      used.add(next.dataset.name);
       const old = cell.querySelector<HTMLElement>(".is-shown");
       cell.appendChild(next);
       next.getBoundingClientRect();
       next.classList.add("is-shown");
-      if (old) { old.classList.remove("is-shown"); old.classList.add("is-leaving"); setTimeout(() => old.remove(), 900); }
+      if (old) { old.classList.remove("is-shown"); old.classList.add("is-leaving"); setTimeout(() => old.remove(), 1000); }
     };
-    const start = () => { clearInterval(timer); timer = window.setInterval(swap, 1800); };
+    // Every 2.4s two cells change together. They are picked at random from the
+    // cells that have waited longest, so the whole grid keeps moving evenly.
+    const swap = () => {
+      tick++;
+      const vis = visible();
+      const ranked = vis.map((c) => ({ c, t: lastSwap[cells.indexOf(c)] + Math.random() * 0.5 })).sort((a, b) => a.t - b.t);
+      const candidates = ranked.slice(0, Math.max(2, Math.ceil(vis.length / 2)));
+      const picks: HTMLElement[] = [];
+      while (picks.length < 2 && candidates.length) picks.push(candidates.splice(Math.floor(Math.random() * candidates.length), 1)[0].c);
+      const used = shown();
+      picks.forEach((c, k) => { lastSwap[cells.indexOf(c)] = tick; setTimeout(() => swapCell(c, used), k * 120); });
+    };
+    const start = () => { clearInterval(timer); timer = window.setInterval(swap, 2400); };
     new IntersectionObserver(([e]) => (e.isIntersecting ? start() : clearInterval(timer))).observe(grid);
   }
 </script>
@@ -109,8 +118,7 @@ const CELLS = 10;
   .lc__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
   .lc__cell { position: relative; overflow: hidden; background: var(--cell); border-radius: 6px; height: 96px; transition: background-color .3s;
     opacity: 0; transform: scale(.9); }
-  :global(.grid-in) .lc__cell, :global(html:not(.js)) .lc__cell { opacity: 1; transform: none; transition: opacity .7s var(--ease-spring) calc(.3s + var(--i) * .06s), transform .9s var(--ease-spring) calc(.3s + var(--i) * .06s), background-color .3s; }
-  .lc__cell:hover { background: var(--cell-hover); }
+  :global(.grid-in) .lc__cell, :global(html:not(.js)) .lc__cell { opacity: 1; transform: none; transition: opacity .7s var(--ease-spring) calc(.3s + var(--i) * .06s), transform .9s var(--ease-spring) calc(.3s + var(--i) * .06s); }
 
   .lc__logo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
     opacity: 0; transform: translateY(70%); filter: blur(8px);

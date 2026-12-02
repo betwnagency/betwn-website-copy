@@ -1,0 +1,40 @@
+---
+/** Case study card used in "More to read" and on the /work index. */
+import Button from "../Button.astro";
+import { TAGS, type CaseStudy } from "../../data/caseStudies";
+interface Props { c: CaseStudy; delay?: number; class?: string }
+const { c, delay = 0, class: cls } = Astro.props;
+---
+<a class:list={["mcard", cls]} href={`/work/${c.slug}`} style={`--i:${delay}`} data-tags={c.tags.join(" ")} data-search={`${c.client} ${c.industry} ${c.title} ${c.tags.map((t) => TAGS[t].label).join(" ")}`.toLowerCase()}>
+  <div class="mcard__img"><img src={c.image} alt="" loading="lazy" /></div>
+  <div class="mcard__body">
+    <div class="mcard__top">
+      <span class="mono-12 mcard__meta">{c.client} · {c.industry}</span>
+      <span class="mcard__tags">{c.tags.map((t) => <span class="t-12 chip" style={`background:${TAGS[t].bg};color:${TAGS[t].fg}`}>{TAGS[t].label}</span>)}</span>
+    </div>
+    <h3 class="t-h6">{c.title}</h3>
+    <div class="mcard__cta"><Button as="span" variant="outline" size="sm">Read case study</Button></div>
+  </div>
+  <span class="mcard__corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</a>
+
+<style>
+  .mcard { position: relative; display: flex; flex-direction: column; gap: 24px; padding: 32px var(--inner) 40px; transition: background-color .4s; }
+  .mcard:hover { background: var(--ink-02); }
+  .mcard__img { aspect-ratio: 1.6; border-radius: 6px; background: var(--surface); display: grid; place-items: center; overflow: hidden; }
+  .mcard__img img { width: 82%; height: 82%; object-fit: contain; transition: transform 1s var(--ease-spring); }
+  .mcard:hover .mcard__img img { transform: scale(1.03); }
+  .mcard__body { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+  .mcard__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .mcard__meta { color: var(--ink-50); }
+  .mcard__tags { display: flex; gap: 6px; }
+  .chip { padding: 4px 8px; border-radius: 6px; }
+  .mcard__cta { margin-top: auto; padding-top: 12px; }
+  .mcard__corners { position: absolute; inset: -1px; pointer-events: none; z-index: 2; }
+  .mcard__corners i { position: absolute; width: 8px; height: 8px; border: 0 solid var(--ink); opacity: 0; transition: opacity .3s, transform .5s var(--ease-spring); }
+  .mcard__corners i:nth-child(1) { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; transform: translate(6px, 6px); }
+  .mcard__corners i:nth-child(2) { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; transform: translate(-6px, 6px); }
+  .mcard__corners i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; transform: translate(6px, -6px); }
+  .mcard__corners i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; transform: translate(-6px, -6px); }
+  .mcard:hover .mcard__corners i { opacity: 1; transform: none; }
+</style>

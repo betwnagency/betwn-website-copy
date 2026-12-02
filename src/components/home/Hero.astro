@@ -16,7 +16,6 @@ import Button from "../Button.astro";
           <h1 class="t-h1 hero__h1 words" aria-label="Design that keeps pace with your roadmap">{"Design that keeps pace with your roadmap".split(" ").map((w, i) => <span class="w" style={`--i:${i}`} aria-hidden="true">{w + " "}</span>)}</h1>
           <div class="hero__ctas mount" style="--d:1.2s">
             <Button variant="chat-light">Let’s chat?</Button>
-            <Button href="/#services" variant="glass">Our capabilities</Button>
           </div>
           <div class="hero__badges mount" style="--d:1.3s">
             <span class="badge">
@@ -92,11 +91,11 @@ import Button from "../Button.astro";
   .vc--yc b { display: grid; place-items: center; width: 22px; height: 22px; background: var(--white-20); font-weight: 500; font-size: 15px; }
 
   .hero__image {
-    position: relative; z-index: 3; height: 600px; border-radius: 16px; overflow: hidden;
+    position: relative; z-index: 3; height: 600px; border-radius: 8px; overflow: hidden;
     background: radial-gradient(120% 140% at 15% 0%, #f2eef2 0%, #c7c3cc 22%, #20242f 46%, #0c1018 70%) , #1a1d24;
     padding: 100px 100px 0; display: flex; justify-content: center;
   }
-  .hero__image img { width: 100%; height: auto; border-radius: 12px 12px 0 0; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  .hero__image img { width: 100%; height: auto; border-radius: 6px 6px 0 0; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
 
   @media (max-width: 1199.98px) {
     .hero { padding: 160px 0 80px; }
@@ -108,7 +107,7 @@ import Button from "../Button.astro";
   @media (max-width: 809.98px) {
     .hero { padding: 120px 0 60px; }
     .hero__right { gap: 32px; }
-    .hero__image { height: 300px; padding: 32px 16px 0; border-radius: 12px; }
+    .hero__image { height: 300px; padding: 32px 16px 0; border-radius: 6px; }
     .proofs__logos { flex-wrap: wrap; }
   }
 </style>

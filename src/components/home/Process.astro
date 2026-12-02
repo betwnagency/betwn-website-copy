@@ -1,5 +1,6 @@
 ---
 import SectionHead from "../SectionHead.astro";
+const ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 0 1 9 9M12 7a5 5 0 0 1 5 5M12 11a1 1 0 0 1 1 1M3 12a9 9 0 0 1 9-9M7 12a5 5 0 0 1 5-5M5 17a9 9 0 0 0 7 4M9 15a5 5 0 0 0 3 2"/></svg>`;
 const steps = [
   { title: "Discovery & scoping", img: "/images/process-meeting.png", body: "We align on goals, stakeholders and constraints, then agree a fixed scope, timeline and price before work begins." },
   { title: "Design & build", img: "/images/process-build.png", body: "Work ships in short, reviewable increments, so your team sees progress daily and decisions never wait for a big reveal." },
@@ -10,30 +11,19 @@ const steps = [
   <div class="rails"><span></span></div>
   <SectionHead num="[04]" label="How we work" right="Engagement model" title="A clear process from kickoff to handoff" />
   <div class="wrap process__wrap hline">
-    <div class="inner process__in" data-process>
-      <!-- progress line that fills as you scroll through the steps -->
-      <div class="track" aria-hidden="true">
-        <span class="track__fill"></span>
-        {steps.map((_, i) => <span class="node" style={`--i:${i}`}><b>{String(i + 1).padStart(2, "0")}</b></span>)}
-      </div>
+    <div class="inner process__in">
       <div class="cards">
         {steps.map((s, i) => (
-          <div class="card" style={`--i:${i}`} data-tilt>
-            <div class="card__img">
-              <span class="card__glow" aria-hidden="true"></span>
-              <img src={s.img} alt="" width="1024" height="768" loading="lazy" />
-            </div>
+          <div class="card blur-in" style={`--i:${i};--b:.25s`}>
+            <div class="card__img"><img src={s.img} alt="" width="1024" height="768" loading="lazy" style={`--k:${i}`} /></div>
             <div class="card__text">
-              <p class="t-16 card__title">
-                <span class="mono-12 card__num">{String(i + 1).padStart(2, "0")}</span>
-                {s.title}
-              </p>
+              <p class="t-16 card__title"><Fragment set:html={ICON} />{s.title}</p>
               <p class="t-14 card__body">{s.body}</p>
             </div>
           </div>
         ))}
       </div>
-      <p class="pill t-16">
+      <p class="pill t-16 blur-in" style="--b:.5s">
         <span class="pw">We run daily comms on</span>
         <span class="pi" style="--k:0"><svg width="30" height="30" viewBox="0 0 122.8 122.8" aria-label="Slack"><path d="M25.8 77.6a12.9 12.9 0 1 1-12.9-12.9h12.9v12.9zm6.5 0a12.9 12.9 0 0 1 25.8 0v32.3a12.9 12.9 0 1 1-25.8 0V77.6z" fill="#e01e5a"/><path d="M45.2 25.8a12.9 12.9 0 1 1 12.9-12.9v12.9H45.2zm0 6.5a12.9 12.9 0 0 1 0 25.8H12.9a12.9 12.9 0 1 1 0-25.8h32.3z" fill="#36c5f0"/><path d="M97 45.2a12.9 12.9 0 1 1 12.9 12.9H97V45.2zm-6.5 0a12.9 12.9 0 0 1-25.8 0V12.9a12.9 12.9 0 1 1 25.8 0v32.3z" fill="#2eb67d"/><path d="M77.6 97a12.9 12.9 0 1 1-12.9 12.9V97h12.9zm0-6.5a12.9 12.9 0 0 1 0-25.8h32.3a12.9 12.9 0 1 1 0 25.8H77.6z" fill="#ecb22e"/></svg></span>
         <span class="pw">daily Loom updates</span>
@@ -45,99 +35,29 @@ const steps = [
   </div>
 </section>
 
-<script>
-  const root = document.querySelector<HTMLElement>("[data-process]");
-  if (root) {
-    // reveal the cards once in view
-    new IntersectionObserver(([e], io) => { if (e.isIntersecting) { root.classList.add("is-in"); io.disconnect(); } }, { rootMargin: "0px 0px -20% 0px" }).observe(root);
-
-    // fill the progress line with scroll
-    const fill = root.querySelector<HTMLElement>(".track__fill");
-    const nodes = [...root.querySelectorAll<HTMLElement>(".node")];
-    const cards = [...root.querySelectorAll<HTMLElement>(".card")];
-    const onScroll = () => {
-      const r = root.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height * 0.9)));
-      fill?.style.setProperty("--p", String(p));
-      nodes.forEach((n, i) => { const on = p >= i / (nodes.length - 1) - 0.02; n.classList.toggle("on", on); cards[i]?.classList.toggle("lit", on); });
-    };
-    addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    // gentle 3D tilt that follows the pointer
-    if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
-      root.querySelectorAll<HTMLElement>("[data-tilt]").forEach((card) => {
-        card.addEventListener("pointermove", (e) => {
-          const r = card.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-          card.style.setProperty("--rx", `${-y * 8}deg`); card.style.setProperty("--ry", `${x * 10}deg`);
-          card.style.setProperty("--mx", `${(x + 0.5) * 100}%`); card.style.setProperty("--my", `${(y + 0.5) * 100}%`);
-        });
-        card.addEventListener("pointerleave", () => { card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); });
-      });
-    }
-  }
-</script>
-
 <style>
   .process { position: relative; background: var(--paper); padding: 80px 0; }
   .process__wrap { border-bottom: 1px solid var(--line); position: relative; z-index: 1; }
-  .process__in { display: flex; flex-direction: column; align-items: center; gap: 48px; padding: 64px var(--inner) 80px; }
-
-  /* progress track */
-  .track { position: relative; width: 100%; height: 28px; }
-  .track::before, .track__fill { content: ""; position: absolute; left: calc(100% / 6); right: calc(100% / 6); top: 50%; height: 1px; background: var(--ink-06); }
-  .track__fill { background: var(--blue); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); transition: transform .3s linear; }
-  .node { position: absolute; top: 0; left: calc(100% / 6 + var(--i) * 100% / 3); transform: translateX(-50%) scale(.6); opacity: 0;
-    width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); border: 1px solid var(--ink-15);
-    transition: opacity .6s var(--ease-spring), transform .8s var(--ease-spring), background-color .4s, border-color .4s, color .4s; }
-  .node b { font: 500 10px/1 var(--font-mono); color: var(--ink-50); transition: color .4s; }
-  .is-in .node { opacity: 1; transform: translateX(-50%); transition-delay: calc(.2s + var(--i) * .12s); }
-  .node.on { background: var(--blue); border-color: var(--blue); box-shadow: 0 0 0 6px rgba(52,91,231,.12); }
-  .node.on b { color: #fff; }
-
-  /* cards */
-  .cards { display: flex; gap: 24px; width: 100%; perspective: 1200px; }
-  .card { flex: 1; display: flex; flex-direction: column; gap: 16px;
-    opacity: 0; transform: translateY(40px) scale(.94); filter: blur(10px);
-    transition: opacity .9s var(--ease-spring), transform 1.1s var(--ease-spring), filter .9s var(--ease-spring);
-    transition-delay: calc(.15s + var(--i) * .14s); }
-  .is-in .card { opacity: 1; transform: none; filter: none; }
-  .card__img { position: relative; background: var(--surface-2); border-radius: 12px; aspect-ratio: 1.15; display: grid; place-items: center; overflow: hidden;
-    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d;
-    transition: transform .6s var(--ease-spring), box-shadow .5s, outline-color .5s; outline: 1px solid transparent; outline-offset: -1px; }
-  .card:hover .card__img { box-shadow: 0 24px 48px -24px rgba(0,0,0,.25); }
-  .card.lit .card__img { outline-color: rgba(52,91,231,.25); }
-  .card__glow { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
-    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(52,91,231,.14), transparent 70%); }
-  .card:hover .card__glow { opacity: 1; }
-  .card__img img { width: 92%; height: auto; animation: float 6s ease-in-out infinite; animation-delay: calc(var(--i) * -2s); transition: transform .6s var(--ease-spring); }
-  .card:hover .card__img img { transform: translateZ(30px) scale(1.03); }
-  @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+  .process__in { display: flex; flex-direction: column; align-items: center; gap: 60px; padding: 80px var(--inner); }
+  .cards { display: flex; gap: 24px; width: 100%; }
+  .card { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+  .card__img { background: var(--surface-2); border-radius: 6px; aspect-ratio: 1.15; display: grid; place-items: center; overflow: hidden; }
+  /* each illustration drifts very gently, out of step with its neighbours */
+  .card__img img { width: 92%; height: auto; animation: drift 9s ease-in-out infinite; animation-delay: calc(var(--k) * -3s); }
+  @keyframes drift { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.01); } }
   .card__text { display: flex; flex-direction: column; gap: 8px; }
-  .card__title { color: var(--ink); display: flex; align-items: center; gap: 8px; transition: color .4s; }
-  .card.lit .card__title { color: var(--blue); }
-  .card__num { color: var(--ink-50); }
-  .card__body { color: var(--ink-50); max-width: 360px; }
-
-  /* comms pill: words fade in, app icons pop */
-  .pill { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; color: var(--ink-80);
-    padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--ink-02); }
+  .card__title { color: var(--blue); display: flex; align-items: center; gap: 6px; }
+  .card__body { color: var(--ink-50); }
+  .pill { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; color: var(--ink-80); }
   .pill img { object-fit: contain; }
-  .pw { opacity: 0; transform: translateY(8px); transition: opacity .6s ease, transform .8s var(--ease-spring); transition-delay: .7s; }
-  .pi { display: inline-grid; opacity: 0; transform: scale(.3) rotate(-25deg); transition: opacity .3s, transform .7s cubic-bezier(.34, 1.8, .5, 1); transition-delay: calc(.85s + var(--k) * .15s); }
-  .is-in .pw, .is-in .pi { opacity: 1; transform: none; }
+  /* app icons pop in after the sentence appears */
+  .pi { display: inline-grid; opacity: 0; transform: scale(.3) rotate(-25deg); transition: opacity .3s, transform .7s cubic-bezier(.34, 1.8, .5, 1); transition-delay: calc(.9s + var(--k) * .15s); }
+  :global(.grid-in) .pi { opacity: 1; transform: none; }
   .pi:hover { animation: wiggle .5s ease; }
   @keyframes wiggle { 30% { transform: rotate(-12deg) scale(1.15); } 60% { transform: rotate(8deg) scale(1.1); } }
-
   @media (max-width: 809.98px) {
-    .track { display: none; }
     .cards { flex-direction: column; }
     .process__in { padding: 40px var(--inner); gap: 40px; }
-    .pill { border-radius: 16px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .card, .node, .pw, .pi { opacity: 1 !important; transform: none !important; filter: none !important; }
-    .card__img img { animation: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { .card__img img { animation: none; } .pi { opacity: 1; transform: none; } }
 </style>

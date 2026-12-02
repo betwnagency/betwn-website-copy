@@ -8,7 +8,7 @@ const { title = "Questions, answered" } = Astro.props;
 <section class="faq" id="faqs">
   <div class="rails"><span></span></div>
   <SectionHead num="[07]" label="FAQs" right="Before you book" title={title} />
-  <div class="wrap faq__wrap">
+  <div class="wrap faq__wrap hline">
     <div class="inner faq__in reveal" style="--d:.4s">
       <div class="faq__contact">
         <div class="bars" aria-hidden="true"></div>
@@ -18,7 +18,7 @@ const { title = "Questions, answered" } = Astro.props;
             <p class="t-15 muted">Talk to a founder directly, with no account managers in between.</p>
           </div>
           <div class="faq__btns">
-            <Button href="/contact#hero" variant="soft" size="sm" icon="/images/google-meet.png">Book a Call</Button>
+            <Button href="https://cal.com/betwn-studios/15min" variant="soft" size="sm" icon="/images/google-meet.png">Book a Call</Button>
             <Button href="https://wa.me/919395877947" variant="soft" size="sm" icon="/images/whatsapp.png" external>Send Message</Button>
           </div>
         </div>
@@ -32,9 +32,9 @@ const { title = "Questions, answered" } = Astro.props;
               <svg class="faq__icon" width="21" height="21" viewBox="0 0 21 21" aria-hidden="true"><path d="M10.5 3v15M3 10.5h15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
             </summary>
             <div class="faq__a">{f.a.map((p) => <p class="t-15">{p}</p>)}</div>
+            <span class="faq__corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </details>
         ))}
-        <div class="corners"><i></i><i></i><i></i><i></i></div>
       </div>
     </div>
   </div>
@@ -78,13 +78,22 @@ const { title = "Questions, answered" } = Astro.props;
   .faq__contact-body .muted { color: var(--ink-50); margin-top: 4px; }
   .faq__btns { display: flex; gap: 8px; flex-wrap: wrap; }
   .faq__list { flex: 1; position: relative; }
-  .faq__item { border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); transition: background-color .4s; }
+  .faq__item:last-of-type { border-bottom: 0; }
+  .faq__item { position: relative; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); transition: background-color .4s; }
   .faq__item:hover, .faq__item[open] { background: var(--ink-02); }
   .faq__item summary {
     list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;
     padding: 24px 16px;
   }
   .faq__item summary::-webkit-details-marker { display: none; }
+  /* black corners mark the open question */
+  .faq__corners { position: absolute; inset: -1px; pointer-events: none; z-index: 2; }
+  .faq__corners i { position: absolute; width: 8px; height: 8px; border: 0 solid var(--ink); opacity: 0; transition: opacity .3s, transform .5s var(--ease-spring); }
+  .faq__corners i:nth-child(1) { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; transform: translate(6px, 6px); }
+  .faq__corners i:nth-child(2) { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; transform: translate(-6px, 6px); }
+  .faq__corners i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; transform: translate(6px, -6px); }
+  .faq__corners i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; transform: translate(-6px, -6px); }
+  .faq__item.is-open .faq__corners i { opacity: 1; transform: none; }
   .faq__icon { transition: transform .5s var(--ease-spring); flex: none; }
   .faq__item.is-open .faq__icon { transform: rotate(135deg); }
   .faq__item summary span { transition: transform .5s var(--ease-spring); }

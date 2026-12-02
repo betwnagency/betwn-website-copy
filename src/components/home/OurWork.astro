@@ -20,7 +20,7 @@ import { caseStudies, TAGS, STACK } from "../../data/caseStudies";
           <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </button>
       ))}
-      <a class="tile-cta" href="https://cal.com/betwn-studios/15min" data-cal-link="betwn-studios/15min" data-cal-config='{"layout":"month_view"}' style={`--i:${caseStudies.length}`}>
+      <a class="tile-cta" href="https://cal.com/betwn-studios/15min" data-cal="betwn-studios/15min" style={`--i:${caseStudies.length}`}>
         <span class="t-14">Your company?</span>
         <span class="mono-10 tile-cta__sub">Book a call →</span>
       </a>
@@ -34,7 +34,6 @@ import { caseStudies, TAGS, STACK } from "../../data/caseStudies";
           <div class="case__left">
             <div class="case__top">
               <div class="case__tags">{c.tags.map((t) => <span class="t-12 chip" style={`background:${TAGS[t].bg};color:${TAGS[t].fg}`}>{TAGS[t].label}</span>)}</div>
-              <p class="mono-12 muted">{c.client} · {c.industry}</p>
               <h3 class="t-h6">{c.title}</h3>
               <p class="t-15 muted">{c.summary}</p>
             </div>
@@ -81,6 +80,8 @@ import { caseStudies, TAGS, STACK } from "../../data/caseStudies";
 <style>
   .work { position: relative; background: var(--paper); padding-bottom: 80px; }
   .work__spacer { height: 80px; }
+  .tiles-wrap { border-bottom: 1px solid var(--line); }
+  .case-wrap { border-bottom: 1px solid var(--line); }
   .tiles { display: grid; grid-template-columns: repeat(6, 1fr); position: relative; }
   .tile, .tile-cta {
     position: relative; height: 96px; display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -91,12 +92,13 @@ import { caseStudies, TAGS, STACK } from "../../data/caseStudies";
   .tiles > :nth-child(n+7) { border-bottom: 0; }
   .tile:hover, .tile-cta:hover { background: var(--ink-02); }
   .tile__word { font-size: 20px; font-weight: 600; letter-spacing: -0.04em; color: var(--ink); opacity: .55; transition: opacity .4s, transform .5s var(--ease-spring); }
-  .tile:hover .tile__word, .tile.is-active .tile__word { opacity: 1; transform: scale(1.04); }
+  .tile:hover .tile__word, .tile.is-active .tile__word { opacity: 1; }
   .tile-cta { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--ink); text-align: center; }
   .tile-cta__sub { color: var(--blue); transition: transform .4s var(--ease-spring); }
   .tile-cta:hover .tile-cta__sub { transform: translateX(4px); }
   .tile img { width: auto; max-width: 70%; object-fit: contain; opacity: .55; filter: grayscale(1) var(--logo-filter); transition: opacity .4s, transform .5s var(--ease-spring); position: relative; z-index: 1; }
-  .tile:hover img, .tile.is-active img { opacity: 1; transform: scale(1.04); }
+  .tile:hover img, .tile.is-active img { opacity: 1; }
+  .tile:not(.is-active):hover img, .tile:not(.is-active):hover .tile__word { transform: scale(1.04); }
   .tile__bar { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
   .tile__bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--ink-05); }
   .tile.is-active .tile__bar i { animation: tileFill 7s linear forwards; }
@@ -129,7 +131,7 @@ import { caseStudies, TAGS, STACK } from "../../data/caseStudies";
   .stack__logo { width: auto; height: 20px; object-fit: contain; }
   .stack__logo--webflow { height: 15px; }
   .case__btns { display: flex; gap: 12px; flex-wrap: wrap; }
-  .case__right { flex: 1; aspect-ratio: 1.15556; background: var(--surface); border-radius: 12px; display: grid; place-items: center; overflow: hidden; }
+  .case__right { flex: 1; aspect-ratio: 1.15556; background: var(--surface); border-radius: 6px; display: grid; place-items: center; overflow: hidden; }
   .case__right img { width: 88%; height: 88%; object-fit: contain; transform: scale(1.04); transition: transform 1.2s var(--ease-spring); }
   .case.is-active .case__right img { transform: none; }
   .case__right:hover img { transform: scale(1.02); }

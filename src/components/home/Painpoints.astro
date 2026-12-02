@@ -18,9 +18,9 @@ const points = [
     </div>
   </div>
   <div class="wrap pain__grid-wrap">
-    <div class="inner pain__grid reveal" style="--d:.4s">
-      {points.map((p) => (
-        <div class="pain__card">
+    <div class="inner pain__grid">
+      {points.map((p, i) => (
+        <div class="pain__card blur-in" style={`--i:${i};--b:.35s`}>
           <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 3h16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-9l-4.5 3.5V18H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm4 5v4h2.2c0 1-.6 1.7-1.6 2l.4 1c2-.5 3-2 3-4V8H8zm5 0v4h2.2c0 1-.6 1.7-1.6 2l.4 1c2-.5 3-2 3-4V8h-4z"/></svg>
           <p class="t-15"><strong>{p.strong}</strong> <span>{p.rest}</span></p>
         </div>

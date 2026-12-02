@@ -36,7 +36,7 @@ export type CaseStudy = {
   approach: string[]; // what we did, 3 short points
   outcome: string;
   image: string;     // preview image
-  gallery: string[]; // showcase images on the case study page
+  gallery: string[]; // 8 showcase images on the case study page (placeholders for now)
   stack: Stack[];
 };
 
@@ -52,7 +52,7 @@ export const caseStudies: CaseStudy[] = [
     challenge: "Lapy’s product had outgrown its first website. Enterprise prospects were arriving through referrals, but the site still spoke to early adopters and did little to support a procurement-led sale.",
     approach: ["Reworked the messaging hierarchy around the problems buyers report to leadership", "Built a modular page system in Framer so marketing can launch new pages in hours", "Added proof points, security information and clear routes to a sales conversation"],
     outcome: "A site that holds up in front of a buying committee, and a marketing team that ships pages on its own schedule.",
-    image: A, gallery: [A, B, B, A],
+    image: A, gallery: [A, B, B, A, A, B, B, A],
   },
   {
     slug: "socialscale", client: "Socialscale", logo: "/images/logos/socialscale.webp", logoH: 16, industry: "Creator commerce", year: "2026",
@@ -62,7 +62,7 @@ export const caseStudies: CaseStudy[] = [
     challenge: "New accounts were stalling between sign-up and their first live campaign. The flow asked for too much up front and gave little sense of progress.",
     approach: ["Mapped every step of activation and removed what could wait until later", "Designed a guided setup that adapts to brands and creators separately", "Documented the patterns as reusable components for the product team"],
     outcome: "A shorter, clearer path to first value, built on components the team can reuse across the product.",
-    image: B, gallery: [B, A, A, B],
+    image: B, gallery: [B, A, A, B, B, A, A, B],
   },
   {
     slug: "river", client: "River", logo: "/images/logos/river.webp", industry: "Fintech", year: "2025",
@@ -72,7 +72,7 @@ export const caseStudies: CaseStudy[] = [
     challenge: "River sells into teams that read the fine print. The previous site was light on detail and heavy on claims, which slowed down serious evaluations.",
     approach: ["Structured product pages around use cases, with depth available on demand", "Designed a calm, data-forward visual language that signals reliability", "Built in Webflow with a CMS the team fully owns"],
     outcome: "A site that answers the questions buyers used to raise on calls, so sales conversations start further along.",
-    image: A, gallery: [A, B, A, B],
+    image: A, gallery: [A, B, A, B, A, B, A, B],
   },
   {
     slug: "aceternity", client: "Aceternity", logo: "/images/logos/icon-ceternity.webp", logoH: 24, industry: "Developer tools", year: "2025",
@@ -82,7 +82,7 @@ export const caseStudies: CaseStudy[] = [
     challenge: "Developers judge a UI library in seconds. The site had to load fast, feel crafted, and get people to a component they could copy straight away.",
     approach: ["Designed browsing and search around how developers actually look for components", "Created motion guidelines so every interaction felt consistent", "Delivered production-ready specs for the Next.js build"],
     outcome: "A faster route from landing to copying a component, and a site that reflects the quality of the library itself.",
-    image: B, gallery: [B, A, B, A],
+    image: B, gallery: [B, A, B, A, B, A, B, A],
   },
   {
     slug: "closeai", client: "CloseAI", logo: "/images/logos/closeai.webp", industry: "AI", year: "2025",
@@ -92,7 +92,7 @@ export const caseStudies: CaseStudy[] = [
     challenge: "The team needed to explain a new category of product to buyers who had seen many AI demos. Clarity mattered more than spectacle.",
     approach: ["Designed the main product surfaces with a focus on trust and control", "Turned real product screens into the centrepiece of the website", "Shipped the site in Framer with room for new launches"],
     outcome: "One coherent experience from first visit to first use, launched on the team’s timeline.",
-    image: A, gallery: [A, B, B, A],
+    image: A, gallery: [A, B, B, A, A, B, B, A],
   },
   {
     slug: "ordina", client: "Ordina", industry: "Operations software", year: "2025",
@@ -102,7 +102,7 @@ export const caseStudies: CaseStudy[] = [
     challenge: "Several teams were shipping features in parallel, and the product had drifted into inconsistent patterns that slowed every review.",
     approach: ["Audited the live product and consolidated duplicate components", "Defined tokens, components and usage guidance in Figma", "Ran handoff sessions with engineering to align on implementation"],
     outcome: "Fewer one-off decisions, quicker reviews, and a product that looks like one team built it.",
-    image: B, gallery: [B, A, A, B],
+    image: B, gallery: [B, A, A, B, B, A, A, B],
   },
   {
     slug: "payme", client: "Payme", logo: "/images/logos/payme.webp", industry: "Payments", year: "2025",
@@ -112,7 +112,7 @@ export const caseStudies: CaseStudy[] = [
     challenge: "Verification and setup steps were necessary but confusing, and the dashboard buried the numbers customers checked most often.",
     approach: ["Reordered onboarding so required steps feel guided rather than bureaucratic", "Brought balances, payouts and alerts to the top of the dashboard", "Designed clear empty, error and pending states throughout"],
     outcome: "A calmer, clearer product for the moments that matter most to a business: getting set up and getting paid.",
-    image: A, gallery: [A, B, A, B],
+    image: A, gallery: [A, B, A, B, A, B, A, B],
   },
   {
     slug: "hypesonic", client: "Hypesonic", logo: "/images/logos/hypesonic.webp", logoH: 14, industry: "Media & marketing", year: "2025",
@@ -122,7 +122,7 @@ export const caseStudies: CaseStudy[] = [
     challenge: "The brand stood out, but the site read as a portfolio rather than a partner. Bigger clients needed to see process, scale and results.",
     approach: ["Introduced a clear service structure and case-led storytelling", "Used motion to add energy without getting in the way of reading", "Built in Framer so the team can publish new work quickly"],
     outcome: "A site that still feels like Hypesonic, now built to win larger engagements.",
-    image: B, gallery: [B, A, B, A],
+    image: B, gallery: [B, A, B, A, B, A, B, A],
   },
   {
     slug: "cerno", client: "Cerno", industry: "Data & analytics", year: "2024",
@@ -132,7 +132,7 @@ export const caseStudies: CaseStudy[] = [
     challenge: "Cerno’s data was powerful but hard to interpret. Customers exported to spreadsheets instead of using the product.",
     approach: ["Designed dashboards around the questions customers ask most", "Created a chart and table system that stays legible at any density", "Rebuilt the website to show the product working with real scenarios"],
     outcome: "A product people can read in seconds, and a website that shows it.",
-    image: A, gallery: [A, B, B, A],
+    image: A, gallery: [A, B, B, A, A, B, B, A],
   },
   {
     slug: "promptbar", client: "Promptbar", industry: "AI", year: "2026",
@@ -142,7 +142,7 @@ export const caseStudies: CaseStudy[] = [
     challenge: "Setting up an AI agent involves several decisions at once. The product needed to feel simple for teams without hiding the controls they need.",
     approach: ["Designed a step-by-step onboarding for adding sources and configuring the agent", "Designed the on-site launcher and chat experience visitors interact with", "Built the marketing site to demonstrate the product in context"],
     outcome: "A setup flow teams can finish in one sitting, and an on-site experience that feels native to every website it lives on.",
-    image: B, gallery: [B, A, A, B],
+    image: B, gallery: [B, A, A, B, B, A, A, B],
   },
   {
     slug: "molto", client: "Molto", industry: "Consumer", year: "2024",
@@ -152,7 +152,7 @@ export const caseStudies: CaseStudy[] = [
     challenge: "Molto was growing quickly across channels, and its visual identity hadn’t kept up. Each new touchpoint looked slightly different.",
     approach: ["Defined a flexible identity: type, colour, layout and voice", "Designed the website as the flagship expression of the brand", "Delivered guidelines and templates for the in-house team"],
     outcome: "A consistent brand across every channel, and the tools to keep it that way as the team grows.",
-    image: A, gallery: [A, B, A, B],
+    image: A, gallery: [A, B, A, B, A, B, A, B],
   },
 ];
 

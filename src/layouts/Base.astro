@@ -37,10 +37,17 @@ const {
     </div>
 
     <script is:inline>
-      // Cal.com booking popup — any element with data-cal-link opens it.
+      // Cal.com booking popup — any element with data-cal opens it.
       (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
       Cal("init", { origin: "https://cal.com" });
       Cal("ui", { theme: "light", hideEventTypeDetails: false, layout: "month_view" });
+      // Every "Let's chat" / booking link opens the Cal.com calendar as an overlay on this page.
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest("[data-cal]");
+        if (!a || e.metaKey || e.ctrlKey) return;
+        e.preventDefault();
+        Cal("modal", { calLink: a.getAttribute("data-cal"), config: { layout: "month_view", theme: "light" } });
+      });
     </script>
 
     <script>
@@ -72,18 +79,17 @@ const {
       const sections = [...document.querySelectorAll<HTMLElement>("main > section:not(.hero), [data-grid]")];
       sections.forEach((s) => {
         s.setAttribute("data-grid", "");
-        if (!s.querySelector(":scope > .grid-dot")) { const dot = document.createElement("span"); dot.className = "grid-dot"; dot.setAttribute("aria-hidden", "true"); s.prepend(dot); }
       });
       const gridIO = new IntersectionObserver(
         (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("grid-in"); gridIO.unobserve(e.target); } }),
-        { rootMargin: "0px 0px -15% 0px" }
+        { rootMargin: "0px 0px -10% 0px" }
       );
       sections.forEach((s) => gridIO.observe(s));
 
       // fade + slide-up when elements scroll into view (Framer "appear" effect)
       const io = new IntersectionObserver(
         (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
-        { rootMargin: "0px 0px -8% 0px" }
+        { rootMargin: "0px 0px 0px 0px", threshold: 0.01 }
       );
       document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
     </script>
@@ -95,13 +101,13 @@ const {
         writing-mode: vertical-rl;
         display: flex; align-items: center; gap: 8px;
         padding: 12px 6px; border-radius: 6px;
-        background: var(--paper); border: 1px solid var(--ink-06);
-        color: var(--ink); font-size: 12px; font-weight: 500;
+        background: #171717; border: 1px solid rgba(255,255,255,.12);
+        color: #fff; font-size: 12px; font-weight: 500;
         transition: background-color .4s, color .4s, border-color .4s;
       }
-      .expert-tab path { fill: var(--ink); transition: fill .4s; }
-      .expert-tab.on-dark { background: #171717; color: #fff; border-color: var(--white-20); }
-      .expert-tab.on-dark path { fill: #fff; }
+      .expert-tab path { fill: #fff; transition: fill .4s; }
+      .expert-tab.on-dark { background: #fff; color: #171717; border-color: rgba(23,23,23,.08); }
+      .expert-tab.on-dark path { fill: #171717; }
       .expert-tab svg { transform: rotate(90deg); }
       @media (max-width: 809.98px) { .expert-tab { display: none; } }
     </style>

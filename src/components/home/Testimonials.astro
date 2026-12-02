@@ -2,25 +2,28 @@
 import SectionHead from "../SectionHead.astro";
 const quote = "We need this to be clean and must be very component-driven, because it's simply faster to build that way. For us specifically, it's not the brand, animations, or fancy visuals that sell";
 const longQuote = "We need this to be clean and must be very component-driven, because it's simply faster to build that way. For us specifically, it's not the brand, animations, or fancy visuals that sell, it's the content. So it needs to be clean, content must be clear, but it also needs to have that delicate touch.";
-const cards = [{ kearney: true }, { kearney: true }, { kearney: false }];
+import { testimonials } from "../../data/testimonials";
+const slots = [0, 1, 2].map((i) => testimonials[i % testimonials.length]);
 const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 3h16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-9l-4.5 3.5V18H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm4 5v4h2.2c0 1-.6 1.7-1.6 2l.4 1c2-.5 3-2 3-4V8H8zm5 0v4h2.2c0 1-.6 1.7-1.6 2l.4 1c2-.5 3-2 3-4V8h-4z"/></svg>`;
 ---
 <section class="tst dark" id="testimonials">
   <div class="rails"><span></span></div>
   <SectionHead num="[05]" label="Testimonials" right="Client voices" title="What our clients say" dark />
   <div class="wrap tst__wrap">
-    <div class="inner tst__in reveal" style="--d:.4s">
-      <div class="tst__grid">
-        {cards.map((c) => (
-          <div class="tcard">
-            <div class="tcard__top">
-              {c.kearney ? <span class="kearney">KEARNEY</span> : <img src="/images/testimonial-logo.png" alt="Metricbooks" height="19" class="tcard__logo" />}
-              <Fragment set:html={QuoteIcon} />
-            </div>
-            <p class="t-14 tcard__quote">{quote}</p>
-            <div>
-              <p class="t-14">Chloe Finley</p>
-              <p class="t-14 tcard__role">Senior Product Manager @Qmin</p>
+    <div class="inner tst__in">
+      <div class="tst__grid" data-tst={JSON.stringify(testimonials)}>
+        {slots.map((t, i) => (
+          <div class="tcard" data-slot={i}>
+            <div class="tcard__fade">
+              <div class="tcard__top">
+                <span class="tcard__brand">{t.logo === "kearney" ? <span class="kearney">KEARNEY</span> : <img src={t.logo} alt="" height="19" class="tcard__logo" />}</span>
+                <Fragment set:html={QuoteIcon} />
+              </div>
+              <p class="t-14 tcard__quote">{t.quote}</p>
+              <div>
+                <p class="t-14 tcard__name">{t.name}</p>
+                <p class="t-14 tcard__role">{t.role}</p>
+              </div>
             </div>
           </div>
         ))}
@@ -54,13 +57,44 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
   </div>
 </section>
 
+<script>
+  // The three cards take turns: one card at a time blurs out, swaps to the
+  // next testimonial in the list, and blurs back in (as on the Framer site).
+  const grid = document.querySelector<HTMLElement>("[data-tst]");
+  if (grid && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const list = JSON.parse(grid.dataset.tst || "[]") as { quote: string; name: string; role: string; logo: string }[];
+    const cards = [...grid.querySelectorAll<HTMLElement>("[data-slot]")];
+    let next = 3, turn = 0, timer = 0;
+    const fill = (card: HTMLElement, t: (typeof list)[number]) => {
+      card.querySelector(".tcard__quote")!.textContent = t.quote;
+      card.querySelector(".tcard__name")!.textContent = t.name;
+      card.querySelector(".tcard__role")!.textContent = t.role;
+      card.querySelector(".tcard__brand")!.innerHTML = t.logo === "kearney" ? '<span class="kearney">KEARNEY</span>' : `<img src="${t.logo}" alt="" height="19" class="tcard__logo">`;
+    };
+    const step = () => {
+      const card = cards[turn % cards.length];
+      const t = list[next % list.length];
+      turn++; next++;
+      card.classList.add("is-out");
+      setTimeout(() => { fill(card, t); card.classList.remove("is-out"); }, 700);
+    };
+    const start = () => { clearInterval(timer); timer = window.setInterval(step, 3600); };
+    new IntersectionObserver(([e]) => (e.isIntersecting ? start() : clearInterval(timer))).observe(grid);
+  }
+</script>
+
 <style>
   .tst { position: relative; padding: 80px 0; }
   .tst__wrap { border-bottom: 1px solid var(--line-dark); position: relative; z-index: 1; }
   .tst__in { display: flex; flex-direction: column; gap: 80px; padding-bottom: 80px; }
   .tst__grid { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line-dark); }
-  .tcard { padding: 24px 16px 32px; display: flex; flex-direction: column; gap: 32px; border-right: 1px solid var(--line-dark); }
+  .tcard { padding: 24px 16px 32px; border-right: 1px solid var(--line-dark); }
   .tcard:last-child { border-right: 0; }
+  .tcard__fade { display: flex; flex-direction: column; gap: 32px; height: 100%;
+    transition: opacity .7s cubic-bezier(.4, 0, .2, 1), filter .7s cubic-bezier(.4, 0, .2, 1), transform .7s cubic-bezier(.4, 0, .2, 1); }
+  .tcard.is-out .tcard__fade { opacity: 0; filter: blur(10px); transform: translateY(-4px); }
+  .tcard__fade :global(.kearney) { font-size: 17px; letter-spacing: 0.28em; color: #fff; line-height: 19px; }
+  .tcard__fade :global(.tcard__logo) { height: 19px; width: auto; }
   .tcard__top { display: flex; justify-content: space-between; align-items: center; }
   .tcard__logo { height: 19px; width: auto; }
   .kearney { font-size: 17px; letter-spacing: 0.28em; font-weight: 400; color: #fff; line-height: 19px; align-self: flex-start; }

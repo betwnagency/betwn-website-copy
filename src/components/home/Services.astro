@@ -14,7 +14,7 @@ const FIGMA = `<svg class="tool__svg" viewBox="0 0 38 57" aria-hidden="true"><pa
       ))}
       <span class="svc__indicator" aria-hidden="true"></span>
     </div></div>
-    <div class="wrap hline">
+    <div class="wrap hline svc__stage-wrap">
       <div class="inner svc__stage">
         {services.map((s, i) => (
           <div class:list={["svc__panel", { "is-active": i === 0 }]} role="tabpanel" data-panel={i} aria-hidden={i === 0 ? "false" : "true"}>
@@ -78,9 +78,11 @@ const FIGMA = `<svg class="tool__svg" viewBox="0 0 38 57" aria-hidden="true"><pa
   .svc__indicator { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--blue); transition: transform .6s var(--ease-spring), width .6s var(--ease-spring); }
 
   .svc__stage { display: grid; }
+  .svc__stage-wrap { border-bottom: 1px solid var(--line); }
+  .svc__tabs-wrap > .wrap:first-child { border-bottom: 1px solid var(--line); }
   .svc__panel { grid-area: 1 / 1; display: flex; gap: 48px; padding: 48px var(--inner);
-    opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
-  .svc__panel.is-active { opacity: 1; visibility: visible; transition: opacity .5s ease, visibility 0s; }
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
+  .svc__panel.is-active { opacity: 1; visibility: visible; transition: opacity .35s ease, visibility 0s; }
   .svc__left { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 80px; padding: 32px 0; }
   .svc__top { display: flex; flex-direction: column; gap: 16px; max-width: 600px; }
   .svc__heading { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -89,20 +91,14 @@ const FIGMA = `<svg class="tool__svg" viewBox="0 0 38 57" aria-hidden="true"><pa
   .muted { color: var(--ink-50); }
   .svc__bottom { display: flex; flex-direction: column; gap: 16px; }
   .svc__btns { display: flex; gap: 8px; flex-wrap: wrap; }
-  .svc__right { flex: 1; aspect-ratio: 1.15556; background: var(--surface); border-radius: 12px; display: grid; place-items: center; overflow: hidden; }
+  .svc__right { flex: 1; aspect-ratio: 1.15556; background: var(--surface); border-radius: 6px; display: grid; place-items: center; overflow: hidden; }
   .svc__right img { width: 86%; height: 86%; object-fit: contain; }
 
-  /* panel content animates in piece by piece when its tab is selected */
-  .svc__panel .svc__word, .svc__panel .tool, .svc__panel .muted, .svc__panel .t-price, .svc__panel .svc__btns, .svc__panel .svc__right img {
-    opacity: 0; transform: translateY(14px); filter: blur(6px);
-    transition: opacity .5s ease, transform .8s var(--ease-spring), filter .6s ease;
-  }
-  .svc__panel.is-active .svc__word { opacity: 1; transform: none; filter: none; transition-delay: .05s; }
-  .svc__panel.is-active .tool { opacity: 1; transform: none; filter: none; transition-delay: calc(.12s + var(--k) * .06s); }
-  .svc__panel.is-active .muted, .svc__panel.is-active .t-price { opacity: 1; transform: none; filter: none; transition-delay: .2s; }
-  .svc__panel.is-active .svc__btns { opacity: 1; transform: none; filter: none; transition-delay: .28s; }
-  .svc__panel .svc__right img { transform: scale(.96) translateY(14px); }
-  .svc__panel.is-active .svc__right img { opacity: 1; transform: none; filter: none; transition-delay: .1s; }
+  /* tab switch: the copy settles in as one block, the image eases in a beat later */
+  .svc__left { opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .7s cubic-bezier(.22, 1, .36, 1); }
+  .svc__panel.is-active .svc__left { opacity: 1; transform: none; transition-delay: .08s; }
+  .svc__right img { opacity: 0; transform: scale(1.03); transition: opacity .6s ease, transform 1.2s cubic-bezier(.22, 1, .36, 1); }
+  .svc__panel.is-active .svc__right img { opacity: 1; transform: none; transition-delay: .15s; }
 
   @media (max-width: 1199.98px) {
     .svc__tabs { overflow-x: auto; scrollbar-width: none; }

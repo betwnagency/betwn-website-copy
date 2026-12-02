@@ -3,13 +3,10 @@ import LogoMark from "./LogoMark.astro";
 import Button from "./Button.astro";
 
 const links = [
-  { label: "Our work", href: "/work" },
-  { label: "About Us", href: "/#about-us" },
-  { label: "Process", href: "/#process" },
-  { label: "Testimonials", href: "/#testimonials" },
+  { label: "Work", href: "/work" },
   { label: "Services", href: "/#services" },
-  { label: "FAQs", href: "/#faqs" },
-  { label: "Contact", href: "/contact" },
+  { label: "Process", href: "/#process" },
+  { label: "About", href: "/#about-us" },
 ];
 ---
 <header class="nav dark" id="nav">
@@ -30,7 +27,7 @@ const links = [
       <a class="nav__figma" href="/work" aria-label="Our design work">
         <svg width="14" height="20" viewBox="0 0 38 57" aria-hidden="true"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>
       </a>
-      <a class="nav__cta" href="https://cal.com/betwn-studios/15min" data-cal-link="betwn-studios/15min" data-cal-config='{"layout":"month_view"}'>
+      <a class="nav__cta" href="https://cal.com/betwn-studios/15min" data-cal="betwn-studios/15min">
         <img src="/images/google-meet.png" alt="" width="20" height="20" />
         <span>Let's chat?</span>
       </a>
