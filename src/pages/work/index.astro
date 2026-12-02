@@ -201,7 +201,7 @@ const count = (t: string) => caseStudies.filter((c) => c.tags.includes(t as any)
   /* command palette */
   .pal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: start center; padding-top: 14vh; }
   .pal__backdrop { position: absolute; inset: 0; background: rgba(12,17,21,.45); backdrop-filter: blur(4px); opacity: 0; transition: opacity .25s ease; }
-  .pal__box { position: relative; width: min(620px, calc(100vw - 32px)); background: var(--paper); border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.3), 0 0 0 1px var(--ink-06); overflow: hidden;
+  .pal__box { position: relative; width: min(680px, calc(100vw - 32px)); background: var(--paper); border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.3), 0 0 0 1px var(--ink-06); overflow: hidden;
     opacity: 0; transform: translateY(-8px) scale(.98); transition: opacity .25s ease, transform .35s var(--ease-spring); }
   .pal.is-open .pal__backdrop { opacity: 1; }
   .pal.is-open .pal__box { opacity: 1; transform: none; }
