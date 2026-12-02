@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+import AskBolt from "../components/AskBolt.astro";
 
 interface Props { title?: string; description?: string }
 const {
@@ -47,6 +48,7 @@ const {
     <Nav />
     <main><slot /></main>
     <Footer />
+    <AskBolt />
 
     <div class="expert-tab">
       <svg width="10" height="14" viewBox="0 0 12 17" aria-hidden="true"><path d="M0 0h10.6v5.3H5.3zM0 5.3h5.3l5.3 5.3H5.3v5.3L0 10.6z" fill="#fff"/></svg>
