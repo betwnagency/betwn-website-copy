@@ -29,13 +29,13 @@ export const services: Service[] = [
   },
   {
     tab: "Illustrations & Collateral", heading: "Illustrations in",
-    tools: [{ name: "Figma" }],
+    tools: [{ name: "Figma", icon: "/images/tools/figma.png" }],
     body: "Custom illustrations, product visuals, pitch decks and social assets that keep your brand consistent everywhere it shows up.",
     price: "$2,500", image: "/images/process-meeting.png",
   },
   {
     tab: "Motion Design", heading: "Motion Design in",
-    tools: [{ name: "Rive" }, { name: "Jitter", icon: "/images/tools/jitter.png" }, { name: "AE", icon: "/images/tools/aftereffects.png" }],
+    tools: [{ name: "Rive", icon: "/images/tools/rive.png" }, { name: "Jitter", icon: "/images/tools/jitter.png" }, { name: "AE", icon: "/images/tools/aftereffects.png" }],
     body: "Product walkthroughs, interactive Rive animations and launch videos that show how your product works in a few seconds.",
     price: "$1,500", image: "/images/process-handoff.png",
   },

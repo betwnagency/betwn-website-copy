@@ -6,7 +6,7 @@
  * The face follows the cursor, blinks, wonders on hover, thinks while answering,
  * and falls asleep (zZz) after a while without activity.
  */
-import { assistant } from "../data/assistant";
+import { assistant, synonyms } from "../data/assistant";
 const face = (size: "lg" | "sm") => `<span class="face face--${size}" data-face aria-hidden="true"><span class="eyes"><i></i><i></i></span><b></b><span class="zz"><s>z</s><s>z</s><s>Z</s></span></span>`;
 ---
 <div class="ask" data-ask>
@@ -41,13 +41,13 @@ const face = (size: "lg" | "sm") => `<span class="face face--${size}" data-face 
   </div>
 </div>
 
-<script define:vars={{ KB: assistant.kb, HELLO: assistant.hello, FALLBACK: assistant.fallback, FACE_SM: face("sm") }}>
-  window.__boltKB = { KB, HELLO, FALLBACK, FACE_SM };
+<script define:vars={{ KB: assistant.kb, HELLO: assistant.hello, FALLBACK: assistant.fallback, FACE_SM: face("sm"), SYN: synonyms }}>
+  window.__boltKB = { KB, HELLO, FALLBACK, FACE_SM, SYN };
 </script>
 
 <script>
-  type A = { keys?: string; lead: string; bullets?: string[]; link?: { label: string; href: string } };
-  const { KB, HELLO, FALLBACK, FACE_SM } = (window as any).__boltKB as { KB: A[]; HELLO: string; FALLBACK: A; FACE_SM: string };
+  type A = { keys?: string; lead: string; bullets?: string[]; link?: { label: string; href: string }; next?: string[] };
+  const { KB, HELLO, FALLBACK, FACE_SM, SYN } = (window as any).__boltKB as { KB: A[]; HELLO: string; FALLBACK: A; FACE_SM: string; SYN: Record<string, string> };
   const root = document.querySelector<HTMLElement>("[data-ask]")!;
   const sheet = root.querySelector<HTMLElement>("[data-ask-sheet]")!;
   const log = root.querySelector<HTMLElement>("[data-ask-log]")!;
@@ -76,6 +76,19 @@ const face = (size: "lg" | "sm") => `<span class="face face--${size}" data-face 
   pill.addEventListener("pointerenter", () => mood("wonder"));
   pill.addEventListener("pointerleave", () => mood(""));
 
+  // pill turns white when it sits over a dark section
+  const tone = () => {
+    const r = pill.getBoundingClientRect();
+    pill.style.visibility = "hidden";
+    const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    pill.style.visibility = "";
+    root.classList.toggle("on-dark", !!el?.closest(".dark, footer, .nav"));
+  };
+  let raf = 0;
+  addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(tone); }, { passive: true });
+  addEventListener("resize", tone);
+  setTimeout(tone, 300);
+
   // ---------- open / close ----------
   const open = () => {
     root.classList.add("is-open"); mood("");
@@ -102,28 +115,49 @@ const face = (size: "lg" | "sm") => `<span class="face face--${size}" data-face 
       body.innerHTML = `<p class="lead">${esc(a.lead)}</p>` +
         (a.bullets?.length ? `<ul>${a.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : "") +
         (a.link ? `<a class="msg__link" href="${a.link.href}"${a.link.href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(a.link.label)} <span aria-hidden="true">→</span></a>` : "");
+      // follow-up questions under the latest reply only
+      log.querySelectorAll(".msg__next").forEach((n) => n.remove());
+      if (a.next?.length) {
+        const nx = document.createElement("div"); nx.className = "msg__next";
+        nx.innerHTML = a.next.map((q) => `<button type="button" class="ask-sug" data-sug="${esc(q)}">${esc(q)}</button>`).join("");
+        log.appendChild(nx);
+      }
       el.classList.add("is-in"); mood(""); scroll();
     };
     if (typing && !reduce) { mood("think"); setTimeout(render, 550 + Math.random() * 350); } else render();
   };
 
   // ---------- matching ----------
-  const stem = (w: string) => w.replace(/(ing|ed|es|s)$/u, "");
-  const words = (s: string) => s.toLowerCase().replace(/[^a-z0-9$ ]+/g, " ").split(/\s+/).filter((w) => w.length > 1);
-  const STOP = new Set(["the", "a", "an", "is", "are", "do", "does", "you", "your", "can", "i", "me", "we", "us", "to", "of", "for", "and", "or", "in", "on", "with", "it", "what", "how", "my", "our", "be", "about", "any", "have", "has"]);
-  const index = KB.map((a) => ({ a, keys: new Set(words(a.keys || "").map(stem)) }));
+  // 1) lower-case words, 2) fold synonyms ("site" -> "website"), 3) light stemming,
+  // 4) tolerate small typos (one wrong/missing letter in longer words), then score
+  // every answer by how many of its keywords the question hits.
+  const STOP = new Set(["the", "a", "an", "is", "are", "do", "does", "you", "your", "can", "i", "im", "me", "we", "us", "to", "of", "for", "and", "or", "in", "on", "with", "it", "what", "how", "my", "our", "be", "about", "any", "have", "has", "looking", "like", "would", "could", "get", "some", "this", "that", "there", "so", "just", "please", "want", "need", "lets", "let", "make", "build", "create", "new", "really", "help"]);
+  const stem = (w: string) => w.length > 4 ? w.replace(/(ings|ing|ed|es|s)$/u, "") : w;
+  const norm = (w: string) => stem(SYN[w] || w);
+  const words = (s: string) => s.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9$ -]+/g, " ").split(/\s+/).filter((w) => w.length > 1);
+  const index = KB.map((a) => ({ a, keys: new Set(words(a.keys || "").map(norm)) }));
+  // vocabulary of raw (un-stemmed) words, used to correct typos before normalising
+  const vocab = new Set<string>(KB.flatMap((a) => words(a.keys || "")).concat(Object.keys(SYN)));
+  const near = (a: string, b: string) => { // edit distance <= 1
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0, j = 0, e = 0;
+    while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } }
+    return e + (a.length - i) + (b.length - j) <= 1;
+  };
+  const fix = (w: string) => { if (vocab.has(w) || w.length < 5) return w; for (const v of vocab) if (v.length >= 4 && near(w, v)) return v; return w; };
   const answer = (q: string): A => {
-    const qs = words(q).filter((w) => !STOP.has(w)).map(stem);
+    const qs = [...new Set(words(q).map(fix).filter((w) => !STOP.has(w)).map(norm))];
     let best: A | null = null, score = 0;
     for (const { a, keys } of index) {
       let s = 0;
-      for (const w of qs) { if (keys.has(w)) s += 2; else if ([...keys].some((k) => k.length > 3 && (k.startsWith(w) || w.startsWith(k)))) s += 1; }
+      for (const w of qs) { if (keys.has(w)) s += 2; else if (w.length > 3 && [...keys].some((k) => k.length > 3 && (k.startsWith(w) || w.startsWith(k)))) s += 1; }
       if (s > score) { score = s; best = a; }
     }
     return score >= 2 && best ? best : FALLBACK;
   };
 
-  const ask = (q: string) => { q = q.trim(); if (!q) return; me(q); sugs.hidden = true; bot(answer(q)); };
+  const ask = (q: string) => { q = q.trim(); if (!q) return; log.querySelectorAll(".msg__next").forEach((n) => n.remove()); me(q); sugs.hidden = true; bot(answer(q)); };
+  log.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-sug]"); if (b) ask(b.dataset.sug!); });
   form.addEventListener("submit", (e) => { e.preventDefault(); ask(input.value); input.value = ""; });
   sugs.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-sug]"); if (b) ask(b.dataset.sug!); });
 </script>
@@ -138,6 +172,8 @@ const face = (size: "lg" | "sm") => `<span class="face face--${size}" data-face 
   @keyframes bolt-pillIn { from { opacity: 0; transform: translateX(-50%) translateY(24px); } }
   .ask-pill:hover { transform: translateX(-50%) translateY(-2px); box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 16px 32px -10px rgba(0,0,0,.5); }
   .ask-pill__label { font-size: 15px; letter-spacing: -.01em; }
+  .ask.on-dark .ask-pill { background: #fff; color: #171717; box-shadow: 0 0 0 1px rgba(23,23,23,.08), 0 12px 28px -10px rgba(0,0,0,.5); }
+  .ask .msg__next { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 38px; animation: bolt-msgIn .45s var(--ease) .15s both; }
   .ask.is-open .ask-pill { opacity: 0; pointer-events: none; transform: translateX(-50%) scale(.92); }
 
   /* face */
@@ -165,7 +201,7 @@ const face = (size: "lg" | "sm") => `<span class="face face--${size}" data-face 
 
   /* sheet */
   .ask-sheet { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; max-height: min(560px, calc(100dvh - 120px)); background: #fff; color: #171717; border-radius: 20px;
-    box-shadow: 0 0 0 1px rgba(23,23,23,.06), 0 30px 80px -20px rgba(0,0,0,.35); clip-path: inset(calc(100% - 46px) 30% 0 30% round 23px); opacity: 0; visibility: hidden;
+    border: 1px solid #e6e6e6; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px -6px rgba(0,0,0,.12), 0 30px 60px -24px rgba(0,0,0,.22); clip-path: inset(calc(100% - 46px) 30% 0 30% round 23px); opacity: 0; visibility: hidden;
     transition: clip-path .4s var(--ease), opacity .12s linear .28s, visibility 0s .4s; }
   .ask.is-open .ask-sheet { clip-path: inset(0 round 20px); opacity: 1; visibility: visible; transition: clip-path .52s var(--ease), opacity .12s linear, visibility 0s; }
   .ask-in { opacity: 0; transform: translateY(8px); transition: opacity .12s linear, transform .2s var(--ease); }

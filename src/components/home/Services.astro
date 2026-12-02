@@ -64,6 +64,18 @@ const FIGMA = `<svg class="tool__svg" viewBox="0 0 38 57" aria-hidden="true"><pa
     tabs.forEach((t, i) => t.addEventListener("click", () => select(i)));
     addEventListener("resize", () => moveBar(tabs.find((t) => t.classList.contains("is-active")) || tabs[0]));
     requestAnimationFrame(() => moveBar(tabs[0]));
+    // links like /#services-2 (from the nav's Services menu) open that tab and scroll here
+    const fromHash = () => {
+      const m = location.hash.match(/^#services-(\d+)$/);
+      if (!m) return;
+      const i = Math.min(tabs.length - 1, +m[1]);
+      select(i);
+      const sec = document.getElementById("services");
+      const l = (window as any).lenis;
+      if (sec) setTimeout(() => (l ? l.scrollTo(sec, { offset: -60 }) : sec.scrollIntoView({ behavior: "smooth" })), 50);
+    };
+    addEventListener("hashchange", fromHash);
+    setTimeout(fromHash, 300);
   });
 </script>
 

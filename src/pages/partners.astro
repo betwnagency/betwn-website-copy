@@ -4,13 +4,14 @@ import Button from "../components/Button.astro";
 import SectionHead from "../components/SectionHead.astro";
 import Faq from "../components/Faq.astro";
 import { services } from "../data/services";
+import { Megaphone, Palette, CodeXml, Compass, FolderKanban, CalendarClock, Layers } from "lucide-static";
 
 // Copy for the white-label partner page lives here so it's easy to edit.
 const audiences = [
-  { t: "Marketing & growth agencies", d: "You own strategy, media and the client relationship. We design and build the websites and landing pages behind your campaigns." },
-  { t: "Brand studios", d: "Your identity work deserves a website and product UI that carry it through. We extend your brand into pixels and code." },
-  { t: "Development shops", d: "You have strong engineers and need senior design. We hand over specs and components your team can build straight from." },
-  { t: "Consultancies & fractional leaders", d: "You advise on product and growth. We turn those recommendations into shipped design without you hiring a team." },
+  { icon: Megaphone, t: "Marketing & growth agencies", d: "You own strategy, media and the client relationship. We design and build the websites and landing pages behind your campaigns." },
+  { icon: Palette, t: "Brand studios", d: "Your identity work deserves a website and product UI that carry it through. We extend your brand into pixels and code." },
+  { icon: CodeXml, t: "Development shops", d: "You have strong engineers and need senior design. We hand over specs and components your team can build straight from." },
+  { icon: Compass, t: "Consultancies & fractional leaders", d: "You advise on product and growth. We turn those recommendations into shipped design without you hiring a team." },
 ];
 const steps = [
   { t: "Intro & NDA", d: "A short call to understand your agency, your clients and how you like to work. We sign your NDA before any client details are shared." },
@@ -19,17 +20,17 @@ const steps = [
   { t: "You deliver", d: "You present the work and keep the relationship. Files, code and IP are transferred to you, with no trace of Betwn." },
 ];
 const safeguards = [
-  "We sign your NDA and never contact your client unless you ask us to",
-  "No Betwn credits, watermarks or links in files, sites or code",
-  "We can join calls as part of your team, under your brand",
-  "All source files, accounts and IP are transferred to you",
-  "We never take your clients on directly, during or after a project",
+  "We sign your NDA and only contact your client if you ask",
+  "No Betwn credits, watermarks or links anywhere",
+  "We can join client calls as part of your team",
+  "Source files, accounts and IP are transferred to you",
+  "We never take on your clients directly, now or later",
   "One senior point of contact for every project",
 ];
 const models = [
-  { t: "Project by project", d: "Bring us individual projects as you win them.", b: ["Fixed scope and price per project", "Ideal for websites, launches and redesigns", "Start with a single project to test the fit"] },
-  { t: "Monthly capacity", d: "Reserve a set amount of senior design and build time each month.", b: ["Priority scheduling for your clients", "Predictable cost you can resell as a retainer", "Adjust the amount between months"] },
-  { t: "Overflow on demand", d: "Call on us when your own team is at capacity.", b: ["Pick up work mid-project from your files", "Match your team’s conventions and design system", "Scale up or down month to month"] },
+  { icon: FolderKanban, t: "Project by project", d: "Bring us individual projects as you win them.", b: ["Fixed scope and price per project", "Ideal for websites, launches and redesigns", "Start with a single project to test the fit"] },
+  { icon: CalendarClock, t: "Monthly capacity", d: "Reserve a set amount of senior design and build time each month.", b: ["Priority scheduling for your clients", "Predictable cost you can resell as a retainer", "Adjust the amount between months"] },
+  { icon: Layers, t: "Overflow on demand", d: "Call on us when your own team is at capacity.", b: ["Pick up work mid-project from your files", "Match your team’s conventions and design system", "Scale up or down month to month"] },
 ];
 const partnerFaqs = [
   { q: "What does white-label mean in practice?", a: ["We do the design and build work; you present it as your own. Your client sees your agency’s name on every file, call and invoice, and never hears from us unless you want them to."] },
@@ -56,24 +57,39 @@ const volumes = ["1 project / quarter", "1–2 projects / month", "3+ projects /
           <h1 class="t-h1 p-title words" aria-label="Your senior design team, under your brand">{"Your senior design team, under your brand".split(" ").map((w, i) => <span class="w" style={`--i:${i}`} aria-hidden="true">{w} </span>)}</h1>
           <p class="t-15 p-lede mount" style="--d:.5s">Win bigger projects without hiring. We design and build websites, product UI and design systems for your clients, delivered under your agency’s name.</p>
           <div class="p-ctas mount" style="--d:.6s">
-            <Button href="#apply" variant="glass">Apply to partner</Button>
             <Button variant="chat-light">Let’s chat?</Button>
+            <Button href="https://wa.me/919395877947" variant="glass" icon="/images/whatsapp.png" external>Send Message</Button>
           </div>
         </div>
 
-        <!-- coded visual: the white-label switches flip on one by one -->
-        <div class="p-card mount" style="--d:.6s" aria-hidden="true">
-          <div class="p-card__head">
-            <span class="p-card__logo"><i></i>Your Agency</span>
-            <span class="mono-12 p-card__tag">Client: Acme Inc.</span>
+        <!-- application form -->
+        <div class="p-formcard mount" style="--d:.55s" id="apply">
+        <form class="p-form" data-pform novalidate>
+          <p class="t-h6 p-form__title">Partner with us</p>
+          <p class="t-14 muted p-form__sub">Tell us about your agency. We’ll set up an intro call and share our partner rates.</p>
+          <div class="row2">
+            <label class="field"><span class="t-14">Agency name*</span><input name="agency" required placeholder="Agency name" autocomplete="organization" /></label>
+            <label class="field"><span class="t-14">Website*</span><input name="website" required placeholder="youragency.com" autocomplete="url" /></label>
           </div>
-          <ul class="p-switches">
-            <li style="--k:0"><span class="t-15">Your brand on every file</span><b class="sw"><i></i></b></li>
-            <li style="--k:1"><span class="t-15">You own the client relationship</span><b class="sw"><i></i></b></li>
-            <li style="--k:2"><span class="t-15">Files, code &amp; IP transferred</span><b class="sw"><i></i></b></li>
-            <li style="--k:3"><span class="t-15">Betwn stays invisible</span><b class="sw"><i></i></b></li>
-          </ul>
-          <div class="p-card__foot mono-12"><span>NDA signed</span><span>Fixed partner price</span></div>
+          <div class="row2">
+            <label class="field"><span class="t-14">Your name*</span><input name="name" required placeholder="Full name" autocomplete="name" /></label>
+            <label class="field"><span class="t-14">Work email*</span><input name="email" type="email" required placeholder="you@agency.com" autocomplete="email" /></label>
+          </div>
+          <fieldset class="field">
+            <legend class="t-14">What would you send us?*</legend>
+            <div class="chips">{services.map((s) => <label class="chip"><input type="checkbox" name="services" value={s.tab} /><span class="t-14">{s.tab}</span></label>)}</div>
+          </fieldset>
+          <fieldset class="field">
+            <legend class="t-14">Expected volume</legend>
+            <div class="chips">{volumes.map((v) => <label class="chip"><input type="radio" name="volume" value={v} /><span class="t-14">{v}</span></label>)}</div>
+          </fieldset>
+          <label class="field"><span class="t-14">Anything else?</span><textarea name="message" rows="2" placeholder="Typical clients, tools you use, how you like to work…"></textarea></label>
+          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="foot">
+            <button type="submit" class="submit"><span class="t-15">Become a partner</span><span class="submit__dots" aria-hidden="true">{Array.from({ length: 25 }, (_, i) => <i class={[2, 7, 10, 11, 12, 13, 14, 17, 22].includes(i) ? "on" : ""}></i>)}</span></button>
+            <p class="t-14 status" data-status aria-live="polite"></p>
+          </div>
+        </form>
           <div class="corners light"><i></i><i></i><i></i><i></i></div>
         </div>
       </div>
@@ -81,7 +97,7 @@ const volumes = ["1 project / quarter", "1–2 projects / month", "3+ projects /
     <div class="wrap">
       <div class="inner p-stats mount" style="--d:.8s">
         <div><p class="t-stat">50+</p><p class="t-15 dim">Product launches shipped</p></div>
-        <div><p class="t-stat">2–6 wks</p><p class="t-15 dim">Typical time to launch</p></div>
+        <div><p class="t-stat">2–6 weeks</p><p class="t-15 dim">Typical time to launch</p></div>
         <div><p class="t-stat">5/5</p><p class="t-15 dim">Average rating on Clutch</p></div>
       </div>
     </div>
@@ -95,7 +111,7 @@ const volumes = ["1 project / quarter", "1–2 projects / month", "3+ projects /
       <div class="inner p-grid4">
         {audiences.map((a, i) => (
           <div class="p-cell blur-in" style={`--i:${i}`}>
-            <span class="mono-12 num">{String(i + 1).padStart(2, "0")}</span>
+            <span class="ibox" set:html={a.icon} />
             <h3 class="t-h6">{a.t}</h3>
             <p class="t-15 muted">{a.d}</p>
           </div>
@@ -163,6 +179,7 @@ const volumes = ["1 project / quarter", "1–2 projects / month", "3+ projects /
       <div class="inner p-models">
         {models.map((m, i) => (
           <div class="p-model blur-in" style={`--i:${i}`}>
+            <span class="ibox" set:html={m.icon} />
             <h3 class="t-h6">{m.t}</h3>
             <p class="t-15 muted">{m.d}</p>
             <ul>{m.b.map((b) => <li class="t-15">{b}</li>)}</ul>
@@ -175,48 +192,6 @@ const volumes = ["1 project / quarter", "1–2 projects / month", "3+ projects /
 
   <Faq num="[06]" title="Partner questions" items={partnerFaqs} />
 
-  <!-- Apply -->
-  <section class="p-sec" id="apply">
-    <div class="rails"><span></span></div>
-    <SectionHead num="[07]" label="Apply" right="Partner applications" title="Become a partner" cta={false} />
-    <div class="wrap hline p-bwrap">
-      <div class="inner p-apply">
-        <div class="p-apply__side">
-          <p class="t-16">Tell us about your agency and the work you sell. We’ll set up a short intro call and share our partner rates.</p>
-          <p class="t-14 muted">Prefer to talk first?</p>
-          <div class="p-apply__btns">
-            <Button href="https://cal.com/betwn-studios/15min" variant="soft" size="sm" icon="/images/google-meet.png">Book a Call</Button>
-            <Button href="https://wa.me/919395877947" variant="soft" size="sm" icon="/images/whatsapp.png" external>Send Message</Button>
-          </div>
-        </div>
-        <form class="p-form" data-pform novalidate>
-          <div class="row2">
-            <label class="field"><span class="t-14">Agency name*</span><input name="agency" required placeholder="Agency name" autocomplete="organization" /></label>
-            <label class="field"><span class="t-14">Website*</span><input name="website" required placeholder="youragency.com" autocomplete="url" /></label>
-          </div>
-          <div class="row2">
-            <label class="field"><span class="t-14">Your name*</span><input name="name" required placeholder="Full name" autocomplete="name" /></label>
-            <label class="field"><span class="t-14">Work email*</span><input name="email" type="email" required placeholder="you@agency.com" autocomplete="email" /></label>
-          </div>
-          <fieldset class="field">
-            <legend class="t-14">What would you send us?*</legend>
-            <div class="chips">{services.map((s) => <label class="chip"><input type="checkbox" name="services" value={s.tab} /><span class="t-14">{s.tab}</span></label>)}</div>
-          </fieldset>
-          <fieldset class="field">
-            <legend class="t-14">Expected volume</legend>
-            <div class="chips">{volumes.map((v) => <label class="chip"><input type="radio" name="volume" value={v} /><span class="t-14">{v}</span></label>)}</div>
-          </fieldset>
-          <label class="field"><span class="t-14">Anything else?</span><textarea name="message" rows="3" placeholder="Typical clients, tools you use, how you like to work…"></textarea></label>
-          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <div class="foot">
-            <button type="submit" class="submit"><span class="t-15">Apply to partner</span><span class="submit__dots" aria-hidden="true">{Array.from({ length: 25 }, (_, i) => <i class={[2, 7, 10, 11, 12, 13, 14, 17, 22].includes(i) ? "on" : ""}></i>)}</span></button>
-            <p class="t-14 status" data-status aria-live="polite"></p>
-          </div>
-        </form>
-      </div>
-    </div>
-    <div class="p-spacer"></div>
-  </section>
 </Base>
 
 <script>
@@ -258,7 +233,7 @@ const volumes = ["1 project / quarter", "1–2 projects / month", "3+ projects /
 
   /* hero */
   .p-hero { position: relative; padding: 193px 0 0; overflow: hidden; }
-  .p-hero__in { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: center; padding: 0 var(--inner); position: relative; z-index: 1; }
+  .p-hero__in { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 0 var(--inner); position: relative; z-index: 1; }
   .eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
   .avail { display: inline-flex; align-items: center; gap: 8px; color: #fff; }
   .avail i { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px 2px rgba(255,80,17,.5); }
@@ -268,19 +243,12 @@ const volumes = ["1 project / quarter", "1–2 projects / month", "3+ projects /
   .p-lede { color: var(--white-60); max-width: 520px; }
   .p-ctas { display: flex; gap: 8px; margin-top: 32px; flex-wrap: wrap; }
 
-  .p-card { position: relative; padding: 24px; border: 1px solid var(--line-dark); background: rgba(255,255,255,.025); }
-  .p-card__head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--line-dark); }
-  .p-card__logo { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 600; letter-spacing: -.02em; font-size: 17px; }
-  .p-card__logo i { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, var(--orange), #ff9a6b); }
-  .p-card__tag { color: var(--white-50); }
-  .p-switches { list-style: none; margin: 0; padding: 8px 0; }
-  .p-switches li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; color: var(--white-80); border-bottom: 1px dashed var(--line-dark); }
-  .sw { flex: none; width: 36px; height: 20px; border-radius: 20px; background: rgba(255,255,255,.12); position: relative; animation: swBg 8s ease infinite; animation-delay: calc(1.6s + var(--k) * .45s); }
-  .sw i { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; animation: swKnob 8s cubic-bezier(.34,1.56,.64,1) infinite; animation-delay: calc(1.6s + var(--k) * .45s); }
-  @keyframes swBg { 0%, 4% { background: rgba(255,255,255,.12); } 8%, 86% { background: var(--orange); } 94%, 100% { background: rgba(255,255,255,.12); } }
-  @keyframes swKnob { 0%, 4% { transform: none; } 8%, 86% { transform: translateX(16px); } 94%, 100% { transform: none; } }
-  .p-card__foot { display: flex; justify-content: space-between; color: var(--white-50); padding-top: 16px; }
-
+  .p-formcard { position: relative; color: var(--ink); background: var(--paper); border-radius: 6px; box-shadow: 0 0 0 12px rgba(255,255,255,.04), 0 30px 60px -30px rgba(0,0,0,.6); }
+  .p-formcard .p-form { padding: 28px; gap: 14px; }
+  .p-formcard .field > span, .p-formcard .field legend { margin-bottom: 4px; }
+  .p-formcard .field input, .p-formcard .field textarea { padding: 10px 12px; }
+  .p-form__title { margin-bottom: -8px; }
+  .p-hero .corners { inset: -13px; }
   .p-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 96px; border-top: 1px solid var(--line-dark); position: relative; z-index: 1; }
   .p-stats > div { padding: 40px var(--inner); border-right: 1px solid var(--line-dark); color: #fff; display: flex; flex-direction: column; gap: 8px; }
   .p-stats > div:last-child { border-right: 0; }
@@ -291,9 +259,11 @@ const volumes = ["1 project / quarter", "1–2 projects / month", "3+ projects /
   .p-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); }
   .p-cell { display: flex; flex-direction: column; gap: 12px; padding: 40px var(--inner) 48px; border-right: 1px dashed var(--ink-06); }
   .p-cell:last-child { border-right: 0; }
-  .p-cell .num { margin-bottom: 40px; }
+  .ibox { width: 44px; height: 44px; border-radius: 8px; background: #fafafa; box-shadow: inset 0 0 0 1px #ededed; display: grid; place-items: center; color: var(--ink); margin-bottom: 28px; }
+  .ibox :global(svg) { width: 20px; height: 20px; stroke-width: 1.6; }
 
   .p-list { display: flex; flex-direction: column; }
+  .p-row .muted { max-width: 540px; }
   .p-row { display: grid; grid-template-columns: 60px 260px 1fr auto; gap: 24px; align-items: center; padding: 28px var(--inner); border-bottom: 1px dashed var(--ink-06); transition: background-color .3s; }
   .p-row:last-child { border-bottom: 0; }
   .p-row:hover { background: var(--ink-02); }
@@ -304,11 +274,12 @@ const volumes = ["1 project / quarter", "1–2 projects / month", "3+ projects /
   .p-steps { display: grid; grid-template-columns: repeat(4, 1fr); counter-reset: s; }
   .p-step { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 40px var(--inner) 48px; border-right: 1px dashed var(--ink-06); }
   .p-step:last-child { border-right: 0; }
-  .p-step__n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--ink-15); color: var(--ink); margin-bottom: 28px; background: var(--paper); position: relative; z-index: 1; }
+  .p-step__n { width: 32px; height: 32px; border-radius: 6px; display: grid; place-items: center; border: 1px solid var(--ink-15); color: var(--ink); margin-bottom: 28px; background: var(--paper); position: relative; z-index: 1; }
   .p-step::before { content: ""; position: absolute; left: calc(var(--inner) + 32px); right: 0; top: 56px; height: 1px; background: var(--ink-06); }
   .p-step:last-child::before { display: none; }
 
   .p-safe { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .p-safe__i p { max-width: 320px; text-wrap: balance; }
   .p-safe__i { display: flex; gap: 14px; align-items: flex-start; padding: 32px var(--inner); border-right: 1px dashed var(--ink-06); border-bottom: 1px dashed var(--ink-06); }
   .p-safe__i:nth-child(3n) { border-right: 0; }
   .p-safe__i:nth-child(n+4) { border-bottom: 0; }
@@ -316,6 +287,7 @@ const volumes = ["1 project / quarter", "1–2 projects / month", "3+ projects /
   .tick svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   .p-models { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .p-model .ibox { margin-bottom: 16px; }
   .p-model { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 40px var(--inner) 48px; border-right: 1px dashed var(--ink-06); transition: background-color .3s; }
   .p-model:last-child { border-right: 0; }
   .p-model:hover { background: var(--ink-02); }
@@ -331,10 +303,7 @@ const volumes = ["1 project / quarter", "1–2 projects / month", "3+ projects /
   .p-model:hover .p-model__corners i { opacity: 1; transform: none; }
 
   /* apply */
-  .p-apply { display: grid; grid-template-columns: 1fr 1.4fr; }
-  .p-apply__side { display: flex; flex-direction: column; gap: 16px; padding: 40px var(--inner); border-right: 1px solid var(--line); }
-  .p-apply__btns { display: flex; gap: 8px; flex-wrap: wrap; }
-  .p-form { display: flex; flex-direction: column; gap: 20px; padding: 40px var(--inner) 48px; }
+  .p-form { display: flex; flex-direction: column; gap: 20px; }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .field { display: flex; flex-direction: column; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
   .field > span, .field legend { color: var(--ink-60); padding: 0; margin-bottom: 8px; }
@@ -373,8 +342,6 @@ const volumes = ["1 project / quarter", "1–2 projects / month", "3+ projects /
     .p-safe__i:nth-child(n) { border-right: 1px dashed var(--ink-06); border-bottom: 1px dashed var(--ink-06); }
     .p-safe__i:nth-child(2n) { border-right: 0; }
     .p-model:nth-child(2) { border-right: 0; }
-    .p-apply { grid-template-columns: 1fr; }
-    .p-apply__side { border-right: 0; border-bottom: 1px solid var(--line); }
   }
   @media (max-width: 809.98px) {
     .p-hero { padding-top: 120px; }
