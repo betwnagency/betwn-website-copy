@@ -1,0 +1,91 @@
+---
+import SectionHead from "../SectionHead.astro";
+const quote = "We need this to be clean and must be very component-driven, because it's simply faster to build that way. For us specifically, it's not the brand, animations, or fancy visuals that sell";
+const longQuote = "We need this to be clean and must be very component-driven, because it's simply faster to build that way. For us specifically, it's not the brand, animations, or fancy visuals that sell, it's the content. So it needs to be clean, content must be clear, but it also needs to have that delicate touch.";
+const cards = [{ kearney: true }, { kearney: true }, { kearney: false }];
+const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 3h16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-9l-4.5 3.5V18H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm4 5v4h2.2c0 1-.6 1.7-1.6 2l.4 1c2-.5 3-2 3-4V8H8zm5 0v4h2.2c0 1-.6 1.7-1.6 2l.4 1c2-.5 3-2 3-4V8h-4z"/></svg>`;
+---
+<section class="tst dark" id="testimonials">
+  <div class="rails"><span></span></div>
+  <SectionHead title="Comprehensive Design Process" dark />
+  <div class="wrap tst__wrap">
+    <div class="inner tst__in reveal" style="--d:.4s">
+      <div class="tst__grid">
+        {cards.map((c) => (
+          <div class="tcard">
+            <div class="tcard__top">
+              {c.kearney ? <span class="kearney">KEARNEY</span> : <img src="/images/testimonial-logo.png" alt="Metricbooks" height="19" class="tcard__logo" />}
+              <Fragment set:html={QuoteIcon} />
+            </div>
+            <p class="t-14 tcard__quote">{quote}</p>
+            <div>
+              <p class="t-14">Chloe Finley</p>
+              <p class="t-14 tcard__role">Senior Product Manager @Qmin</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="big">
+        <div class="big__left">
+          <img class="big__photo" src="/images/testimonial-photo.png" alt="Chloe Finley" width="375" height="512" loading="lazy" />
+          <div class="big__content">
+            <span class="kearney">KEARNEY</span>
+            <div class="big__bottom">
+              <Fragment set:html={QuoteIcon} />
+              <p class="t-14 tcard__quote">{longQuote}</p>
+              <div>
+                <p class="t-14">Chloe Finley</p>
+                <p class="t-14 tcard__role">Senior Product Manager @Qmin</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="big__stats">
+          {[1, 2, 3].map(() => (
+            <div class="stat">
+              <p class="t-stat">50+</p>
+              <p class="t-16 stat__label">Successful product launches</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tst { position: relative; padding: 80px 0; }
+  .tst__wrap { border-bottom: 1px solid var(--line-dark); position: relative; z-index: 1; }
+  .tst__in { display: flex; flex-direction: column; gap: 80px; padding-bottom: 80px; }
+  .tst__grid { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line-dark); }
+  .tcard { padding: 24px 16px 32px; display: flex; flex-direction: column; gap: 32px; border-right: 1px solid var(--line-dark); }
+  .tcard:last-child { border-right: 0; }
+  .tcard__top { display: flex; justify-content: space-between; align-items: center; }
+  .tcard__logo { height: 19px; width: auto; }
+  .kearney { font-size: 17px; letter-spacing: 0.28em; font-weight: 400; color: #fff; line-height: 19px; align-self: flex-start; }
+  .tcard__quote { color: var(--white-80); }
+  .tcard__role { color: var(--white-40); }
+
+  .big { display: flex; border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
+  .big__left { flex: 1; display: flex; gap: 24px; padding: 12px; border-right: 1px solid var(--line-dark); }
+  .big__photo { width: 400px; aspect-ratio: 400 / 390; object-fit: cover; object-position: top; border-radius: 4px; }
+  .big__content { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 8px 8px 12px; gap: 24px; }
+  .big__bottom { display: flex; flex-direction: column; gap: 16px; max-width: 360px; }
+  .big__stats { flex: 0.4; display: flex; flex-direction: column; }
+  .stat { flex: 1; padding: 16px; border-bottom: 1px solid var(--line-dark); display: flex; flex-direction: column; justify-content: center; }
+  .stat:last-child { border-bottom: 0; }
+  .stat .t-stat { color: #fff; font-variant-numeric: tabular-nums; }
+  .stat__label { color: var(--white-50); }
+
+  @media (max-width: 1199.98px) {
+    .tst__grid { grid-template-columns: 1fr; }
+    .tcard { border-right: 0; border-bottom: 1px solid var(--line-dark); }
+    .big { flex-direction: column; }
+    .big__left { border-right: 0; border-bottom: 1px solid var(--line-dark); }
+  }
+  @media (max-width: 809.98px) {
+    .big__left { flex-direction: column; }
+    .big__photo { width: 100%; }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+/** The "[01] CASE STUDIES ........ CLIENTS AND PROJECTS" bar + big title row used by every section. */
+import Button from "./Button.astro";
+interface Props {
+  title: string;
+  num?: string;
+  label?: string;
+  right?: string;
+  cta?: boolean;
+  dark?: boolean;
+  center?: boolean;
+}
+const { title, num = "[01]", label = "Case studies", right = "Clients and projects", cta = true, dark = false, center = false } = Astro.props;
+---
+<div class="sh-bar">
+  <div class="wrap"><div class="inner sh-bar__in mono-12">
+    <span><span class="sh-num">{num}</span>{label}</span>
+    <span>{right}</span>
+  </div></div>
+</div>
+{title && (
+  <div class="wrap sh-title-wrap">
+    <div class:list={["inner sh-title reveal", { "sh-title--center": center }]}>
+      <h2 class="t-h2" set:html={title} />
+      {cta && <Button href="/contact" variant={dark ? "chat-light" : "chat-dark"} size="sm">Let’s chat?</Button>}
+    </div>
+  </div>
+)}
+
+<style>
+  .sh-bar { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); position: relative; z-index: 1; }
+  :global(.dark) .sh-bar { border-color: var(--line-dark); }
+  .sh-bar__in { display: flex; justify-content: space-between; padding: 32px var(--inner); color: var(--grey-text); }
+  :global(.dark) .sh-bar__in { color: var(--white-50); }
+  .sh-num { margin-right: 8px; }
+  .sh-title-wrap { border-bottom: 1px solid var(--line); position: relative; z-index: 1; }
+  :global(.dark) .sh-title-wrap { border-color: var(--line-dark); }
+  .sh-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; padding: 60px var(--inner); }
+  .sh-title--center { justify-content: center; text-align: center; }
+  @media (max-width: 809.98px) {
+    .sh-title { flex-direction: column; align-items: flex-start; gap: 24px; padding: 40px var(--inner); }
+    .sh-bar__in { padding: 20px var(--inner); }
+  }
+</style>

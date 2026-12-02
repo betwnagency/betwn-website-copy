@@ -1,0 +1,84 @@
+---
+/**
+ * Buttons used across the site.
+ * variant:
+ *  - "chat-light"  white button + dark dot icon (on dark backgrounds)
+ *  - "chat-dark"   black button + white dot icon (on light backgrounds)
+ *  - "glass"       translucent button on dark backgrounds ("View Services")
+ *  - "soft"        light grey button on light backgrounds ("View results", "Send Message")
+ * The two "chat" buttons open the Cal.com booking popup unless you pass your own href.
+ */
+interface Props {
+  href?: string;
+  variant?: "chat-light" | "chat-dark" | "glass" | "soft";
+  icon?: string;
+  size?: "md" | "sm";
+  external?: boolean;
+}
+const CAL = "betwn-studios/15min";
+const { variant = "chat-dark", icon, size = "md", external = false } = Astro.props;
+const isChat = variant === "chat-light" || variant === "chat-dark";
+const href = Astro.props.href ?? (isChat ? `https://cal.com/${CAL}` : "/contact");
+const opensCal = href.includes(`cal.com/${CAL}`);
+// 5×5 dot grid. "a" = dark at rest (a plus), "b" = dark on hover (an arrow)
+const rest = new Set(["0,2", "1,2", "2,0", "2,1", "2,2", "2,3", "2,4", "3,2", "4,2"]);
+const hover = new Set(["2,0", "2,1", "2,2", "2,3", "2,4", "1,3", "3,3", "0,2", "4,2"]);
+const dots = Array.from({ length: 25 }, (_, k) => { const key = `${Math.floor(k / 5)},${k % 5}`; return { a: rest.has(key), b: hover.has(key) }; });
+---
+<a
+  href={href}
+  class:list={["btn", `btn--${variant}`, `btn--${size}`]}
+  {...(opensCal ? { "data-cal-link": CAL, "data-cal-config": '{"layout":"month_view"}' } : {})}
+  {...(external ? { target: "_blank", rel: "noopener" } : {})}
+>
+  {icon && <img src={icon} alt="" width="20" height="20" class="btn__img" />}
+  <span class="btn__label"><span><slot /></span><span aria-hidden="true"><slot /></span></span>
+  {isChat && (
+    <span class="btn__dots" aria-hidden="true">
+      <span class="btn__grid">{dots.map((d) => <i class:list={{ a: d.a, b: d.b }}></i>)}</span>
+    </span>
+  )}
+</a>
+
+<style>
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    border-radius: 6px; white-space: nowrap;
+    font-size: 15px; line-height: 1.4em; letter-spacing: -0.02em; font-weight: 500;
+    transition: background-color .3s var(--ease-spring), transform .3s var(--ease-spring);
+  }
+  .btn--md { height: 44px; padding: 0 16px; }
+  .btn--sm { height: 40px; padding: 0 14px; font-size: 14px; }
+  .btn--chat-light, .btn--chat-dark { padding: 6px 6px 6px 16px; }
+  .btn--sm.btn--chat-light, .btn--sm.btn--chat-dark { padding: 4px 4px 4px 12px; }
+
+  .btn--chat-light { background: var(--white); color: var(--ink); }
+  .btn--chat-dark { background: var(--ink); color: var(--white); }
+  .btn--glass { background: var(--white-20); color: var(--white); backdrop-filter: blur(6px); }
+  .btn--glass:hover { background: rgba(255,255,255,.26); }
+  .btn--soft { background: var(--surface); color: var(--ink); }
+  .btn--soft:hover { background: #e9e9e9; }
+  .btn:active { transform: scale(.98); }
+
+  .btn__img { width: 20px; height: 20px; object-fit: contain; }
+
+  /* text rolls up on hover (two stacked copies of the label) */
+  .btn__label { position: relative; display: inline-block; overflow: hidden; height: 1.4em; }
+  .btn__label > span { display: block; transition: transform .6s var(--ease-spring); }
+  .btn:hover .btn__label > span { transform: translateY(-100%); }
+
+  .btn__dots { width: 32px; height: 32px; border-radius: 4px; padding: 4px; display: inline-grid; place-items: center; flex: none; }
+  .btn--sm .btn__dots { width: 32px; height: 32px; }
+  .btn--chat-light .btn__dots { background: var(--ink); --dot-on: #fff; --dot-off: rgba(255,255,255,.15); }
+  .btn--chat-dark .btn__dots { background: var(--white); --dot-on: var(--ink); --dot-off: var(--ink-15); }
+  .btn__grid { display: grid; grid-template-columns: repeat(5, 3px); gap: 1.33px; }
+  .btn__grid i { width: 3px; height: 3px; border-radius: 50%; background: var(--dot-off); transition: background-color .3s ease; }
+  .btn__grid i.a { background: var(--dot-on); }
+  .btn:hover .btn__grid i { background: var(--dot-off); }
+  .btn:hover .btn__grid i.b { background: var(--dot-on); }
+  .btn__grid i:nth-child(5n+1) { transition-delay: 0s; }
+  .btn__grid i:nth-child(5n+2) { transition-delay: .04s; }
+  .btn__grid i:nth-child(5n+3) { transition-delay: .08s; }
+  .btn__grid i:nth-child(5n+4) { transition-delay: .12s; }
+  .btn__grid i:nth-child(5n) { transition-delay: .16s; }
+</style>

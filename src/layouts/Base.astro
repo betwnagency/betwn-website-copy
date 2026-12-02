@@ -1,0 +1,83 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props { title?: string; description?: string }
+const {
+  title = "Betwn Studios",
+  description = "We help growing startups and mid-size teams ship modern, high-performing marketing sites that look sharp, load fast, and convert.",
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <Nav />
+    <main><slot /></main>
+    <Footer />
+
+    <div class="expert-tab">
+      <svg width="10" height="14" viewBox="0 0 12 17" aria-hidden="true"><path d="M0 0h10.6v5.3H5.3zM0 5.3h5.3l5.3 5.3H5.3v5.3L0 10.6z" fill="#fff"/></svg>
+      <span>Official Framer Expert</span>
+    </div>
+
+    <script is:inline>
+      // Cal.com booking popup — any element with data-cal-link opens it.
+      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+      Cal("init", { origin: "https://cal.com" });
+      Cal("ui", { theme: "auto", hideEventTypeDetails: false, layout: "month_view" });
+    </script>
+
+    <script>
+      // "Official Framer Expert" side tab: dark on light sections, light on dark ones (like the Framer site)
+      const tab = document.querySelector<HTMLElement>(".expert-tab");
+      if (tab) {
+        const check = () => {
+          const r = tab.getBoundingClientRect();
+          tab.style.visibility = "hidden";
+          const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          tab.style.visibility = "";
+          tab.classList.toggle("on-dark", !!el?.closest(".dark"));
+        };
+        addEventListener("scroll", check, { passive: true });
+        check();
+      }
+
+      // fade + slide-up when elements scroll into view (Framer "appear" effect)
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
+        { rootMargin: "0px 0px -8% 0px" }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    </script>
+
+    <style>
+      .expert-tab {
+        position: fixed; left: 4px; top: 50%; z-index: 40;
+        transform: translateY(-50%) rotate(180deg);
+        writing-mode: vertical-rl;
+        display: flex; align-items: center; gap: 8px;
+        padding: 12px 6px; border-radius: 6px;
+        background: #fff; border: 1px solid var(--ink-06);
+        color: var(--ink); font-size: 12px; font-weight: 500;
+        transition: background-color .4s, color .4s, border-color .4s;
+      }
+      .expert-tab path { fill: var(--ink); transition: fill .4s; }
+      .expert-tab.on-dark { background: var(--ink); color: #fff; border-color: var(--white-20); }
+      .expert-tab.on-dark path { fill: #fff; }
+      .expert-tab svg { transform: rotate(90deg); }
+      @media (max-width: 809.98px) { .expert-tab { display: none; } }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+---
+import Button from "../Button.astro";
+const logos = ["twospoon", "prismport", "river", "closeai", "tessa", "sourcify", "titlecat", "infinify", "yunilabs", "likedby"];
+const names: Record<string, string> = { twospoon: "Two Spoon", prismport: "Prismport", river: "River", closeai: "CloseAI", tessa: "Tessa", sourcify: "Sourcify", titlecat: "TitleCat", infinify: "Infinify", yunilabs: "Yunilabs", likedby: "Likedby" };
+---
+<section class="lc">
+  <div class="rails"><span></span></div>
+  <div class="lc__spacer"></div>
+  <div class="wrap lc__wrap">
+    <div class="inner lc__in">
+      <div class="lc__top reveal">
+        <div class="lc__head">
+          <span class="avail"><i class="pulse"></i><span class="t-14">Available for Q3</span></span>
+          <h2 class="t-h2">Start building without the delays of traditional agencies</h2>
+        </div>
+        <Button variant="chat-dark" size="sm">Let’s chat?</Button>
+      </div>
+      <p class="mono-12 lc__label">Industry leaders trusts our work</p>
+      <div class="lc__grid reveal" style="--d:.4s">
+        {logos.map((l) => (
+          <div class="lc__cell"><img src={`/images/clients/${l}.png`} alt={names[l]} loading="lazy" /></div>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="lc__spacer"></div>
+</section>
+
+<style>
+  .lc { position: relative; background: #fff; }
+  .lc__spacer { height: 80px; }
+  .lc__wrap { background: rgba(23,23,23,.02); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .lc__in { padding: 48px var(--inner) 60px; display: flex; flex-direction: column; }
+  .lc__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; margin-bottom: 48px; }
+  .lc__head { display: flex; flex-direction: column; gap: 12px; }
+  .lc__head .t-h2 { max-width: 640px; }
+  .avail { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+  .avail i { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px 2px rgba(255,80,17,.35); }
+  .lc__label { align-self: flex-end; color: var(--ink-50); margin-bottom: 16px; }
+  .lc__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .lc__cell { background: var(--cell); border-radius: 6px; height: 101px; display: grid; place-items: center; transition: background-color .3s; }
+  .lc__cell:hover { background: #ececec; }
+  .lc__cell img { max-height: 40px; max-width: 70%; width: auto; }
+  @media (max-width: 1199.98px) { .lc__grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 809.98px) {
+    .lc__grid { grid-template-columns: repeat(2, 1fr); }
+    .lc__top { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .lc__label { align-self: flex-start; }
+  }
+</style>

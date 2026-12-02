@@ -1,0 +1,83 @@
+---
+import SectionHead from "../SectionHead.astro";
+const text = "We’re a lean, two-person design agency partnering with fast-moving teams to build scalable design.";
+const words = text.split(" ");
+const founders = [
+  { handle: "@piyushsphere", img: "/images/piyush.png", href: "https://x.com/piyushsphere", pos: "f1" },
+  { handle: "@swarajgogoi", img: "/images/swaraj.png", href: "https://x.com/Swaraj524", pos: "f2" },
+];
+---
+<section class="about" id="about-us">
+  <div class="rails"><span></span></div>
+  <SectionHead title="" cta={false} />
+  <div class="about__track" data-about>
+    <div class="wrap about__sticky">
+      <div class="inner about__in">
+        <h2 class="t-h2 about__text">
+          {words.map((w) => <span class="about__w">{w} </span>)}
+        </h2>
+        {founders.map((f) => (
+          <div class:list={["founder", f.pos]}>
+            <div class="founder__row">
+              <img src={f.img} alt="" width="32" height="32" />
+              <span class="t-14">{f.handle}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.4L6.2 22H3.1l7.3-8.3L1 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg>
+              <a class="t-12 founder__follow" href={f.href} target="_blank" rel="noopener">Follow</a>
+            </div>
+            <p class="t-14 founder__meet">Meet the founders</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // colour the words blue one by one as you scroll through the section
+  const track = document.querySelector<HTMLElement>("[data-about]");
+  if (track) {
+    const words = [...track.querySelectorAll<HTMLElement>(".about__w")];
+    const founders = [...track.querySelectorAll<HTMLElement>(".founder")];
+    const update = () => {
+      const r = track.getBoundingClientRect();
+      const total = r.height - window.innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / (total * 0.8)));
+      const n = Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle("on", i < n));
+      founders.forEach((f, i) => f.classList.toggle("show", p > 0.15 + i * 0.35));
+    };
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+  }
+</script>
+
+<style>
+  .about { position: relative; background: #fff; padding-top: 80px; }
+  .about__track { position: relative; height: 3000px; }
+  .about__sticky { position: sticky; top: 0; height: 100vh; align-items: center; }
+  .about__in { height: 100%; display: flex; align-items: center; justify-content: center; }
+  .about__text { max-width: 820px; text-align: center; font-weight: 500; }
+  .about__w { color: var(--blue-25); transition: color .3s; }
+  .about__w.on { color: var(--blue); }
+
+  .founder {
+    position: absolute; width: 236px; background: #fff; border-radius: 8px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.08); border: 1px solid var(--ink-06);
+    opacity: 0; transform: translateY(16px) scale(.96); transition: opacity .5s, transform .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .founder.show { opacity: 1; transform: none; }
+  .f1 { left: 2%; top: 22%; }
+  .f2 { right: 4%; bottom: 22%; }
+  .founder__row { display: flex; align-items: center; gap: 8px; padding: 6px; }
+  .founder__row img { width: 32px; height: 32px; border-radius: 4px; object-fit: cover; }
+  .founder__row .t-14 { color: var(--ink); flex: 1; }
+  .founder__follow { background: rgb(23,23,23); color: #fff; padding: 4px 10px; border-radius: 4px; }
+  .founder__meet { text-align: center; background: var(--surface-2); padding: 6px; color: var(--ink); }
+
+  @media (max-width: 809.98px) {
+    .about__track { height: 1800px; }
+    .f1 { left: 0; top: 10%; }
+    .f2 { right: 0; bottom: 10%; }
+  }
+</style>

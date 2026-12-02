@@ -1,0 +1,66 @@
+---
+import SectionHead from "./SectionHead.astro";
+import Button from "./Button.astro";
+import { faqs } from "../data/faqs";
+interface Props { title?: string }
+const { title = "Find answers to your questions" } = Astro.props;
+---
+<section class="faq" id="faqs">
+  <div class="rails"><span></span></div>
+  <SectionHead title={title} />
+  <div class="wrap faq__wrap">
+    <div class="inner faq__in reveal" style="--d:.4s">
+      <div class="faq__contact">
+        <div class="bars" aria-hidden="true"></div>
+        <div class="faq__contact-body">
+          <div>
+            <h3 class="t-22">Can't find your answer?</h3>
+            <p class="t-15 muted">Book a call or send us a message to know more.</p>
+          </div>
+          <div class="faq__btns">
+            <Button href="/contact#hero" variant="soft" size="sm" icon="/images/google-meet.png">Book a Call</Button>
+            <Button href="https://wa.me/919395877947" variant="soft" size="sm" icon="/images/whatsapp.png" external>Send Message</Button>
+          </div>
+        </div>
+        <div class="bars" aria-hidden="true"></div>
+      </div>
+      <div class="faq__list">
+        {faqs.map((f) => (
+          <details class="faq__item">
+            <summary class="t-16">
+              <span>{f.q}</span>
+              <svg class="faq__icon" width="21" height="21" viewBox="0 0 21 21" aria-hidden="true"><path d="M10.5 3v15M3 10.5h15" stroke="#171717" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </summary>
+            <div class="faq__a">{f.a.map((p) => <p class="t-15">{p}</p>)}</div>
+          </details>
+        ))}
+        <div class="corners"><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { position: relative; background: #fff; padding: 80px 0; }
+  .faq__wrap { border-bottom: 1px solid var(--line); position: relative; z-index: 1; }
+  .faq__in { display: flex; }
+  .faq__contact { flex: 1; max-width: 500px; display: flex; flex-direction: column; }
+  .bars { height: 40px; background: repeating-linear-gradient(90deg, transparent 0 9px, var(--ink-06) 9px 10px); }
+  .faq__contact-body { padding: 24px var(--inner); display: flex; flex-direction: column; gap: 24px; }
+  .faq__contact-body .muted { color: var(--ink-50); margin-top: 4px; }
+  .faq__btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .faq__list { flex: 1; position: relative; }
+  .faq__item { border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
+  .faq__item summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 24px 16px;
+  }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__icon { transition: transform .3s cubic-bezier(.2,.8,.2,1); flex: none; }
+  .faq__item[open] .faq__icon { transform: rotate(45deg); }
+  .faq__a { padding: 0 16px 24px; display: flex; flex-direction: column; gap: 12px; color: var(--ink-50); max-width: 640px; }
+  @media (max-width: 1199.98px) {
+    .faq__in { flex-direction: column; }
+    .faq__contact { max-width: none; }
+  }
+</style>

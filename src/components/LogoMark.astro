@@ -1,0 +1,21 @@
+---
+interface Props { size?: number }
+const { size = 32 } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <defs>
+    <filter id="lm-inner" x="0" y="0" width="32" height="32" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="bg" />
+      <feBlend in="SourceGraphic" in2="bg" result="shape" />
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="a" />
+      <feOffset dy="-1.5" /><feGaussianBlur stdDeviation="1" />
+      <feComposite in2="a" operator="arithmetic" k2="-1" k3="1" />
+      <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.18 0" />
+      <feBlend in2="shape" />
+    </filter>
+  </defs>
+  <g filter="url(#lm-inner)">
+    <rect width="32" height="32" rx="6.4" fill="#FF5011" />
+    <path d="M17.7 13.3C17.5 13.5 17.7 13.8 18 13.8L21.2 13C22 12.8 22.5 13.8 21.9 14.4L11 25.3C10.3 25.9 9.3 25.2 9.6 24.4L12.9 17.3C13 17.1 12.7 16.8 12.4 16.9L10.9 17.9C10.3 18.3 9.5 17.8 9.6 17L11.6 7.5C11.8 6.8 12.4 6.3 13.1 6.3H20.4C21.2 6.3 21.7 7.2 21.2 7.9L17.7 13.3Z" fill="white" />
+  </g>
+</svg>

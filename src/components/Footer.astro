@@ -1,0 +1,124 @@
+---
+import LogoMark from "./LogoMark.astro";
+import Button from "./Button.astro";
+
+const cols = [
+  { title: "Platform", links: [["Home", "/"], ["Platform", "/"], ["Pricing", "/"], ["Blogs", "/"], ["Contact", "/contact"]] },
+  { title: "Resources", links: [["Blogs", "/"], ["Campaigns", "/"], ["Case Studies", "/work"], ["Growth", "/"]] },
+  { title: "Legal", links: [["Privacy Policy", "/privacy"], ["Terms of Service", "/"], ["Status", "/"]] },
+];
+const q = encodeURIComponent("What is Betwn Studios (betwnstudios.com) and what do they do?");
+const ais = [
+  { name: "Perplexity", img: "/images/ai-perplexity.png", href: `https://www.perplexity.ai/search?q=${q}` },
+  { name: "ChatGPT", img: "/images/ai-chatgpt.png", href: `https://chatgpt.com/?q=${q}` },
+  { name: "Grok", img: "/images/ai-grok.png", href: `https://grok.com/?q=${q}` },
+  { name: "Claude", img: "/images/ai-claude.png", href: `https://claude.ai/new?q=${q}` },
+  { name: "Gemini", img: "/images/ai-gemini.png", href: `https://gemini.google.com/app?q=${q}` },
+];
+---
+<footer class="footer dark">
+  <div class="rails"><span></span></div>
+  <div class="wrap">
+    <div class="inner">
+      <div class="f-top">
+        <div class="f-brand">
+          <LogoMark size={32} />
+          <p class="t-14 f-tagline">Websites and Product built to convert, scale, and stay fast</p>
+          <Button variant="chat-light" size="sm">Let’s chat?</Button>
+        </div>
+        <div class="f-cols">
+          {cols.map((c) => (
+            <div class="f-col">
+              <p class="t-12 f-col__title">{c.title}</p>
+              <ul>{c.links.map(([l, h]) => <li><a class="t-14" href={h}>{l}</a></li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="f-mid">
+        <div class="f-ai">
+          <p class="t-16">Ask AI about Betwn Studios</p>
+          <div class="f-ai__row">
+            {ais.map((a) => (
+              <a href={a.href} target="_blank" rel="noopener" class="f-ai__btn" aria-label={`Ask ${a.name}`}>
+                <img src={a.img} alt="" width="24" height="24" />
+              </a>
+            ))}
+          </div>
+        </div>
+        <div class="f-clutch">
+          <a class="f-clutch__badge" href="https://clutch.co/profile/betwn-studios" target="_blank" rel="noopener">
+            <img src="/images/clutch-c.png" alt="Clutch" width="15" height="16" />
+            <span class="t-14">5/5</span>
+            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+          </a>
+          <a class="t-15 f-clutch__link" href="https://clutch.co/profile/betwn-studios" target="_blank" rel="noopener">Read all reviews</a>
+        </div>
+      </div>
+
+      <div class="f-bottom">
+        <p class="t-12">© 2026 Betwn - All Rights Reserved</p>
+        <div class="f-social">
+          <a href="https://x.com/" aria-label="X" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.4L6.2 22H3.1l7.3-8.3L1 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg></a>
+          <a href="https://www.linkedin.com/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4V9z"/></svg></a>
+          <a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="f-lines" aria-hidden="true"></div>
+</footer>
+
+<style>
+  .footer { position: relative; padding-top: 80px; overflow: hidden; }
+  .footer .inner { z-index: 1; }
+  .f-top { display: flex; justify-content: space-between; gap: 48px; padding: 0 var(--inner) 60px; }
+  .f-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; max-width: 280px; }
+  .f-tagline { color: var(--white-80); margin-bottom: 8px; }
+  .f-cols { display: flex; gap: 48px; }
+  .f-col__title { color: var(--white-60); margin-bottom: 16px; }
+  .f-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .f-col a { color: var(--white); transition: opacity .2s; }
+  .f-col a:hover { opacity: .7; }
+
+  .f-mid {
+    display: flex; justify-content: space-between; align-items: center; gap: 32px;
+    padding: 50px var(--inner); margin: 0 calc(-1 * var(--inner));
+    border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark);
+  }
+  .f-mid > * { padding: 0 var(--inner); }
+  .f-ai { display: flex; flex-direction: column; gap: 16px; }
+  .f-ai__row { display: flex; gap: 16px; }
+  .f-ai__btn {
+    width: 48px; height: 48px; border-radius: 6px; display: grid; place-items: center;
+    background: var(--white-10); border: 1px solid var(--white-10);
+    transition: background-color .2s;
+  }
+  .f-ai__btn:hover { background: var(--white-20); }
+  .f-ai__btn img { width: 24px; height: 24px; object-fit: contain; }
+  .f-clutch { display: flex; align-items: center; gap: 16px; }
+  .f-clutch__badge {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 6px;
+    border: 1px solid var(--white-10);
+  }
+  .stars { color: #fff; font-size: 13px; letter-spacing: 2px; }
+  .f-clutch__link { text-decoration: underline; text-underline-offset: 3px; }
+
+  .f-bottom { display: flex; justify-content: space-between; align-items: center; padding: 40px var(--inner); }
+  .f-social { display: flex; gap: 16px; }
+  .f-social a { color: #fff; opacity: .9; transition: opacity .2s; }
+  .f-social a:hover { opacity: .6; }
+
+  .f-lines {
+    height: 80px; border-top: 1px solid var(--line-dark);
+    background: repeating-linear-gradient(90deg, transparent 0 25px, var(--line-dark) 25px 26px);
+  }
+
+  @media (max-width: 809.98px) {
+    .f-top { flex-direction: column; }
+    .f-cols { flex-wrap: wrap; gap: 32px; }
+    .f-mid { flex-direction: column; align-items: flex-start; }
+    .f-bottom { flex-direction: column; gap: 16px; align-items: flex-start; }
+  }
+</style>

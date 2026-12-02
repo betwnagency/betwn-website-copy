@@ -1,0 +1,57 @@
+---
+import SectionHead from "../SectionHead.astro";
+const steps = [
+  { title: "Book an 1:1 Meeting", img: "/images/process-meeting.png" },
+  { title: "Ideate and Build", img: "/images/process-build.png" },
+  { title: "Proper Handoff", img: "/images/process-handoff.png" },
+];
+---
+<section class="process" id="process">
+  <div class="rails"><span></span></div>
+  <SectionHead title="Comprehensive Design Process" />
+  <div class="wrap process__wrap">
+    <div class="inner process__in">
+      <div class="cards reveal" style="--d:.4s">
+        {steps.map((s) => (
+          <div class="card">
+            <div class="card__img"><img src={s.img} alt="" width="1024" height="768" loading="lazy" /></div>
+            <div class="card__text">
+              <p class="t-16 card__title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 0 1 9 9M12 7a5 5 0 0 1 5 5M12 11a1 1 0 0 1 1 1M3 12a9 9 0 0 1 9-9M7 12a5 5 0 0 1 5-5M5 17a9 9 0 0 0 7 4M9 15a5 5 0 0 0 3 2"/></svg>
+                {s.title}
+              </p>
+              <p class="t-14 card__body">The goal was to build a website that establishes trust in the private equity market</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="pill t-16 reveal" style="--d:.6s">
+        We run daily comms on
+        <svg width="30" height="30" viewBox="0 0 122.8 122.8" aria-label="Slack"><path d="M25.8 77.6a12.9 12.9 0 1 1-12.9-12.9h12.9v12.9zm6.5 0a12.9 12.9 0 0 1 25.8 0v32.3a12.9 12.9 0 1 1-25.8 0V77.6z" fill="#e01e5a"/><path d="M45.2 25.8a12.9 12.9 0 1 1 12.9-12.9v12.9H45.2zm0 6.5a12.9 12.9 0 0 1 0 25.8H12.9a12.9 12.9 0 1 1 0-25.8h32.3z" fill="#36c5f0"/><path d="M97 45.2a12.9 12.9 0 1 1 12.9 12.9H97V45.2zm-6.5 0a12.9 12.9 0 0 1-25.8 0V12.9a12.9 12.9 0 1 1 25.8 0v32.3z" fill="#2eb67d"/><path d="M77.6 97a12.9 12.9 0 1 1-12.9 12.9V97h12.9zm0-6.5a12.9 12.9 0 0 1 0-25.8h32.3a12.9 12.9 0 1 1 0 25.8H77.6z" fill="#ecb22e"/></svg>
+        daily Loom updates
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-label="Loom"><g stroke="#625df5" stroke-width="4.2" stroke-linecap="round">{[0,30,60,90,120,150].map((a) => <line x1="16" y1="2" x2="16" y2="30" transform={`rotate(${a} 16 16)`} />)}</g><circle cx="16" cy="16" r="5.2" fill="#fff"/></svg>
+        and have regular meetings on
+        <img src="/images/google-meet.png" alt="Google Meet" width="30" height="26" />
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process { position: relative; background: #fff; padding: 80px 0; }
+  .process__wrap { border-bottom: 1px solid var(--line); position: relative; z-index: 1; }
+  .process__in { display: flex; flex-direction: column; align-items: center; gap: 60px; padding: 80px var(--inner); }
+  .cards { display: flex; gap: 24px; width: 100%; }
+  .card { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+  .card__img { background: var(--surface-2); border-radius: 12px; aspect-ratio: 1.15; display: grid; place-items: center; overflow: hidden; }
+  .card__img img { width: 92%; height: auto; }
+  .card__text { display: flex; flex-direction: column; gap: 8px; }
+  .card__title { color: var(--blue); display: flex; align-items: center; gap: 6px; }
+  .card__body { color: var(--ink-50); }
+  .pill { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; color: var(--ink-80); }
+  .pill img { object-fit: contain; }
+  @media (max-width: 809.98px) {
+    .cards { flex-direction: column; }
+    .process__in { padding: 40px var(--inner); gap: 40px; }
+  }
+</style>
