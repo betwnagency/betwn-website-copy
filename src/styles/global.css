@@ -6,9 +6,8 @@
 @import "@fontsource-variable/inter/opsz-italic.css";
 @import "@fontsource/fragment-mono/400.css";
 
-/* Theme colours. Light is the default; the same light values are restored
-   inside always-dark blocks (.dark) when the dark theme is on. */
-:root, html[data-theme="dark"] .dark {
+/* colours */
+:root {
   --paper: #fff;
   --ink: #171717;
   --ink-80: rgba(23, 23, 23, 0.8);
@@ -27,27 +26,6 @@
   --cell-hover: #ececec;
   --logo-filter: none;
 }
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #0b0c0e;
-  --ink: #ededed;
-  --ink-80: rgba(237, 237, 237, 0.8);
-  --ink-60: rgba(237, 237, 237, 0.6);
-  --ink-50: rgba(237, 237, 237, 0.5);
-  --ink-15: rgba(237, 237, 237, 0.15);
-  --ink-06: rgba(237, 237, 237, 0.08);
-  --ink-05: rgba(237, 237, 237, 0.06);
-  --ink-02: rgba(237, 237, 237, 0.03);
-  --line: rgba(255, 255, 255, 0.07);
-  --line-strong: rgba(255, 255, 255, 0.12);
-  --grey-text: #8a8a8a;
-  --surface: #17181b;
-  --surface-2: #131416;
-  --cell: #141518;
-  --cell-hover: #1b1c20;
-  --logo-filter: grayscale(1) brightness(0) invert(.92);
-}
-html[data-theme="dark"] .dark { --logo-filter: none; }
 
 :root {
   --white: #fff;
@@ -207,7 +185,3 @@ html.js [data-grid].grid-in > .grid-dot { animation: gridDot 1.4s var(--ease-spr
   html { scroll-behavior: auto; }
 }
 
-/* theme switch: the new theme grows out of the toggle button as a circle */
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-new(root) { animation: themeReveal .7s cubic-bezier(.65,0,.35,1); }
-@keyframes themeReveal { from { clip-path: circle(0 at var(--vt-x, 90%) var(--vt-y, 30px)); } to { clip-path: circle(150vmax at var(--vt-x, 90%) var(--vt-y, 30px)); } }

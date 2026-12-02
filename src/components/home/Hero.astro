@@ -69,7 +69,10 @@ import Button from "../Button.astro";
   .avail i { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px 2px rgba(255,80,17,.5); }
   .slash { color: #fff; font-size: 14px; }
   .eyebrow-mono { color: var(--white-50); }
-  .hero__h1 { max-width: 600px; color: #fff; margin-bottom: 32px; }
+  .hero__h1 { max-width: 760px; color: #fff; margin-bottom: 32px; text-wrap: balance; }
+  @media (min-width: 1200px) { .hero__h1 { font-size: clamp(56px, 4.9vw, 64px); } }
+  @media (min-width: 1200px) and (max-width: 1359.98px) { .hero__right { max-width: 420px; } .hero__top { gap: 32px; } }
+  @media (max-width: 809.98px) { .hero__h1 { font-size: clamp(30px, 8.6vw, 40px); max-width: 520px; } }
   .hero__ctas { display: flex; gap: 12px; margin-bottom: 12px; }
   .hero__badges { display: flex; gap: 12px; flex-wrap: wrap; }
   .badge {
