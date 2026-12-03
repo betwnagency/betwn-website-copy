@@ -190,24 +190,20 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
 </Base>
 
 <script>
-  // Model cards: the glow follows the pointer, and entering a card sends rings rippling out from it.
+  // Model cards: while hovered, gentle ripples spread from the bottom-right corner, like water.
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll<HTMLElement>("[data-ripple]").forEach((card) => {
     const rings = card.querySelector<HTMLElement>(".s-model__rings")!;
-    const pos = (e: PointerEvent) => { const r = card.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, r.width, r.height]; };
-    let last = 0;
-    const ripple = (x: number, y: number) => {
-      [0, 180, 360].forEach((d) => setTimeout(() => {
-        const i = document.createElement("i"); i.style.left = x + "px"; i.style.top = y + "px";
-        rings.appendChild(i); i.addEventListener("animationend", () => i.remove());
-      }, d));
+    let timer = 0;
+    const drop = () => {
+      const i = document.createElement("i");
+      rings.appendChild(i); i.addEventListener("animationend", () => i.remove());
     };
-    card.addEventListener("pointerenter", (e) => { const [x, y] = pos(e); ripple(x, y); last = performance.now(); });
-    card.addEventListener("pointermove", (e) => {
-      const [x, y, w, h] = pos(e);
-      card.style.setProperty("--mx", (x / w) * 100 + "%"); card.style.setProperty("--my", (y / h) * 100 + "%");
-      if (performance.now() - last > 1400) { ripple(x, y); last = performance.now(); }
+    card.addEventListener("pointerenter", () => {
+      if (calm) return;
+      drop(); clearInterval(timer); timer = window.setInterval(drop, 1100);
     });
-    card.addEventListener("pointerleave", () => { card.style.setProperty("--mx", "100%"); card.style.setProperty("--my", "100%"); });
+    card.addEventListener("pointerleave", () => clearInterval(timer));
   });
 </script>
 
@@ -305,21 +301,24 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
   .s-work { display: grid; grid-template-columns: 1fr 1fr; }
   .s-work > :global(.mcard:first-child) { border-right: 1px dashed var(--ink-06); }
 
-  @property --mx { syntax: "<percentage>"; inherits: true; initial-value: 100%; }
-  @property --my { syntax: "<percentage>"; inherits: true; initial-value: 100%; }
   .s-sec--dark { background-color: var(--dark); background-image: url("/images/noise-bg.webp"); background-size: 691px auto; color: #fff; padding-bottom: 80px; }
   .s-sec--dark .s-bwrap { border-color: var(--line-dark); }
-  .s-models { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px; }
-  /* dark card with the orange glow in the corner (same look as the featured cards in the Work menu) */
-  .s-model { position: relative; overflow: hidden; isolation: isolate; border-radius: 10px; padding: 32px 32px 36px; background: #0c1115; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); --mx: 100%; --my: 100%; transition: --mx .5s cubic-bezier(.22,1,.36,1), --my .5s cubic-bezier(.22,1,.36,1); }
+  .s-models { display: grid; grid-template-columns: 1fr 1fr; }
+  /* one panel split by a line; each half glows orange from its bottom-right corner */
+  .s-model { position: relative; overflow: hidden; isolation: isolate; padding: 40px var(--inner) 48px; border-right: 1px solid var(--line-dark); }
+  .s-model:last-child { border-right: 0; }
   .s-model__glow { position: absolute; inset: 0; z-index: -2; pointer-events: none;
-    background: radial-gradient(120% 90% at var(--mx) var(--my), rgba(255,80,17,.42), rgba(255,80,17,.06) 55%, transparent 80%);
-    transition: opacity .5s ease; }
-  .s-model:hover .s-model__glow { background: radial-gradient(90% 80% at var(--mx) var(--my), rgba(255,80,17,.55), rgba(255,80,17,.1) 50%, transparent 78%); }
+    background: radial-gradient(110% 95% at 100% 100%, rgba(255,80,17,.38), rgba(255,80,17,.06) 55%, transparent 80%);
+    transition: opacity .9s ease; }
+  .s-model__glow::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease;
+    background: radial-gradient(120% 105% at 100% 100%, rgba(255,90,30,.5), rgba(255,80,17,.1) 55%, transparent 82%); }
+  .s-model:hover .s-model__glow::after { opacity: 1; }
+  /* water ripples: soft bands that spread out from the corner and fade */
   .s-model__rings { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-  .s-model__rings :global(i) { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 1px solid rgba(255,140,90,.4);
-    box-shadow: 0 0 18px rgba(255,80,17,.14), inset 0 0 18px rgba(255,80,17,.12); animation: s-ripple 1.6s cubic-bezier(.2,.7,.3,1) forwards; }
-  @keyframes s-ripple { from { transform: scale(.2); opacity: .9; } to { transform: scale(22); opacity: 0; } }
+  .s-model__rings :global(i) { position: absolute; right: 0; bottom: 0; width: 2000px; height: 2000px; margin: 0 -1000px -1000px 0; border-radius: 50%;
+    background: radial-gradient(circle, transparent 0 60%, rgba(0,0,0,.16) 63.5%, rgba(255,170,120,.0) 65%, rgba(255,170,120,.24) 67%, rgba(255,220,190,.12) 68.2%, rgba(0,0,0,.14) 70%, transparent 73%, transparent 100%);
+    transform: scale(.04); opacity: 0; animation: s-water 5.2s cubic-bezier(.3,.55,.4,1) forwards; will-change: transform, opacity; }
+  @keyframes s-water { 0% { transform: scale(.04); opacity: 0; } 10% { opacity: 1; } 70% { opacity: .7; } 100% { transform: scale(1); opacity: 0; } }
   .s-model__body { display: flex; flex-direction: column; gap: 12px; }
   .s-model__k { color: rgba(255,255,255,.45); }
   .s-model h3 { color: #fff; }
@@ -352,7 +351,7 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
     .s-logos { grid-template-columns: 1fr 1fr; margin: 56px 0; } .s-logos .s-logo:nth-child(n+3) { display: none; }
     .s-grid3, .s-others, .s-work, .s-models { grid-template-columns: 1fr; }
     .s-cell, .s-check, .s-other { border-right: 0 !important; }
-    .s-models { padding: 12px; gap: 12px; }
+    .s-model { border-right: 0; border-bottom: 1px solid var(--line-dark); } .s-model:last-child { border-bottom: 0; }
     .s-work > :global(.mcard:first-child) { border-right: 0; border-bottom: 1px dashed var(--ink-06); }
     .tl { grid-template-columns: 130px repeat(var(--n), 1fr); padding: 0 16px; }
     .tl__head span { font-size: 9px; padding: 12px 2px; }
