@@ -71,7 +71,7 @@ export const assistant = {
       next: ["Do you build websites?", "Do you design products?", "What does it cost?"],
     },
     {
-      keys: "framer webflow nextjs next react platform cms build stack tools figma",
+      keys: "framer webflow nextjs next react astro platform cms build stack tools figma migrate migration move integrations",
       lead: "We design in Figma and build marketing sites in Framer or Webflow, and custom builds in Next.js.",
       bullets: ["We pick the platform around who will maintain the site", "Your team gets a CMS it can update without a developer"],
       link: { label: "Web development", href: "/services/web-development" },

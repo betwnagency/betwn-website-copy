@@ -4,9 +4,9 @@ import Button from "../../components/Button.astro";
 import SectionHead from "../../components/SectionHead.astro";
 import Faq from "../../components/Faq.astro";
 import ServiceCta from "../../components/services/ServiceCta.astro";
-import * as icons from "lucide-static";
+import { icon as ic } from "../../data/icons";
 import { servicePages } from "../../data/servicePages";
-const ic = (n: string) => (icons as Record<string, string>)[n] ?? "";
+const top = servicePages.filter((s) => !s.parent);
 ---
 <Base title="Services — Betwn Studios" description="Website design, product design, design systems, brand identity, web development, motion and illustration for growth-stage and enterprise teams.">
   <section class="sv-hero dark">
@@ -25,10 +25,10 @@ const ic = (n: string) => (icons as Record<string, string>)[n] ?? "";
 
   <section class="sv-sec">
     <div class="rails"><span></span></div>
-    <SectionHead num="[01]" label="Services" right={`${servicePages.length} disciplines`} title="What we do" cta={false} />
+    <SectionHead num="[01]" label="Services" right={`${top.length} disciplines`} title="What we do" cta={false} />
     <div class="wrap hline sv-bwrap">
       <div class="inner sv-grid">
-        {servicePages.map((s, i) => (
+        {top.map((s, i) => (
           <a class="sv-card blur-in" href={`/services/${s.slug}`} style={`--i:${i % 3}`}>
             <span class="ibox" set:html={ic(s.icon)} />
             <h2 class="t-h6">{s.name}</h2>

@@ -3,6 +3,8 @@ import LogoMark from "./LogoMark.astro";
 import Button from "./Button.astro";
 import { ArrowUpRight, Monitor, LayoutDashboard, Component, PenTool, Clapperboard, Shapes, Frame, Globe, CodeXml, Plug, Handshake, BookOpen, Repeat, Calendar, ArrowRight, Sparkles, Users } from "lucide-static";
 import { caseStudies, TAGS } from "../data/caseStudies";
+import { icon } from "../data/icons";
+import ClutchMark from "./ClutchMark.astro";
 
 // Dropdown glyph: a pinwheel "plus" (two hooked arms) that turns when the menu opens.
 const Glyph = `<svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M3.6 7.3h3.5V3.6h1.4v3.3c0 .2-.1.3-.2.4L7 8.6c-.1.1-.2.1-.4.1h-3c-.1 0-.2-.1-.2-.2V7.5c0-.1.1-.2.2-.2zM12.4 8.7H8.9v3.7H7.5V9.1c0-.2.1-.3.2-.4L9 7.4c.1-.1.2-.1.4-.1h3c.1 0 .2.1.2.2v1c0 .1-.1.2-.2.2z"/></svg>`;
@@ -23,15 +25,16 @@ const mega = [
     { icon: Shapes, label: "Illustrations & decks", href: "/services/illustrations" },
   ] },
   { title: "Development", items: [
-    { icon: Frame, label: "Framer", href: "/services/web-development" },
-    { icon: Globe, label: "Webflow", href: "/services/web-development" },
-    { icon: CodeXml, label: "Custom (Next.js)", href: "/services/web-development" },
-    { icon: Plug, label: "CMS & integrations", href: "/services/web-development" },
+    { icon: icon("FramerLine"), label: "Framer", href: "/services/framer-development" },
+    { icon: icon("WebflowLine"), label: "Webflow", href: "/services/webflow-development" },
+    { icon: icon("AstroLine"), label: "Astro", href: "/services/astro-development" },
+    { icon: icon("NextLine"), label: "Custom (Next.js)", href: "/services/nextjs-development" },
+    { icon: icon("Map"), label: "Website migrations", href: "/services/website-migrations" },
+    { icon: icon("Puzzle"), label: "CMS & integrations", href: "/services/cms-integrations" },
   ] },
   { title: "Work with us", items: [
-    { icon: Handshake, label: "White-label for agencies", href: "/partners" },
+    { icon: Handshake, label: "Partners - for agencies", href: "/partners" },
     { icon: BookOpen, label: "Case studies", href: "/work" },
-    { icon: Repeat, label: "Our process", href: "/#process" },
     { icon: Calendar, label: "Book a call", href: "https://cal.com/betwn-studios/15min", cal: true },
   ] },
 ];
@@ -81,7 +84,7 @@ const links = [
         <div class="mega__col">
           <p class="mono-12 mega__label">Our work</p>
           <div class="mega__items">
-            {[{ icon: BookOpen, label: "Case studies", href: "/work" }, { icon: Sparkles, label: "Explorations", href: "/explorations" }, { icon: Users, label: "Clients", href: "/#our-work" }, { icon: Handshake, label: "White-label work", href: "/partners" }].map((it, i) => (
+            {[{ icon: BookOpen, label: "Case studies", href: "/work" }, { icon: Sparkles, label: "Explorations", href: "/explorations" }, { icon: Users, label: "Clients", href: "/#our-work" }].map((it, i) => (
               <a href={it.href} class="mega__item" style={`--i:${i}`}>
                 <span class="mega__icon" set:html={it.icon} />
                 <span class="t-15">{it.label}</span>
@@ -135,8 +138,15 @@ const links = [
       <div class="mega__foot">
         <a href="/services" class="mega__all t-14"><span>All services</span><span class="mega__arrow" set:html={ArrowRight} /></a>
         <span class="mega__proof t-14"><b>50+</b> launches shipped</span>
-        <span class="mega__proof t-14"><span class="stars">★★★★★</span> <b>5/5</b> on Clutch</span>
-        <span class="mega__proof t-14">Official Framer Expert</span>
+        <span class="mega__badge">
+          <svg width="11" height="16" viewBox="0 0 12 17" aria-hidden="true"><path d="M0 0h10.6v5.3H5.3zM0 5.3h5.3l5.3 5.3H5.3v5.3L0 10.6z" fill="#171717"/></svg>
+          <span class="t-14">Official Framer Expert</span>
+        </span>
+        <a class="mega__badge" href="https://clutch.co/profile/betwn-studios" target="_blank" rel="noopener">
+          <ClutchMark size={16} />
+          <span class="t-14">5/5</span>
+          <span class="mega__stars" aria-label="5 out of 5 stars">★★★★★</span>
+        </a>
       </div>
     </div>
   </div>
@@ -203,7 +213,7 @@ const links = [
     new MutationObserver(() => {
       const open = header.classList.contains("mega-open") && document.getElementById("mega-work")?.classList.contains("is-open");
       clearInterval(rot);
-      if (open && !reduce) rot = window.setInterval(swap, 1700); // one card every 1.7s, so each card holds ~3.4s
+      if (open && !reduce) rot = window.setInterval(swap, 3200); // one card every 3.2s, so each card holds ~6.4s
     }).observe(document.getElementById("mega-work")!, { attributes: true, attributeFilter: ["class"] });
     document.addEventListener("pointerdown", (e) => { if (!header.contains(e.target as Node)) set(""); });
   }
@@ -276,7 +286,11 @@ const links = [
   .mega__all { display: inline-flex; align-items: center; gap: 10px; color: #171717; margin-right: auto; }
   .mega__all .mega__arrow { margin-left: 0; opacity: .7; transform: none; }
   .mega__proof b { color: #171717; font-weight: 500; }
-  .mega__proof .stars { color: #171717; letter-spacing: 1px; font-size: 12px; }
+  .mega__badge { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 8px; background: #fff; border: 1px solid #ededed; color: #171717; transition: border-color .25s; }
+  a.mega__badge:hover { border-color: #dcdcdc; }
+  .mega__stars { font-size: 12px; letter-spacing: 2px; color: #171717; opacity: .75; }
+  .mega__foot { gap: 12px !important; }
+  .mega__foot .mega__proof { margin-right: 20px; }
   /* work menu */
   .wm { display: grid; grid-template-columns: 1fr 2fr; }
   .feats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; }
