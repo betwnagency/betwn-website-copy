@@ -1,25 +1,25 @@
 ---
 import Base from "../layouts/Base.astro";
 import Button from "../components/Button.astro";
-import { explorations } from "../data/explorations";
+import { gallery } from "../data/gallery";
 import { caseStudies, TAGS } from "../data/caseStudies";
 import { ArrowUpRight } from "lucide-static";
 
 // Both tabs render the same large one-column cards.
 const client = caseStudies.map((c) => ({ title: c.client, desc: c.title, tags: c.tags.map((t) => TAGS[t].label), image: c.image, bg: "#f1f1f1", year: c.year, href: `/work/${c.slug}` }));
 const tabs = [
-  { id: "explorations", label: "Explorations", items: explorations.map((e) => ({ ...e, href: "" })) },
+  { id: "gallery", label: "Gallery", items: gallery.map((e) => ({ ...e, href: "" })) },
   { id: "client", label: "Client work", items: client },
 ];
 ---
-<Base title="Explorations — Betwn Studios" description="Design explorations and client work from Betwn Studios: product UI, websites and design systems.">
+<Base title="Gallery — Betwn Studios" description="Design concepts and client work from Betwn Studios: product UI, websites and design systems.">
   <section class="x-hero dark">
     <div class="rails"><span></span></div>
     <div class="wrap"><div class="inner x-hero__in">
       <div class="eyebrow mount" style="--d:.1s;--y:10px">
         <span class="avail"><i class="pulse"></i><span class="t-14">Available for Q3</span></span>
         <span class="slash">/</span>
-        <span class="mono-14 eyebrow-mono">Explorations</span>
+        <span class="mono-14 eyebrow-mono">Gallery</span>
       </div>
       <h1 class="t-h1 x-title words" aria-label="Ideas we design for fun, and the work we ship">{"Ideas we design for fun, and the work we ship".split(" ").map((w, i) => <span class="w" style={`--i:${i}`} aria-hidden="true">{w} </span>)}</h1>
     </div></div>

@@ -42,7 +42,7 @@ const mega = [
 const links = [
   { label: "Work", href: "/work", menu: "work" },
   { label: "Services", href: "/services", menu: "services" },
-  { label: "Explorations", href: "/explorations" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Partners", href: "/partners" },
   { label: "Contact", href: "/contact" },
 ];
@@ -84,7 +84,7 @@ const links = [
         <div class="mega__col">
           <p class="mono-12 mega__label">Our work</p>
           <div class="mega__items">
-            {[{ icon: BookOpen, label: "Case studies", href: "/work" }, { icon: Sparkles, label: "Explorations", href: "/explorations" }, { icon: Users, label: "Clients", href: "/#our-work" }].map((it, i) => (
+            {[{ icon: BookOpen, label: "Case studies", href: "/work" }, { icon: Sparkles, label: "Gallery", href: "/gallery" }, { icon: Users, label: "Clients", href: "/#our-work" }].map((it, i) => (
               <a href={it.href} class="mega__item" style={`--i:${i}`}>
                 <span class="mega__icon" set:html={it.icon} />
                 <span class="t-15">{it.label}</span>

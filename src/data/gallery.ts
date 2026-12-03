@@ -1,9 +1,9 @@
-// Explorations: self-initiated concepts and design studies shown on /explorations.
-// PLACEHOLDERS — swap `image` for your real shots (put files in /public/images/explorations/)
+// Gallery: self-initiated concepts and design studies shown on /gallery.
+// PLACEHOLDERS — swap `image` for your real shots (put files in /public/images/gallery/)
 // and update titles, descriptions and tags. `bg` is the backdrop colour behind the image.
-export type Exploration = { title: string; desc: string; tags: string[]; image: string; bg: string; year: string };
+export type GalleryItem = { title: string; desc: string; tags: string[]; image: string; bg: string; year: string };
 
-export const explorations: Exploration[] = [
+export const gallery: GalleryItem[] = [
   { title: "Agent console", desc: "A control room for teams running AI agents in production.", tags: ["Product", "AI", "Dashboard"], image: "/images/hero-dashboard.webp", bg: "#0c1115", year: "2026" },
   { title: "Onboarding, reimagined", desc: "A calmer first-run experience for a B2B workspace tool.", tags: ["Product", "Onboarding"], image: "/images/case-enroute.webp", bg: "#f1f1f1", year: "2026" },
   { title: "Fintech landing page", desc: "A data-forward homepage concept for a payments startup.", tags: ["Website", "Fintech"], image: "/images/hero-dashboard.webp", bg: "#1b3df5", year: "2026" },
