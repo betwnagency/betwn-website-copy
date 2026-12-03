@@ -1,5 +1,7 @@
 ---
 import Button from "../Button.astro";
+import { clients } from "../../data/clients";
+import { ArrowUpRight } from "lucide-static";
 // Client logos (HD exports from the Framer file). Icon-only marks get their name set in text next to them.
 type Logo = { name: string; src: string; h?: number; word?: boolean };
 const pool: Logo[] = [
@@ -58,6 +60,14 @@ const CELLS = 10;
           </span>
         ))}
       </template>
+      <div class="ltip" data-ltip aria-hidden="true">
+        <div class="ltip__head"><span class="t-14 ltip__name"></span><span class="mono-10 ltip__ind"></span></div>
+        <p class="t-13 ltip__desc"></p>
+        <div class="ltip__fund"><p class="t-13 ltip__raised"></p><div class="ltip__inv"></div></div>
+        <span class="mono-10 ltip__go">Read case study <span set:html={ArrowUpRight} /></span>
+        <i class="ltip__tail"></i>
+      </div>
+      <script type="application/json" id="client-info" set:html={JSON.stringify(clients)} />
     </div>
   </div>
   <div class="lc__spacer"></div>
@@ -68,6 +78,52 @@ const CELLS = 10;
   const grid = document.querySelector<HTMLElement>("[data-logos]");
   const tpl = document.getElementById("logo-pool") as HTMLTemplateElement | null;
   if (grid && tpl) logoShuffle(grid, tpl);
+
+  // Hover card: a dark tooltip above the hovered logo (Writesonic-style).
+  type C = { desc?: string; industry?: string; raised?: string; investors?: string[]; caseSlug?: string };
+  const info: Record<string, C> = JSON.parse(document.getElementById("client-info")?.textContent || "{}");
+  const tip = document.querySelector<HTMLElement>("[data-ltip]");
+  const host = grid?.parentElement;
+  if (grid && tip && host && matchMedia("(hover: hover)").matches) {
+    const q = (s: string) => tip.querySelector<HTMLElement>(s)!;
+    let cur: HTMLElement | null = null;
+    const show = (cell: HTMLElement) => {
+      const name = cell.querySelector<HTMLElement>(".is-shown")?.dataset.name;
+      if (!name) return;
+      const c = info[name] || {};
+      cur = cell;
+      q(".ltip__name").textContent = name;
+      q(".ltip__ind").textContent = c.industry || "";
+      q(".ltip__ind").hidden = !c.industry;
+      q(".ltip__desc").textContent = c.desc || "";
+      q(".ltip__desc").hidden = !c.desc;
+      const fund = !!c.raised;
+      q(".ltip__fund").hidden = !fund;
+      if (fund) {
+        q(".ltip__raised").textContent = c.investors?.length ? `Raised ${c.raised} from` : `Raised ${c.raised}`;
+        q(".ltip__inv").replaceChildren(...(c.investors || []).map((n) => Object.assign(document.createElement("span"), { className: "mono-10 ltip__chip", textContent: n })));
+      }
+      q(".ltip__go").hidden = !c.caseSlug;
+      cell.style.cursor = c.caseSlug ? "pointer" : "";
+      cell.dataset.href = c.caseSlug ? `/work/${c.caseSlug}` : "";
+      tip.classList.toggle("is-slim", !c.desc && !fund && !c.caseSlug);
+      const hr = host.getBoundingClientRect(), r = cell.getBoundingClientRect();
+      const w = tip.offsetWidth;
+      let x = r.left - hr.left + r.width / 2 - w / 2;
+      x = Math.max(0, Math.min(x, hr.width - w));
+      tip.style.setProperty("--x", `${x}px`);
+      tip.style.setProperty("--tail", `${r.left - hr.left + r.width / 2 - x}px`);
+      tip.style.setProperty("--y", `${r.top - hr.top - tip.offsetHeight - 10}px`);
+      tip.classList.add("is-on");
+    };
+    const hide = () => { cur = null; tip.classList.remove("is-on"); };
+    grid.querySelectorAll<HTMLElement>("[data-cell]").forEach((cell) => {
+      cell.addEventListener("mouseenter", () => show(cell));
+      cell.addEventListener("mouseleave", () => cur === cell && hide());
+      cell.addEventListener("click", () => { if (cell.dataset.href) location.href = cell.dataset.href; });
+    });
+    addEventListener("scroll", () => cur && hide(), { passive: true });
+  }
 </script>
 
 <style>
@@ -94,6 +150,26 @@ const CELLS = 10;
   .lc__logo img { height: var(--h, 22px); width: auto; max-width: 62%; object-fit: contain; filter: var(--logo-filter); }
   .lc__word { font-size: 17px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
   .lc__logo:has(.lc__word) img { height: 22px; }
+
+  .lc__in { position: relative; }
+  .ltip { position: absolute; left: 0; top: 0; z-index: 5; width: 300px; padding: 14px; border-radius: 8px; background: #111; color: #fff;
+    box-shadow: 0 12px 32px -8px rgba(0,0,0,.35); pointer-events: none; display: flex; flex-direction: column; gap: 10px;
+    opacity: 0; transform: translate(var(--x, 0), calc(var(--y, 0) + 6px)) scale(.97); transform-origin: var(--tail, 50%) 100%;
+    transition: opacity .2s ease, transform .35s var(--ease-spring); }
+  .ltip.is-on { opacity: 1; transform: translate(var(--x, 0), var(--y, 0)); }
+  .ltip.is-slim { width: auto; padding: 8px 12px; }
+  .ltip [hidden] { display: none !important; }
+  .ltip__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .ltip__name { font-weight: 500; }
+  .ltip__ind { color: rgba(255,255,255,.5); }
+  .ltip__desc { color: rgba(255,255,255,.72); line-height: 1.45; }
+  .ltip__fund { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.1); }
+  .ltip__raised { color: rgba(255,255,255,.6); }
+  .ltip__inv { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ltip__chip { padding: 4px 7px; border-radius: 4px; background: rgba(255,255,255,.08); color: #fff; }
+  .ltip__go { display: inline-flex; align-items: center; gap: 4px; color: var(--orange); }
+  .ltip__go :global(svg) { width: 12px; height: 12px; }
+  .ltip__tail { position: absolute; bottom: -5px; left: calc(var(--tail, 50%) - 5px); width: 10px; height: 10px; background: #111; transform: rotate(45deg); border-radius: 1px; }
 
   @media (max-width: 1199.98px) { .lc__grid { grid-template-columns: repeat(3, 1fr); } .lc__cell:nth-child(n+10) { display: none; } }
   @media (max-width: 809.98px) {

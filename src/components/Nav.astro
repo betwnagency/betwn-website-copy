@@ -1,7 +1,15 @@
 ---
 import LogoMark from "./LogoMark.astro";
 import Button from "./Button.astro";
-import { Monitor, LayoutDashboard, Component, PenTool, Clapperboard, Shapes, Frame, Globe, CodeXml, Plug, Handshake, BookOpen, Repeat, Calendar, ArrowRight, Plus } from "lucide-static";
+import { Monitor, LayoutDashboard, Component, PenTool, Clapperboard, Shapes, Frame, Globe, CodeXml, Plug, Handshake, BookOpen, Repeat, Calendar, ArrowRight, Sparkles, Users } from "lucide-static";
+import { caseStudies, TAGS } from "../data/caseStudies";
+
+// Dropdown glyph: a pinwheel "plus" (two hooked arms) that turns when the menu opens.
+const Glyph = `<svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M3.6 7.3h3.5V3.6h1.4v3.3c0 .2-.1.3-.2.4L7 8.6c-.1.1-.2.1-.4.1h-3c-.1 0-.2-.1-.2-.2V7.5c0-.1.1-.2.2-.2zM12.4 8.7H8.9v3.7H7.5V9.1c0-.2.1-.3.2-.4L9 7.4c.1-.1.2-.1.4-.1h3c.1 0 .2.1.2.2v1c0 .1-.1.2-.2.2z"/></svg>`;
+
+// Work menu: links, a featured case study and top clients.
+const featured = caseStudies.find((c) => c.slug === "socialscale")!;
+const topClients = caseStudies.filter((c) => c.logo && !c.logo.includes("/icon-")).slice(0, 6);
 
 // Services mega menu: each item opens its service page.
 const mega = [
@@ -28,10 +36,9 @@ const mega = [
 ];
 
 const links = [
-  { label: "Work", href: "/work" },
-  { label: "Services", href: "/services" },
-  { label: "Process", href: "/#process" },
-  { label: "About", href: "/#about-us" },
+  { label: "Work", href: "/work", menu: "work" },
+  { label: "Services", href: "/services", menu: "services" },
+  { label: "Explorations", href: "/explorations" },
   { label: "Partners", href: "/partners" },
   { label: "Contact", href: "/contact" },
 ];
@@ -47,8 +54,8 @@ const links = [
     </a>
 
     <nav class="nav__links" aria-label="Main">
-      {links.map((l) => l.label === "Services"
-        ? <button type="button" class="t-14 nav__svc" aria-expanded="false" aria-controls="mega" data-mega-btn>Services <span class="nav__plus" set:html={Plus} /></button>
+      {links.map((l) => l.menu
+        ? <button type="button" class="t-14 nav__dd" aria-expanded="false" aria-controls={`mega-${l.menu}`} data-menu-btn={l.menu}>{l.label} <span class="nav__glyph" set:html={Glyph} /></button>
         : <a href={l.href} class="t-14">{l.label}</a>)}
     </nav>
 
@@ -66,8 +73,51 @@ const links = [
     </div>
   </div>
 
+  <!-- Work menu -->
+  <div class="mega" id="mega-work" data-menu="work">
+    <div class="mega__in">
+      <div class="wm">
+        <div class="mega__col">
+          <p class="mono-12 mega__label">Our work</p>
+          <div class="mega__items">
+            {[{ icon: BookOpen, label: "Case studies", href: "/work" }, { icon: Sparkles, label: "Explorations", href: "/explorations" }, { icon: Users, label: "Clients", href: "/#our-work" }, { icon: Handshake, label: "White-label work", href: "/partners" }].map((it, i) => (
+              <a href={it.href} class="mega__item" style={`--i:${i}`}>
+                <span class="mega__icon" set:html={it.icon} />
+                <span class="t-15">{it.label}</span>
+                <span class="mega__arrow" set:html={ArrowRight} />
+              </a>
+            ))}
+          </div>
+        </div>
+        <div class="mega__col wm__feat">
+          <p class="mono-12 mega__label">Featured case study</p>
+          <a class="feat mega__item" href={`/work/${featured.slug}`} style="--i:2">
+            <span class="feat__l">
+              <span class="feat__top">
+                <img src={featured.logo} alt={featured.client} />
+                {featured.tags.map((t) => <span class="mono-10 feat__tag">{TAGS[t].label}</span>)}
+              </span>
+              <span class="t-16 feat__title">{featured.title}</span>
+            </span>
+            <span class="feat__r">
+              <span class="mono-10 feat__k">Outcome</span>
+              <span class="t-15 feat__v">{featured.outcome}</span>
+              <span class="feat__more t-14">Read case study <span set:html={ArrowRight} /></span>
+            </span>
+          </a>
+        </div>
+      </div>
+      <div class="wm__clients">
+        <span class="mono-12 mega__label wm__clabel">Top clients</span>
+        {topClients.map((c, i) => (
+          <a href={`/work/${c.slug}`} class="wm__client mega__item" style={`--i:${i + 3}`} title={c.client}><img src={c.logo} alt={c.client} style={`height:${Math.min(c.logoH ?? 20, 20)}px`} /></a>
+        ))}
+      </div>
+    </div>
+  </div>
+
   <!-- Services mega menu -->
-  <div class="mega" id="mega" data-mega>
+  <div class="mega" id="mega-services" data-menu="services">
     <div class="mega__in">
       <div class="mega__cols">
         {mega.map((col, c) => (
@@ -101,25 +151,30 @@ const links = [
 </header>
 
 <script>
-  // ---- Services mega menu: opens on hover (desktop) or click, closes on leave / Esc / outside click
+  // ---- Mega menus (Work, Services): open on hover (desktop) or click; close on leave / Esc / outside click
   {
-    const btn = document.querySelector<HTMLButtonElement>("[data-mega-btn]");
-    const panel = document.querySelector<HTMLElement>("[data-mega]");
-    const header = document.getElementById("nav");
-    if (btn && panel && header) {
-      let t = 0;
-      const set = (open: boolean) => { clearTimeout(t); header.classList.toggle("mega-open", open); btn.setAttribute("aria-expanded", String(open)); };
-      const hoverable = matchMedia("(hover: hover)").matches;
-      btn.addEventListener("click", () => set(!header.classList.contains("mega-open")));
-      if (hoverable) {
-        btn.addEventListener("pointerenter", () => set(true));
-        [btn, panel].forEach((el) => el.addEventListener("pointerleave", () => { t = window.setTimeout(() => set(false), 180); }));
-        panel.addEventListener("pointerenter", () => clearTimeout(t));
-      }
-      addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
-      document.addEventListener("pointerdown", (e) => { if (!header.contains(e.target as Node)) set(false); });
-      panel.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => set(false)));
-    }
+    const header = document.getElementById("nav")!;
+    const btns = [...document.querySelectorAll<HTMLButtonElement>("[data-menu-btn]")];
+    const panels = [...document.querySelectorAll<HTMLElement>("[data-menu]")];
+    let t = 0, current = "";
+    const set = (id: string) => {
+      clearTimeout(t); current = id;
+      header.classList.toggle("mega-open", !!id);
+      btns.forEach((b) => b.setAttribute("aria-expanded", String(b.dataset.menuBtn === id)));
+      panels.forEach((p) => p.classList.toggle("is-open", p.dataset.menu === id));
+    };
+    const later = () => { t = window.setTimeout(() => set(""), 180); };
+    const hoverable = matchMedia("(hover: hover)").matches;
+    btns.forEach((b) => {
+      b.addEventListener("click", () => set(current === b.dataset.menuBtn ? "" : b.dataset.menuBtn!));
+      if (hoverable) { b.addEventListener("pointerenter", () => set(b.dataset.menuBtn!)); b.addEventListener("pointerleave", later); }
+    });
+    panels.forEach((p) => {
+      if (hoverable) { p.addEventListener("pointerenter", () => clearTimeout(t)); p.addEventListener("pointerleave", later); }
+      p.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => set("")));
+    });
+    addEventListener("keydown", (e) => { if (e.key === "Escape") set(""); });
+    document.addEventListener("pointerdown", (e) => { if (!header.contains(e.target as Node)) set(""); });
   }
 
   const nav = document.getElementById("nav");
@@ -160,15 +215,14 @@ const links = [
   .nav__links { display: flex; gap: 32px; }
   .nav__links a { color: var(--white); opacity: 1; transition: opacity .2s; }
   .nav__links a:hover { opacity: .7; }
-  .nav__svc { display: inline-flex; align-items: center; gap: 6px; color: #fff; padding: 6px 10px; margin: -6px -10px; border-radius: 6px; transition: background-color .25s; }
-  .nav__svc:hover, .mega-open .nav__svc { background: var(--white-10); }
-  .nav__plus { display: inline-grid; transition: transform .4s var(--ease-spring); }
-  .nav__plus :global(svg) { width: 14px; height: 14px; stroke-width: 2; }
-  .mega-open .nav__plus { transform: rotate(45deg); }
+  .nav__dd { display: inline-flex; align-items: center; gap: 4px; color: #fff; padding: 6px 10px; margin: -6px -10px; border-radius: 6px; transition: background-color .25s; }
+  .nav__dd:hover, .nav__dd[aria-expanded="true"] { background: var(--white-10); }
+  .nav__glyph { display: inline-grid; font-size: 17px; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+  .nav__dd[aria-expanded="true"] .nav__glyph { transform: rotate(90deg); }
 
   /* mega menu */
   .mega { position: absolute; left: 0; right: 0; top: calc(100% + 1px); display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .5s var(--ease-spring), visibility 0s .5s; pointer-events: none; }
-  .mega-open .mega { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .5s var(--ease-spring), visibility 0s; pointer-events: auto; }
+  .mega.is-open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .5s var(--ease-spring), visibility 0s; pointer-events: auto; }
   /* white panel; the nav's divider line always stays visible above it */
   .mega__in { overflow: hidden; max-width: var(--content-max); width: calc(100% - 2 * var(--gutter)); margin: 0 auto; background: #fff; color: #171717;
     border: 1px solid #e6e6e6; border-top: 0; border-radius: 0 0 8px 8px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 24px 48px -16px rgba(0,0,0,.28); }
@@ -179,7 +233,7 @@ const links = [
   .mega__items { display: flex; flex-direction: column; padding: 10px 12px 14px; }
   .mega__item { display: flex; align-items: center; gap: 14px; padding: 9px 12px; border-radius: 6px; color: #171717; transition: background-color .25s;
     opacity: 0; transform: translateY(6px); }
-  .mega-open .mega__item { opacity: 1; transform: none; transition: opacity .4s ease calc(.06s + var(--i) * .025s), transform .5s var(--ease-spring) calc(.06s + var(--i) * .025s), background-color .25s; }
+  .mega.is-open .mega__item { opacity: 1; transform: none; transition: opacity .4s ease calc(.06s + var(--i) * .025s), transform .5s var(--ease-spring) calc(.06s + var(--i) * .025s), background-color .25s; }
   .mega__item:hover { background: #f6f6f6; }
   .mega__icon { width: 34px; height: 34px; flex: none; border-radius: 6px; display: grid; place-items: center; border: 1px solid #ededed; background: #fafafa; color: rgba(23,23,23,.75); transition: color .25s, border-color .25s, background-color .25s; }
   .mega__icon :global(svg) { width: 17px; height: 17px; stroke-width: 1.6; }
@@ -192,6 +246,27 @@ const links = [
   .mega__all .mega__arrow { margin-left: 0; opacity: .7; transform: none; }
   .mega__proof b { color: #171717; font-weight: 500; }
   .mega__proof .stars { color: #171717; letter-spacing: 1px; font-size: 12px; }
+  /* work menu */
+  .wm { display: grid; grid-template-columns: 1fr 2fr; }
+  .feat { display: grid !important; grid-template-columns: 1.3fr 1fr; gap: 0 !important; padding: 0 !important; margin: 12px; min-height: 196px; border-radius: 8px !important; overflow: hidden; background: #0c1115 !important; color: #fff !important; }
+  .feat__l { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 20px 22px; }
+  .feat__top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .feat__top img { height: 18px; width: auto; filter: brightness(0) invert(1); margin-right: 6px; }
+  .feat__tag { padding: 4px 6px; border: 1px solid rgba(255,255,255,.18); border-radius: 3px; color: rgba(255,255,255,.8); }
+  .feat__title { color: #fff; max-width: 380px; }
+  .feat__r { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; border-left: 1px solid rgba(255,255,255,.08);
+    background: radial-gradient(120% 120% at 100% 100%, rgba(255,80,17,.55), rgba(255,80,17,.08) 55%, transparent 80%), linear-gradient(135deg, #141a1f, #1c1410); }
+  .feat__k { color: rgba(255,255,255,.55); }
+  .feat__v { color: rgba(255,255,255,.88); }
+  .feat__more { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; color: #fff; }
+  .feat__more :global(svg) { width: 14px; height: 14px; transition: transform .35s var(--ease-spring); }
+  .feat:hover .feat__more :global(svg) { transform: translateX(4px); }
+  .feat:hover { background: #0c1115 !important; }
+  .wm__clients { display: flex; align-items: center; gap: 4px; padding: 10px 12px; border-top: 1px solid #ededed; background: #fafafa; }
+  .wm__clabel { border: 0; padding: 0 12px 0 12px; margin-right: auto; }
+  .wm__client { padding: 10px 16px !important; }
+  .wm__client img { width: auto; max-width: 110px; filter: grayscale(1); opacity: .65; transition: opacity .25s, filter .25s; }
+  .wm__client:hover img { opacity: 1; filter: none; }
   @media (max-width: 1199.98px) { .mega { display: none; } }
 
   .nav__right { display: flex; align-items: center; gap: 12px; }

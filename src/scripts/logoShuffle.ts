@@ -25,7 +25,7 @@ export function logoShuffle(grid: HTMLElement, tpl: HTMLTemplateElement, every =
   };
   const swap = () => {
     tick++;
-    const vis = cells.filter((c) => c.offsetParent !== null);
+    const vis = cells.filter((c) => c.offsetParent !== null && !c.matches(":hover")); // a hovered logo stays put
     const ranked = vis.map((c) => ({ c, t: lastSwap[cells.indexOf(c)] + Math.random() * 0.5 })).sort((a, b) => a.t - b.t);
     const candidates = ranked.slice(0, Math.max(2, Math.ceil(vis.length / 2)));
     const picks: HTMLElement[] = [];
