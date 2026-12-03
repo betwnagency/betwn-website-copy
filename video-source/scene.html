@@ -1,0 +1,241 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Inter; src: url(fonts/inter-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: Mono; src: url(fonts/fragment-mono-latin-400-normal.woff2) format("woff2"); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; font-family: Inter, sans-serif; -webkit-font-smoothing: antialiased; }
+.scene { position: absolute; inset: 0; overflow: hidden; will-change: opacity, filter; }
+.cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+/* set: warm dark wall, light from a window, a table top */
+.wall { position: absolute; inset: 0; }
+.shafts { position: absolute; inset: -20%; mix-blend-mode: screen; filter: blur(38px); }
+.shafts i { position: absolute; top: -10%; height: 140%; width: 120px; background: rgba(255,226,190,.16); transform: rotate(28deg); }
+.table { position: absolute; left: -10%; right: -10%; bottom: 0; }
+.grainwood { position: absolute; inset: 0; opacity: .35; background: repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 2px, transparent 2px 9px, rgba(255,255,255,.04) 9px 10px, transparent 10px 23px); }
+.vign { position: absolute; inset: 0; background: radial-gradient(120% 95% at 50% 40%, transparent 45%, rgba(0,0,0,.65) 100%); pointer-events: none; }
+.rig { position: absolute; perspective: 2600px; transform-style: preserve-3d; }
+.shadow { position: absolute; border-radius: 50%; background: rgba(0,0,0,.75); filter: blur(40px); }
+.glass { position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.10) 42%, rgba(255,255,255,.02) 50%, transparent 58%); background-size: 260% 100%; }
+img.screen { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+
+/* laptop */
+.lap { position: absolute; transform-style: preserve-3d; }
+.lap .lid { position: absolute; left: 0; top: 0; width: 1000px; height: 650px; border-radius: 26px 26px 10px 10px; background: linear-gradient(#26272b, #141518); padding: 22px 22px 30px; transform-origin: 50% 100%; box-shadow: inset 0 0 0 2px #3a3b40; }
+.lap .lid .disp { position: relative; width: 100%; height: 100%; border-radius: 10px; overflow: hidden; background: #000; }
+.lap .deck { position: absolute; left: -30px; top: 650px; width: 1060px; height: 700px; transform-origin: 50% 0; transform: rotateX(90deg); border-radius: 6px 6px 34px 34px;
+  background: linear-gradient(#3b3c41, #2a2b2f 40%, #232428); box-shadow: inset 0 0 0 2px #4a4b50; }
+.deck .keys { position: absolute; left: 70px; right: 70px; top: 46px; height: 330px; border-radius: 10px; background: #151618;
+  background-image: repeating-linear-gradient(90deg, transparent 0 4px, #0b0b0c 4px 6px), repeating-linear-gradient(0deg, transparent 0 4px, #0b0b0c 4px 6px), linear-gradient(#1d1e21, #1d1e21); background-size: 61px 100%, 100% 55px, 100% 100%; opacity: .95; }
+.deck .pad { position: absolute; left: 330px; width: 400px; top: 420px; height: 240px; border-radius: 14px; background: linear-gradient(#323337, #2b2c30); box-shadow: inset 0 0 0 1.5px #44454a; }
+
+/* tablet with keyboard folio */
+.tab .lid { width: 900px; height: 640px; border-radius: 34px; padding: 22px; background: #0f1012; box-shadow: inset 0 0 0 2px #2c2d31; }
+.tab .lid .disp { border-radius: 16px; background: #133232; }
+.tab .deck { left: 0; top: 640px; width: 900px; height: 600px; border-radius: 8px 8px 30px 30px; background: linear-gradient(#1c1d20, #141517); box-shadow: inset 0 0 0 2px #2a2b2e; }
+.tab .deck .keys { left: 50px; right: 50px; top: 34px; height: 300px; }
+.tab .deck .pad { left: 300px; width: 300px; top: 370px; height: 190px; background: #1a1b1e; }
+
+/* phone */
+.phone { position: absolute; width: 430px; height: 900px; border-radius: 74px; background: linear-gradient(135deg, #3c3e44, #18191c 40%, #2a2b30); padding: 16px; box-shadow: inset 0 0 0 2px #55575d; transform-style: preserve-3d; }
+.phone .disp { position: relative; width: 100%; height: 100%; border-radius: 60px; overflow: hidden; background: #0b0c0e; }
+.phone .island { position: absolute; left: 50%; top: 22px; width: 120px; height: 34px; margin-left: -60px; border-radius: 20px; background: #000; z-index: 3; }
+
+/* browser window */
+.win { position: absolute; width: 1240px; height: 760px; border-radius: 16px; background: #fff; overflow: hidden; box-shadow: 0 60px 120px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.06); }
+.win .bar { height: 46px; background: #f3f3f3; border-bottom: 1px solid #e6e6e6; display: flex; align-items: center; gap: 8px; padding: 0 18px; }
+.win .bar b { width: 12px; height: 12px; border-radius: 50%; background: #d9d9d9; }
+.win .url { margin-left: 120px; height: 28px; width: 420px; border-radius: 8px; background: #fff; border: 1px solid #e6e6e6; font: 13px Inter; color: #8a8a8a; display: flex; align-items: center; padding: 0 12px; }
+
+/* mobile app UI (phone) */
+.app { position: absolute; inset: 0; color: #fff; padding: 80px 30px 30px; font-family: Inter; }
+.app .top { display: flex; justify-content: space-between; align-items: center; font-size: 16px; color: rgba(255,255,255,.55); }
+.app .av { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #ff5011, #ff9a6b); }
+.app h3 { font-size: 15px; font-weight: 500; color: rgba(255,255,255,.55); margin-top: 34px; }
+.app .bal { font-size: 50px; font-weight: 600; letter-spacing: -.04em; margin-top: 6px; }
+.app .chip { display: inline-flex; margin-top: 10px; padding: 5px 10px; border-radius: 999px; background: rgba(255,80,17,.15); color: #ff7a45; font-size: 13px; font-weight: 500; }
+.app svg.chart { display: block; margin: 26px -30px 0; width: calc(100% + 60px); height: 190px; }
+.app .tabs { display: flex; gap: 8px; margin-top: 8px; }
+.app .tabs span { flex: 1; text-align: center; padding: 8px 0; border-radius: 10px; font-size: 13px; color: rgba(255,255,255,.5); }
+.app .tabs span.on { background: rgba(255,255,255,.08); color: #fff; }
+.app .row { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+.app .row i { width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,.07); display: grid; place-items: center; font-style: normal; font-size: 18px; }
+.app .row div { flex: 1; } .app .row p { font-size: 15px; } .app .row small { font-size: 12.5px; color: rgba(255,255,255,.45); }
+.app .row em { font-style: normal; font-size: 15px; font-weight: 500; }
+.app .cta { position: absolute; left: 30px; right: 30px; bottom: 34px; height: 58px; border-radius: 16px; background: #ff5011; display: grid; place-items: center; font-size: 17px; font-weight: 600; }
+
+/* landing page UI (browser) */
+.site { position: absolute; left: 0; right: 0; top: 46px; bottom: 0; background: #0c0d10; color: #fff; overflow: hidden; }
+.site nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 48px; font-size: 14px; color: rgba(255,255,255,.6); }
+.site nav .lg { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 600; font-size: 17px; }
+.site nav .lg i { width: 26px; height: 26px; border-radius: 8px; background: conic-gradient(from 200deg, #7aa2ff, #345be7, #9b7bff, #7aa2ff); }
+.site nav .lk { display: flex; gap: 28px; }
+.site nav .bt { padding: 9px 16px; border-radius: 8px; background: #fff; color: #0c0d10; font-weight: 500; }
+.site .hero { text-align: center; padding-top: 86px; }
+.site .pill { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); font-size: 13px; color: rgba(255,255,255,.7); }
+.site .pill b { width: 6px; height: 6px; border-radius: 50%; background: #7aa2ff; }
+.site h1 { font-size: 66px; line-height: 1.02; letter-spacing: -.045em; font-weight: 500; margin-top: 24px; }
+.site h1 span { background: linear-gradient(90deg, #a9c1ff, #345be7); -webkit-background-clip: text; color: transparent; }
+.site p.sub { margin: 20px auto 0; max-width: 520px; font-size: 18px; color: rgba(255,255,255,.55); line-height: 1.45; }
+.site .ctas { display: flex; gap: 12px; justify-content: center; margin-top: 32px; }
+.site .ctas span { padding: 13px 20px; border-radius: 10px; font-size: 15px; font-weight: 500; }
+.site .ctas .p { background: #345be7; } .site .ctas .s { background: rgba(255,255,255,.08); }
+.site .shot { position: absolute; left: 110px; right: 110px; top: 520px; height: 420px; border-radius: 14px 14px 0 0; overflow: hidden; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 -30px 80px rgba(52,91,231,.25); }
+.cursor { position: absolute; width: 28px; height: 28px; z-index: 5; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
+
+/* film grain */
+.grain { position: absolute; inset: -60px; background: url(images/noise-bg.webp); background-size: 460px; opacity: .07; mix-blend-mode: overlay; pointer-events: none; }
+</style></head>
+<body>
+
+<!-- 1. Laptop on a table, product dashboard -->
+<div class="scene" id="s1"><div class="cam">
+  <div class="wall" style="background: radial-gradient(70% 80% at 30% 20%, #4a3a2c 0%, #2a2119 45%, #120e0b 100%);"></div>
+  <div class="shafts"><i style="left:30%"></i><i style="left:39%; width:70px"></i><i style="left:46%; width:160px"></i><i style="left:58%; width:60px"></i></div>
+  <div class="table" style="top: 50%; background: linear-gradient(#4a3829, #3a2b1f 35%, #160f0a); box-shadow: inset 0 1px 0 rgba(255,220,180,.12);"><div class="grainwood"></div></div>
+  <div class="shadow" style="left: 330px; top: 600px; width: 1000px; height: 110px; transform: rotate(-3deg)"></div>
+  <div class="rig" style="left: 460px; top: 40px; width: 1000px; height: 1000px; transform: scale(.66); transform-origin: 50% 30%;">
+    <div class="lap" id="lap1" style="left:0; top:0">
+      <div class="lid" id="lid1"><div class="disp"><img class="screen" id="dash" src="images/hero-dashboard.webp"><div class="glass" id="g1"></div></div></div>
+      <div class="deck"><div class="keys"></div><div class="pad"></div></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- 2. Tablet with keyboard folio, onboarding flow -->
+<div class="scene" id="s2"><div class="cam">
+  <div class="wall" style="background: radial-gradient(75% 85% at 70% 15%, #5b4f44 0%, #2f2822 45%, #110f0d 100%);"></div>
+  <div class="shafts"><i style="left:52%; width:90px"></i><i style="left:61%; width:180px"></i><i style="left:74%; width:70px"></i></div>
+  <div class="table" style="top: 47%; background: linear-gradient(#58463a, #3f3024 35%, #170f0a); box-shadow: inset 0 1px 0 rgba(255,220,180,.12);"><div class="grainwood"></div></div>
+  <div class="shadow" style="left: 680px; top: 560px; width: 760px; height: 100px; transform: rotate(-2deg)"></div>
+  <div class="rig" style="left: 510px; top: 40px; width: 900px; height: 1000px; transform: scale(.68); transform-origin: 50% 30%;">
+    <div class="lap tab" id="lap2" style="left:0; top:0">
+      <div class="lid" id="lid2"><div class="disp"><img id="onb" src="images/case-enroute.webp" style="position:absolute; width:1060px; height:795px; left:-91px; top:-99px; max-width:none"><div class="glass" id="g2"></div></div></div>
+      <div class="deck"><div class="keys"></div><div class="pad"></div></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- 3. Phone lying on a sofa arm, mobile app -->
+<div class="scene" id="s3"><div class="cam">
+  <div class="wall" style="background: radial-gradient(80% 90% at 40% 30%, #5d5246 0%, #3a3129 40%, #15110e 100%);"></div>
+  <div style="position:absolute; inset:0; background: repeating-linear-gradient(160deg, rgba(255,255,255,.025) 0 3px, transparent 3px 7px);"></div>
+  <div class="shafts"><i style="left:20%; width:200px"></i><i style="left:36%; width:90px"></i></div>
+  <div class="shadow" style="left: 760px; top: 240px; width: 520px; height: 760px; transform: rotate(-28deg); background: rgba(0,0,0,.6)"></div>
+  <div class="rig" style="left: 0; top: 0; width: 1920px; height: 1080px; perspective: 2200px;">
+    <div class="phone" id="ph" style="left: 745px; top: 60px; scale: .9;">
+      <div class="disp">
+        <div class="island"></div>
+        <div class="app">
+          <div class="top"><span>Good morning, Ana</span><span class="av"></span></div>
+          <h3>Total balance</h3>
+          <div class="bal" id="bal">$48,920</div>
+          <span class="chip">+12.4% this month</span>
+          <svg class="chart" viewBox="0 0 430 190" preserveAspectRatio="none">
+            <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5011" stop-opacity=".35"/><stop offset="1" stop-color="#ff5011" stop-opacity="0"/></linearGradient>
+            <clipPath id="clip"><rect id="cliprect" x="0" y="0" width="0" height="190"/></clipPath></defs>
+            <g clip-path="url(#clip)">
+              <path d="M0 150 C40 140 60 120 95 126 S150 90 190 98 S250 60 290 74 S350 30 430 26 L430 190 L0 190Z" fill="url(#fill)"/>
+              <path d="M0 150 C40 140 60 120 95 126 S150 90 190 98 S250 60 290 74 S350 30 430 26" fill="none" stroke="#ff5011" stroke-width="3"/>
+            </g>
+          </svg>
+          <div class="tabs"><span>1D</span><span>1W</span><span class="on">1M</span><span>1Y</span></div>
+          <div class="row"><i>↗</i><div><p>Payout to Studio</p><small>Today, 09:42</small></div><em>−$2,400</em></div>
+          <div class="row"><i>↙</i><div><p>Invoice #1042 paid</p><small>Yesterday</small></div><em style="color:#ff7a45">+$6,180</em></div>
+          <div class="row"><i>◎</i><div><p>Card subscription</p><small>Mon, 12 Oct</small></div><em>−$49</em></div>
+          <div class="cta">Send money</div>
+        </div>
+        <div class="glass" id="g3"></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- 4. Browser window: a launch page, cursor clicks the CTA -->
+<div class="scene" id="s4"><div class="cam">
+  <div class="wall" style="background: radial-gradient(70% 80% at 50% 25%, #33291f 0%, #1b1611 50%, #0a0807 100%);"></div>
+  <div class="shafts"><i style="left:22%; width:120px"></i><i style="left:34%; width:60px"></i><i style="left:70%; width:140px"></i></div>
+  <div class="shadow" style="left: 420px; top: 820px; width: 1080px; height: 120px;"></div>
+  <div class="rig" style="left: 0; top: 0; width: 1920px; height: 1080px; perspective: 2600px;">
+    <div class="win" id="win" style="left: 340px; top: 80px;">
+      <div class="bar"><b></b><b></b><b></b><span class="url">lumen.app</span></div>
+      <div class="site" id="site">
+        <nav><span class="lg"><i></i>Lumen</span><span class="lk"><span>Product</span><span>Customers</span><span>Pricing</span><span>Docs</span></span><span class="bt">Get started</span></nav>
+        <div class="hero">
+          <span class="pill"><b></b>Now with AI agents</span>
+          <h1>The control room for<br><span>modern operations</span></h1>
+          <p class="sub">Plan, track and ship work across every team in one calm, fast workspace.</p>
+          <div class="ctas"><span class="p" id="cta">Start free trial</span><span class="s">Book a demo</span></div>
+        </div>
+        <div class="shot"><img class="screen" src="images/hero-dashboard.webp"></div>
+      </div>
+      <svg class="cursor" id="cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      <div class="glass" id="g4" style="border-radius:16px"></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="grain" id="grain"></div>
+
+<script>
+const T = 14.4, SC = 4, LEN = T / SC, X = 0.9; // loop length, scenes, crossfade
+const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+const eo = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+const $ = (id) => document.getElementById(id);
+const scenes = [1, 2, 3, 4].map((i) => $("s" + i));
+const sheen = (el, p) => el.style.backgroundPosition = `${110 - p * 120}% 0`;
+window.setT = (t) => {
+  t = ((t % T) + T) % T;
+  scenes.forEach((el, i) => {
+    // local time runs from -X (fading in) to LEN (fading out ends at LEN + 0) ... cyclic
+    let lt = t - i * LEN; if (lt < -X) lt += T; if (lt > T - X) lt -= T;
+    let a = 0;
+    if (lt >= -X && lt < 0) a = ease((lt + X) / X);
+    else if (lt >= 0 && lt < LEN - X) a = 1;
+    else if (lt >= LEN - X && lt < LEN - 1e-3) a = 1; // next scene fades in on top
+    el.style.opacity = a;
+    el.style.filter = a < 1 ? `blur(${(1 - a) * 14}px)` : "none";
+    el.style.zIndex = lt < 0 ? 2 : 1;
+    el.style.visibility = a > 0 ? "visible" : "hidden";
+    const p = Math.min(1, Math.max(0, (lt + X) / (LEN + X))); // 0..1 through the scene
+    const cam = el.querySelector(".cam");
+    if (i === 0) {
+      cam.style.transform = `scale(${1.04 + p * 0.07}) translate(${-p * 30}px, ${p * 8}px)`;
+      $("lap1").style.transform = `rotateX(${-4 + p * 2}deg) rotateY(${-26 + p * 10}deg)`;
+      $("lid1").style.transform = `rotateX(${-12}deg)`;
+      $("dash").style.objectPosition = `50% ${p * 100}%`;
+      sheen($("g1"), p);
+    } else if (i === 1) {
+      cam.style.transform = `scale(${1.1 - p * 0.06}) translate(${20 - p * 40}px, 0)`;
+      $("lap2").style.transform = `rotateX(${-6}deg) rotateY(${22 - p * 12}deg) rotateZ(${-2 + p * 2}deg)`;
+      $("lid2").style.transform = `rotateX(-18deg)`;
+      sheen($("g2"), p);
+    } else if (i === 2) {
+      cam.style.transform = `scale(${1.02 + p * 0.08}) rotate(${-1 + p * 2}deg)`;
+      $("ph").style.transform = `rotateX(38deg) rotateZ(${-24 + p * 6}deg) translateZ(${p * 20}px)`;
+      $("cliprect").setAttribute("width", 430 * eo((lt + 0.2) / 2.2));
+      const v = Math.round(41200 + 7720 * eo((lt + 0.2) / 2.4));
+      $("bal").textContent = "$" + v.toLocaleString("en-US");
+      sheen($("g3"), p);
+    } else {
+      cam.style.transform = `scale(${1.08 - p * 0.05})`;
+      $("win").style.transform = `rotateX(${8 - p * 4}deg) rotateY(${-10 + p * 14}deg)`;
+      $("site").querySelector(".shot").style.transform = `translateY(${-p * 40}px)`;
+      // cursor glides to the CTA, presses it
+      const k = eo((lt - 0.2) / 1.8);
+      const x0 = 1000, y0 = 700, x1 = 560, y1 = 528;
+      $("cur").style.left = x0 + (x1 - x0) * k + "px"; $("cur").style.top = y0 + (y1 - y0) * k + "px";
+      const press = lt > 2.1 && lt < 2.35;
+      $("cur").style.transform = press ? "scale(.85)" : "scale(1)";
+      $("cta").style.transform = press ? "scale(.96)" : "scale(1)";
+      $("cta").style.boxShadow = lt > 2.1 ? `0 0 0 ${Math.min(10, (lt - 2.1) * 30)}px rgba(52,91,231,${Math.max(0, .35 - (lt - 2.1) * .4)})` : "none";
+      sheen($("g4"), p);
+    }
+  });
+  const f = Math.floor(t * 30);
+  $("grain").style.transform = `translate(${(f * 37) % 60 - 30}px, ${(f * 53) % 60 - 30}px)`;
+};
+setT(0);
+</script>
+</body></html>

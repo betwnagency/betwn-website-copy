@@ -4,15 +4,17 @@ import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import AskBolt from "../components/AskBolt.astro";
 
-interface Props { title?: string; description?: string }
+interface Props { title?: string; description?: string; noindex?: boolean }
 const {
   title = "Betwn Studios",
   description = "Betwn Studios is a founder-led design and build partner for growth-stage and enterprise teams: websites, product design and design systems, delivered on schedule.",
+  noindex = false,
 } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
   <head>
+    {noindex && <meta name="robots" content="noindex" />}
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>

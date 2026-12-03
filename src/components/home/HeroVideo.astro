@@ -1,0 +1,84 @@
+---
+// Alternative homepage hero: a looping launch video behind the headline,
+// with a black gradient at the bottom so the text always reads.
+import ClutchMark from "../ClutchMark.astro";
+import Button from "../Button.astro";
+---
+<section class="hv dark">
+  <video class="hv__video" autoplay muted loop playsinline preload="auto" poster="/images/hero-launch-poster.jpg" aria-hidden="true">
+    <source src="/videos/hero-launch.mp4" type="video/mp4" />
+  </video>
+  <div class="hv__shade" aria-hidden="true"></div>
+
+  <div class="wrap hv__wrap">
+    <div class="inner hv__box">
+    <div class="hv__in">
+      <div class="hv__left">
+        <div class="hv__eyebrow mount" style="--d:.1s;--y:10px">
+          <span class="avail"><i class="pulse"></i><span class="t-14">Available for Q3</span></span>
+          <span class="slash">/</span>
+          <span class="mono-14 eyebrow-mono">Design &amp; build partner</span>
+        </div>
+        <h1 class="t-h1 hv__h1 words" aria-label="Design that keeps pace with your roadmap">{"Design that keeps pace with your roadmap".split(" ").map((w, i) => <span class="w" style={`--i:${i}`} aria-hidden="true">{w + " "}</span>)}</h1>
+      </div>
+      <div class="hv__right mount" style="--d:1s">
+        <p class="t-15 hv__lede">We embed with product and marketing teams at growth-stage and enterprise companies to design and ship websites, products and design systems.</p>
+        <div class="hv__ctas">
+          <Button variant="chat-light" icon="/images/google-meet.png">Let’s chat?</Button>
+        </div>
+      </div>
+    </div>
+    <div class="hv__foot mount" style="--d:1.3s">
+      <div class="hv__badges">
+        <span class="badge">
+          <svg width="11" height="16" viewBox="0 0 12 17" aria-hidden="true"><path d="M0 0h10.6v5.3H5.3zM0 5.3h5.3l5.3 5.3H5.3v5.3L0 10.6z" fill="#fff"/></svg>
+          <span class="t-14">Official Framer Expert</span>
+        </span>
+        <a class="badge" href="https://clutch.co/profile/betwn-studios" target="_blank" rel="noopener">
+          <ClutchMark size={16} tone="light" />
+          <span class="t-14">5/5</span>
+          <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+        </a>
+      </div>
+      <div class="hv__backed">
+        <span class="mono-12">Our clients are backed by</span>
+        <img src="/images/vc-blume.webp" alt="Blume Ventures" height="20" class="vc vc--blume" />
+        <span class="vc vc--yc"><b>Y</b><span>Combinator</span></span>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hv { position: relative; min-height: max(720px, 100svh); display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: #0a0807; }
+  .hv__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  /* top: a soft shade under the nav; bottom: a deep black ramp the text sits on */
+  .hv__shade { position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 18%),
+      linear-gradient(0deg, #000 0%, rgba(0,0,0,.92) 16%, rgba(0,0,0,.6) 34%, rgba(0,0,0,.15) 52%, rgba(0,0,0,0) 62%); }
+  .hv__wrap { position: relative; z-index: 2; padding-bottom: 32px; }
+  .hv__in { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; padding: 0 var(--inner); }
+  .hv__left { flex: 1; max-width: 820px; }
+  .hv__eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+  .avail { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; color: #fff; }
+  .avail i { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px 2px rgba(255,80,17,.5); }
+  .slash { color: #fff; font-size: 14px; }
+  .eyebrow-mono { color: var(--white-50); }
+  .hv__h1 { color: #fff; text-wrap: balance; }
+  @media (min-width: 1200px) { .hv__h1 { font-size: clamp(56px, 4.9vw, 68px); } }
+  .hv__right { max-width: 420px; display: flex; flex-direction: column; gap: 24px; padding-bottom: 8px; }
+  .hv__lede { color: var(--white-60); }
+  .hv__foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 40px; padding: 20px var(--inner) 0; border-top: 1px solid rgba(255,255,255,.1); }
+  .hv__badges { display: flex; gap: 12px; flex-wrap: wrap; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 8px; background: rgba(255,255,255,.06); border: 1px solid var(--white-10); color: #fff; backdrop-filter: blur(8px); }
+  .stars { font-size: 13px; letter-spacing: 2px; color: #fff; opacity: .8; }
+  .hv__backed { display: flex; align-items: center; gap: 24px; color: var(--white-50); white-space: nowrap; }
+  .vc { opacity: .8; }
+  .vc--yc { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,.8); font-size: 17px; }
+  .vc--yc b { display: inline-grid; place-items: center; width: 20px; height: 20px; background: rgba(255,255,255,.8); color: #000; font-size: 13px; }
+  @media (max-width: 1199.98px) { .hv__in { flex-direction: column; align-items: flex-start; gap: 24px; } .hv__backed { display: none; } }
+  @media (max-width: 809.98px) { .hv { min-height: 680px; } .hv__foot { margin-top: 28px; } .hv__in { padding: 0; } .hv__foot { padding-left: 0; padding-right: 0; } .hv__h1 { font-size: clamp(30px, 8.6vw, 40px); } .hv__video { height: 56%; object-position: 50% 35%; } .hv { min-height: 820px; } .hv__shade { background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 14%), linear-gradient(0deg, #000 0%, #000 46%, rgba(0,0,0,.6) 52%, rgba(0,0,0,0) 62%); } }
+  @media (prefers-reduced-motion: reduce) { .hv__video { display: none; } .hv { background: url(/images/hero-launch-poster.jpg) 50% 30% / cover; } }
+</style>
