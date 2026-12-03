@@ -1,15 +1,16 @@
 ---
 import LogoMark from "./LogoMark.astro";
 import Button from "./Button.astro";
-import { Monitor, LayoutDashboard, Component, PenTool, Clapperboard, Shapes, Frame, Globe, CodeXml, Plug, Handshake, BookOpen, Repeat, Calendar, ArrowRight, Sparkles, Users } from "lucide-static";
+import { ArrowUpRight, Monitor, LayoutDashboard, Component, PenTool, Clapperboard, Shapes, Frame, Globe, CodeXml, Plug, Handshake, BookOpen, Repeat, Calendar, ArrowRight, Sparkles, Users } from "lucide-static";
 import { caseStudies, TAGS } from "../data/caseStudies";
 
 // Dropdown glyph: a pinwheel "plus" (two hooked arms) that turns when the menu opens.
 const Glyph = `<svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M3.6 7.3h3.5V3.6h1.4v3.3c0 .2-.1.3-.2.4L7 8.6c-.1.1-.2.1-.4.1h-3c-.1 0-.2-.1-.2-.2V7.5c0-.1.1-.2.2-.2zM12.4 8.7H8.9v3.7H7.5V9.1c0-.2.1-.3.2-.4L9 7.4c.1-.1.2-.1.4-.1h3c.1 0 .2.1.2.2v1c0 .1-.1.2-.2.2z"/></svg>`;
 
-// Work menu: links, a featured case study and top clients.
-const featured = caseStudies.find((c) => c.slug === "socialscale")!;
-const topClients = caseStudies.filter((c) => c.logo && !c.logo.includes("/icon-")).slice(0, 6);
+// Work menu: links and two featured case studies.
+// Featured cards rotate through the case studies that have a logo.
+const featPool = caseStudies.filter((c) => c.logo).map((c) => ({ slug: c.slug, client: c.client, logo: c.logo!, icon: c.logo!.includes("/icon-"), outcome: c.outcome, tags: c.tags.map((t) => TAGS[t].label) }));
+const featInit = [featPool[0], featPool[1]];
 
 // Services mega menu: each item opens its service page.
 const mega = [
@@ -90,28 +91,24 @@ const links = [
           </div>
         </div>
         <div class="mega__col wm__feat">
-          <p class="mono-12 mega__label">Featured case study</p>
-          <a class="feat mega__item" href={`/work/${featured.slug}`} style="--i:2">
-            <span class="feat__l">
-              <span class="feat__top">
-                <img src={featured.logo} alt={featured.client} />
-                {featured.tags.map((t) => <span class="mono-10 feat__tag">{TAGS[t].label}</span>)}
-              </span>
-              <span class="t-16 feat__title">{featured.title}</span>
-            </span>
-            <span class="feat__r">
-              <span class="mono-10 feat__k">Outcome</span>
-              <span class="t-15 feat__v">{featured.outcome}</span>
-              <span class="feat__more t-14">Read case study <span set:html={ArrowRight} /></span>
-            </span>
-          </a>
+          <p class="mono-12 mega__label">Featured case studies</p>
+          <div class="feats">
+            {featInit.map((f, i) => (
+              <a class="feat mega__item" href={`/work/${f.slug}`} style={`--i:${i + 2}`} data-feat>
+                <span class="feat__in">
+                  <span class="feat__logo"><img src={f.logo} alt={f.client} /><span class="t-16 feat__name" hidden={!f.icon}>{f.client}</span></span>
+                  <span class="feat__body">
+                    <span class="mono-10 feat__k">Outcome</span>
+                    <span class="t-15 feat__v">{f.outcome}</span>
+                  </span>
+                  <span class="feat__tags">{f.tags.map((t) => <span class="mono-10 feat__tag">{t}</span>)}</span>
+                </span>
+                <span class="feat__go" set:html={ArrowUpRight} />
+              </a>
+            ))}
+          </div>
+          <script type="application/json" id="feat-pool" set:html={JSON.stringify(featPool)} />
         </div>
-      </div>
-      <div class="wm__clients">
-        <span class="mono-12 mega__label wm__clabel">Top clients</span>
-        {topClients.map((c, i) => (
-          <a href={`/work/${c.slug}`} class="wm__client mega__item" style={`--i:${i + 3}`} title={c.client}><img src={c.logo} alt={c.client} style={`height:${Math.min(c.logoH ?? 20, 20)}px`} /></a>
-        ))}
       </div>
     </div>
   </div>
@@ -174,6 +171,40 @@ const links = [
       p.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => set("")));
     });
     addEventListener("keydown", (e) => { if (e.key === "Escape") set(""); });
+
+    // Featured case studies: while the Work menu is open, the two cards change one after
+    // the other (blur out, swap, blur in), never both at once.
+    type F = { slug: string; client: string; logo: string; icon: boolean; outcome: string; tags: string[] };
+    const pool: F[] = JSON.parse(document.getElementById("feat-pool")?.textContent || "[]");
+    const cards = [...document.querySelectorAll<HTMLAnchorElement>("[data-feat]")];
+    pool.forEach((f) => { new Image().src = f.logo; });
+    let showing = cards.map((_, i) => i), next = cards.length, rot = 0, slot = 0;
+    const fill = (card: HTMLAnchorElement, f: F) => {
+      card.href = `/work/${f.slug}`;
+      const img = card.querySelector("img")!; img.src = f.logo; img.alt = f.client;
+      const name = card.querySelector<HTMLElement>(".feat__name")!; name.textContent = f.client; name.hidden = !f.icon;
+      card.querySelector(".feat__v")!.textContent = f.outcome;
+      card.querySelector(".feat__tags")!.replaceChildren(...f.tags.map((t) => Object.assign(document.createElement("span"), { className: "mono-10 feat__tag", textContent: t })));
+    };
+    const swap = () => {
+      if (pool.length <= cards.length) return;
+      const card = cards[slot], k = slot;
+      slot = (slot + 1) % cards.length;
+      const idx = next % pool.length; next++;
+      card.classList.add("is-out");
+      setTimeout(() => {
+        fill(card, pool[idx]); showing[k] = idx;
+        card.classList.remove("is-out"); card.classList.add("is-pre");
+        card.getBoundingClientRect();
+        card.classList.remove("is-pre");
+      }, 450);
+    };
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    new MutationObserver(() => {
+      const open = header.classList.contains("mega-open") && document.getElementById("mega-work")?.classList.contains("is-open");
+      clearInterval(rot);
+      if (open && !reduce) rot = window.setInterval(swap, 1700); // one card every 1.7s, so each card holds ~3.4s
+    }).observe(document.getElementById("mega-work")!, { attributes: true, attributeFilter: ["class"] });
     document.addEventListener("pointerdown", (e) => { if (!header.contains(e.target as Node)) set(""); });
   }
 
@@ -248,25 +279,25 @@ const links = [
   .mega__proof .stars { color: #171717; letter-spacing: 1px; font-size: 12px; }
   /* work menu */
   .wm { display: grid; grid-template-columns: 1fr 2fr; }
-  .feat { display: grid !important; grid-template-columns: 1.3fr 1fr; gap: 0 !important; padding: 0 !important; margin: 12px; min-height: 196px; border-radius: 8px !important; overflow: hidden; background: #0c1115 !important; color: #fff !important; }
-  .feat__l { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 20px 22px; }
-  .feat__top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .feat__top img { height: 18px; width: auto; filter: brightness(0) invert(1); margin-right: 6px; }
-  .feat__tag { padding: 4px 6px; border: 1px solid rgba(255,255,255,.18); border-radius: 3px; color: rgba(255,255,255,.8); }
-  .feat__title { color: #fff; max-width: 380px; }
-  .feat__r { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; border-left: 1px solid rgba(255,255,255,.08);
-    background: radial-gradient(120% 120% at 100% 100%, rgba(255,80,17,.55), rgba(255,80,17,.08) 55%, transparent 80%), linear-gradient(135deg, #141a1f, #1c1410); }
-  .feat__k { color: rgba(255,255,255,.55); }
-  .feat__v { color: rgba(255,255,255,.88); }
-  .feat__more { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; color: #fff; }
-  .feat__more :global(svg) { width: 14px; height: 14px; transition: transform .35s var(--ease-spring); }
-  .feat:hover .feat__more :global(svg) { transform: translateX(4px); }
-  .feat:hover { background: #0c1115 !important; }
-  .wm__clients { display: flex; align-items: center; gap: 4px; padding: 10px 12px; border-top: 1px solid #ededed; background: #fafafa; }
-  .wm__clabel { border: 0; padding: 0 12px 0 12px; margin-right: auto; }
-  .wm__client { padding: 10px 16px !important; }
-  .wm__client img { width: auto; max-width: 110px; filter: grayscale(1); opacity: .65; transition: opacity .25s, filter .25s; }
-  .wm__client:hover img { opacity: 1; filter: none; }
+  .feats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; }
+  .feat { position: relative; display: flex !important; flex-direction: column; align-items: stretch !important; gap: 0 !important; padding: 20px !important; min-height: 248px; border-radius: 8px !important; overflow: hidden; color: #fff !important;
+    background: radial-gradient(120% 90% at 100% 100%, rgba(255,80,17,.42), rgba(255,80,17,.06) 55%, transparent 80%), #0c1115 !important; }
+  .feat:hover { background: radial-gradient(120% 90% at 100% 100%, rgba(255,80,17,.5), rgba(255,80,17,.08) 55%, transparent 80%), #0c1115 !important; }
+  .feat__in { flex: 1; display: flex; flex-direction: column; gap: 20px; transition: opacity .45s cubic-bezier(.22,1,.36,1), filter .45s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1); }
+  .feat.is-out .feat__in { opacity: 0; filter: blur(8px); transform: translateY(-6px); }
+  .feat.is-pre .feat__in { opacity: 0; filter: blur(8px); transform: translateY(6px); transition: none; }
+  .feat__logo { display: flex; align-items: center; gap: 8px; height: 24px; }
+  .feat__logo img { height: 18px; width: auto; max-width: 150px; filter: brightness(0) invert(1); }
+  .feat__name { color: #fff; font-weight: 500; }
+  .feat__name[hidden] { display: none; }
+  .feat__body { display: flex; flex-direction: column; gap: 8px; }
+  .feat__k { color: rgba(255,255,255,.5); }
+  .feat__v { color: rgba(255,255,255,.9); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .feat__tags { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+  .feat__tags :global(.feat__tag) { padding: 4px 6px; border: 1px solid rgba(255,255,255,.18); border-radius: 3px; color: rgba(255,255,255,.8); }
+  .feat__go { position: absolute; top: 18px; right: 18px; display: inline-grid; color: rgba(255,255,255,.5); transition: transform .35s var(--ease-spring), color .25s; }
+  .feat__go :global(svg) { width: 16px; height: 16px; }
+  .feat:hover .feat__go { color: #fff; transform: translate(2px, -2px); }
   @media (max-width: 1199.98px) { .mega { display: none; } }
 
   .nav__right { display: flex; align-items: center; gap: 12px; }

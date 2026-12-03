@@ -22,7 +22,6 @@ const tabs = [
         <span class="mono-14 eyebrow-mono">Explorations</span>
       </div>
       <h1 class="t-h1 x-title words" aria-label="Ideas we design for fun, and the work we ship">{"Ideas we design for fun, and the work we ship".split(" ").map((w, i) => <span class="w" style={`--i:${i}`} aria-hidden="true">{w} </span>)}</h1>
-      <p class="t-15 x-lede mount" style="--d:.45s">Concepts, studies and shipped client work. A look at how we think about product, web and brand.</p>
     </div></div>
   </section>
 
@@ -45,7 +44,7 @@ const tabs = [
             </div>
             <div class="x-side__cta">
               <p class="t-14 muted">Like what you see?</p>
-              <Button variant="chat-dark" size="sm">Let’s chat?</Button>
+              <Button variant="chat-dark" size="sm" icon="/images/google-meet.png">Let’s chat?</Button>
             </div>
           </div>
         </aside>
@@ -57,7 +56,7 @@ const tabs = [
                 return (
                   <Tag class="x-card" href={it.href || undefined} style={`--i:${i}`}>
                     <div class="x-card__img" style={`background:${it.bg}`}><img src={it.image} alt="" loading={i < 2 ? "eager" : "lazy"} /></div>
-                    <div class="x-card__meta">
+                    {t.id === "client" && <div class="x-card__meta">
                       <div>
                         <h2 class="t-16 x-card__t">{it.title}</h2>
                         <p class="t-14 muted">{it.desc}</p>
@@ -67,7 +66,7 @@ const tabs = [
                         <span class="mono-10 x-tag">{it.year}</span>
                         {it.href && <span class="x-card__go" set:html={ArrowUpRight} />}
                       </div>
-                    </div>
+                    </div>}
                   </Tag>
                 );
               })}
@@ -99,7 +98,7 @@ const tabs = [
 
 <style>
   .muted { color: var(--ink-50); }
-  .x-hero { position: relative; padding: 193px 0 120px; overflow: hidden; }
+  .x-hero { position: relative; padding: 160px 0 72px; overflow: hidden; }
   .x-hero__in { padding: 0 var(--inner); position: relative; z-index: 1; }
   .eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
   .avail { display: inline-flex; align-items: center; gap: 8px; color: #fff; }
@@ -150,9 +149,9 @@ const tabs = [
   .x-card__go :global(svg) { width: 14px; height: 14px; }
   a.x-card:hover .x-card__go { transform: translate(2px, -2px); color: var(--ink); }
 
-  @media (max-width: 1199.98px) { .x-hero { padding: 150px 0 90px; } .x-body { grid-template-columns: 220px 1fr; } }
+  @media (max-width: 1199.98px) { .x-hero { padding: 140px 0 64px; } .x-body { grid-template-columns: 220px 1fr; } }
   @media (max-width: 809.98px) {
-    .x-hero { padding: 120px 0 64px; }
+    .x-hero { padding: 116px 0 48px; }
     .x-body { grid-template-columns: 1fr; }
     .x-side { border-right: 0; border-bottom: 1px solid var(--line); }
     .x-side__in { position: static; }
