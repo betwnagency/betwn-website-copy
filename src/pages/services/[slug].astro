@@ -143,18 +143,23 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
     </section>
   )}
 
-  <!-- Models -->
-  <section class="s-sec">
+  <!-- Models (dark) -->
+  <section class="s-sec s-sec--dark dark">
     <div class="rails"><span></span></div>
     <SectionHead num="[05]" label="Ways to work" right={s.price ? `From ${s.price}` : "Scoped per project"} title="One project, or a team every month" cta={false} />
     <div class="wrap hline s-bwrap">
       <div class="inner s-models">
         {s.models.map((m, i) => (
-          <div class="s-model blur-in" style={`--i:${i}`}>
-            <h3 class="t-h6">{m.t}</h3>
-            <p class="t-15 muted">{m.d}</p>
-            <ul>{m.bullets.map((b) => <li class="t-15">{b}</li>)}</ul>
-            <div class="s-model__cta"><Button variant="chat-dark" size="sm">Let’s chat?</Button></div>
+          <div class="s-model blur-in" style={`--i:${i}`} data-ripple>
+            <span class="s-model__glow" aria-hidden="true"></span>
+            <span class="s-model__rings" aria-hidden="true"></span>
+            <div class="s-model__body">
+              <span class="mono-10 s-model__k">Option {String(i + 1).padStart(2, "0")}</span>
+              <h3 class="t-h6">{m.t}</h3>
+              <p class="t-15 s-model__d">{m.d}</p>
+              <ul>{m.bullets.map((b) => <li class="t-15">{b}</li>)}</ul>
+              <div class="s-model__cta"><Button variant="chat-light" size="sm">Let’s chat?</Button></div>
+            </div>
           </div>
         ))}
       </div>
@@ -183,6 +188,28 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
 
   <ServiceCta />
 </Base>
+
+<script>
+  // Model cards: the glow follows the pointer, and entering a card sends rings rippling out from it.
+  document.querySelectorAll<HTMLElement>("[data-ripple]").forEach((card) => {
+    const rings = card.querySelector<HTMLElement>(".s-model__rings")!;
+    const pos = (e: PointerEvent) => { const r = card.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, r.width, r.height]; };
+    let last = 0;
+    const ripple = (x: number, y: number) => {
+      [0, 180, 360].forEach((d) => setTimeout(() => {
+        const i = document.createElement("i"); i.style.left = x + "px"; i.style.top = y + "px";
+        rings.appendChild(i); i.addEventListener("animationend", () => i.remove());
+      }, d));
+    };
+    card.addEventListener("pointerenter", (e) => { const [x, y] = pos(e); ripple(x, y); last = performance.now(); });
+    card.addEventListener("pointermove", (e) => {
+      const [x, y, w, h] = pos(e);
+      card.style.setProperty("--mx", (x / w) * 100 + "%"); card.style.setProperty("--my", (y / h) * 100 + "%");
+      if (performance.now() - last > 1400) { ripple(x, y); last = performance.now(); }
+    });
+    card.addEventListener("pointerleave", () => { card.style.setProperty("--mx", "100%"); card.style.setProperty("--my", "100%"); });
+  });
+</script>
 
 <script>
   import { logoShuffle } from "../../scripts/logoShuffle";
@@ -278,11 +305,27 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
   .s-work { display: grid; grid-template-columns: 1fr 1fr; }
   .s-work > :global(.mcard:first-child) { border-right: 1px dashed var(--ink-06); }
 
-  .s-models { display: grid; grid-template-columns: 1fr 1fr; }
-  .s-model { display: flex; flex-direction: column; gap: 12px; padding: 40px var(--inner) 44px; border-right: 1px dashed var(--ink-06); }
-  .s-model:last-child { border-right: 0; }
+  @property --mx { syntax: "<percentage>"; inherits: true; initial-value: 100%; }
+  @property --my { syntax: "<percentage>"; inherits: true; initial-value: 100%; }
+  .s-sec--dark { background-color: var(--dark); background-image: url("/images/noise-bg.webp"); background-size: 691px auto; color: #fff; padding-bottom: 80px; }
+  .s-sec--dark .s-bwrap { border-color: var(--line-dark); }
+  .s-models { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px; }
+  /* dark card with the orange glow in the corner (same look as the featured cards in the Work menu) */
+  .s-model { position: relative; overflow: hidden; isolation: isolate; border-radius: 10px; padding: 32px 32px 36px; background: #0c1115; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); --mx: 100%; --my: 100%; transition: --mx .5s cubic-bezier(.22,1,.36,1), --my .5s cubic-bezier(.22,1,.36,1); }
+  .s-model__glow { position: absolute; inset: 0; z-index: -2; pointer-events: none;
+    background: radial-gradient(120% 90% at var(--mx) var(--my), rgba(255,80,17,.42), rgba(255,80,17,.06) 55%, transparent 80%);
+    transition: opacity .5s ease; }
+  .s-model:hover .s-model__glow { background: radial-gradient(90% 80% at var(--mx) var(--my), rgba(255,80,17,.55), rgba(255,80,17,.1) 50%, transparent 78%); }
+  .s-model__rings { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .s-model__rings :global(i) { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 1px solid rgba(255,140,90,.4);
+    box-shadow: 0 0 18px rgba(255,80,17,.14), inset 0 0 18px rgba(255,80,17,.12); animation: s-ripple 1.6s cubic-bezier(.2,.7,.3,1) forwards; }
+  @keyframes s-ripple { from { transform: scale(.2); opacity: .9; } to { transform: scale(22); opacity: 0; } }
+  .s-model__body { display: flex; flex-direction: column; gap: 12px; }
+  .s-model__k { color: rgba(255,255,255,.45); }
+  .s-model h3 { color: #fff; }
+  .s-model__d { color: rgba(255,255,255,.6); }
   .s-model ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-  .s-model li { display: flex; gap: 10px; color: var(--ink-80); }
+  .s-model li { display: flex; gap: 10px; color: rgba(255,255,255,.85); }
   .s-model li::before { content: ""; flex: none; width: 5px; height: 5px; margin-top: 8px; background: var(--orange); }
   .s-model__cta { margin-top: 16px; }
 
@@ -308,7 +351,8 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
     .s-hero { padding-top: 120px; }
     .s-logos { grid-template-columns: 1fr 1fr; margin: 56px 0; } .s-logos .s-logo:nth-child(n+3) { display: none; }
     .s-grid3, .s-others, .s-work, .s-models { grid-template-columns: 1fr; }
-    .s-cell, .s-check, .s-other, .s-model { border-right: 0 !important; }
+    .s-cell, .s-check, .s-other { border-right: 0 !important; }
+    .s-models { padding: 12px; gap: 12px; }
     .s-work > :global(.mcard:first-child) { border-right: 0; border-bottom: 1px dashed var(--ink-06); }
     .tl { grid-template-columns: 130px repeat(var(--n), 1fr); padding: 0 16px; }
     .tl__head span { font-size: 9px; padding: 12px 2px; }
