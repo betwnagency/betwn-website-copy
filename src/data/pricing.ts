@@ -34,10 +34,46 @@ export const websitePlans: Plan[] = [
   },
 ];
 
+// DRAFT tiers for the other tabs: suggested scope and prices based on each service's
+// starting price. Confirm before launch.
+export const productPlans: Plan[] = [
+  { name: "Feature sprint", price: "$3,000", desc: "For one new feature or flow, designed and ready to build.",
+    included: ["One core user flow", "Up to 10 screens", "Clickable prototype", "Dev-ready Figma handoff"], notIncluded: ["Component library", "Usability testing"] },
+  { name: "MVP", price: "$6,500", desc: "For teams taking a first version of their product to market.", popular: true,
+    included: ["Onboarding and core flows", "Up to 30 screens", "Component library", "Clickable prototype", "Dev-ready Figma handoff"], notIncluded: ["Usability testing"] },
+  { name: "Scale", price: "$12,000", desc: "For products with traction that need a full redesign.",
+    included: ["Full product redesign", "Design system with tokens", "Usability testing", "Dev handoff and QA", "Unlimited revisions"], notIncluded: [] },
+];
+
+export const motionPlans: Plan[] = [
+  { name: "Product animation", price: "$1,500", desc: "For a short loop or UI animation for your site or socials.",
+    included: ["Up to 30 seconds", "Storyboard", "Exports for web and social"], notIncluded: ["Script and voiceover", "Interactive (Rive) animation"] },
+  { name: "Launch video", price: "$3,000", desc: "For a product launch or explainer that tells the full story.", popular: true,
+    included: ["60–90 second video", "Script and storyboard", "Music and sound design", "Exports for every channel"], notIncluded: ["Interactive (Rive) animation"] },
+  { name: "Motion system", price: "$5,500", desc: "For brands that want motion across their site and product.",
+    included: ["Interactive Rive animations", "Library of reusable loops", "Motion guidelines", "Launch video included", "Unlimited revisions"], notIncluded: [] },
+];
+
+export const devPlans: Plan[] = [
+  { name: "Custom site", price: "$3,500", desc: "For a fast marketing site in Next.js or Astro.",
+    included: ["Up to 5 pages", "Next.js or Astro build", "Headless CMS", "SEO and analytics setup"], notIncluded: ["Custom features", "Third-party integrations"] },
+  { name: "Platform", price: "$7,500", desc: "For sites that need custom features and integrations.", popular: true,
+    included: ["Up to 15 pages", "Headless CMS", "Custom features", "CRM and tool integrations", "SEO and analytics setup"], notIncluded: ["Logged-in areas"] },
+  { name: "Web app", price: "$14,000", desc: "For logged-in products and complex builds.",
+    included: ["Logged-in areas and auth", "Complex integrations", "Custom features", "Performance and QA", "Handover docs for your team"], notIncluded: [] },
+];
+
+export const planTabs = [
+  { id: "website", label: "Website", plans: websitePlans },
+  { id: "product", label: "Product design", plans: productPlans },
+  { id: "motion", label: "Motion", plans: motionPlans },
+  { id: "dev", label: "Custom dev", plans: devPlans },
+];
+
 export const enterprise = {
   name: "Enterprise",
-  desc: "For established brands needing to take it to the next level.",
-  included: ["10+ pages website design", "Framer or Webflow development", "50+ custom illustrations", "Unlimited revisions", "In-depth training and support"],
+  desc: "For established brands needing to take it to the next level, across any service.",
+  included: ["Website, product and motion in one team", "10+ pages or a full product", "50+ custom illustrations", "Unlimited revisions", "In-depth training and support"],
 };
 
 // Starting prices for services that don't have one on the current site yet.
