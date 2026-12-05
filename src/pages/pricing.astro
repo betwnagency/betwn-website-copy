@@ -1,0 +1,266 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import SectionHead from "../components/SectionHead.astro";
+import Faq from "../components/Faq.astro";
+import ServiceCta from "../components/services/ServiceCta.astro";
+import { icon as ic } from "../data/icons";
+import { getServicePage } from "../data/servicePages";
+import { websitePlans, enterprise, pricingFaqs } from "../data/pricing";
+
+// Everything except website design, grouped the way the Services menu groups them.
+const groups = [
+  { label: "Design", slugs: ["product-design", "design-systems", "brand-identity"] },
+  { label: "Development", slugs: ["framer-development", "webflow-development", "astro-development", "nextjs-development", "website-migrations", "cms-integrations"] },
+  { label: "Motion & content", slugs: ["motion-design", "illustrations"] },
+].map((g) => ({ ...g, items: g.slugs.map((s) => getServicePage(s)!).filter(Boolean) }));
+
+const firstSentence = (t: string) => (t.match(/^.*?[.!?](\s|$)/)?.[0] ?? t).trim();
+const count = groups.reduce((n, g) => n + g.items.length, 0);
+---
+<Base title="Pricing — Betwn Studios" description="Website plans from $1,299 and starting prices for product design, development, motion and illustration. Fixed scope, fixed price.">
+  <!-- Hero -->
+  <section class="pr-hero dark">
+    <div class="rails"><span></span></div>
+    <div class="wrap"><div class="inner pr-hero__in">
+      <div class="eyebrow mount" style="--d:.1s;--y:10px">
+        <span class="avail"><i class="pulse"></i><span class="t-14">Available for Q3</span></span>
+        <span class="slash">/</span>
+        <span class="mono-14 eyebrow-mono">Pricing</span>
+      </div>
+      <h1 class="t-h1 pr-title words" aria-label="Clear prices, agreed before we start">{"Clear prices, agreed before we start".split(" ").map((w, i) => <span class="w" style={`--i:${i}`} aria-hidden="true">{w} </span>)}</h1>
+      <p class="t-15 pr-lede mount" style="--d:.45s">Every project is fixed scope and fixed price. Pick a website plan, or start from the price of the service you need and we’ll send an exact quote after a short call.</p>
+      <div class="pr-ctas mount" style="--d:.55s"><Button variant="chat-light">Let’s chat?</Button><Button href="#services-pricing" variant="glass">All services</Button></div>
+    </div></div>
+  </section>
+
+  <!-- Website plans -->
+  <section class="pr-sec">
+    <div class="rails"><span></span></div>
+    <SectionHead num="[01]" label="Websites" right="Prices in USD" title="Website plans" cta={false} />
+    <div class="wrap hline pr-bwrap">
+      <div class="inner">
+        <div class="plans">
+          {websitePlans.map((p, i) => (
+            <article class:list={["plan blur-in", { "plan--pop dark": p.popular }]} style={`--i:${i}`}>
+              {p.popular && <span class="plan__glow" aria-hidden="true"></span>}
+              <header class="plan__head">
+                <h2 class="t-h6 plan__name">{p.name}</h2>
+                {p.popular && <span class="mono-10 plan__badge">Most popular</span>}
+              </header>
+              <p class="t-15 plan__desc">{p.desc}</p>
+              <div class="plan__price">
+                <span class="mono-12 plan__from">From</span>
+                <span class="plan__amount">{p.price}</span>
+              </div>
+              <div class="plan__cta">
+                <Button variant={p.popular ? "chat-light" : "chat-dark"}>Let’s chat?</Button>
+              </div>
+              <div class="plan__list">
+                <p class="mono-12 plan__k">What’s included</p>
+                <ul>
+                  {p.included.map((f) => <li class="t-14"><span class="tick" set:html={ic("Check")} />{f}</li>)}
+                  {p.notIncluded.map((f) => <li class="t-14 off"><span class="tick" set:html={ic("X")} />{f}</li>)}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <!-- Enterprise strip -->
+        <div class="ent blur-in" style="--i:3">
+          <div class="ent__l">
+            <span class="ibox" set:html={ic("Building2")} />
+            <div>
+              <h2 class="t-h6">{enterprise.name}</h2>
+              <p class="t-15 muted">{enterprise.desc}</p>
+            </div>
+          </div>
+          <ul class="ent__list">
+            {enterprise.included.map((f) => <li class="t-14"><span class="tick" set:html={ic("Check")} />{f}</li>)}
+          </ul>
+          <div class="ent__r">
+            <span class="ent__price"><span class="mono-12 plan__from">Pricing</span><span class="t-h6">Custom</span></span>
+            <Button variant="outline" size="sm" arrow={false}>Talk to us</Button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pr-spacer"></div>
+  </section>
+
+  <!-- Every other service -->
+  <section class="pr-sec" id="services-pricing">
+    <div class="rails"><span></span></div>
+    <SectionHead num="[02]" label="Services" right={`${count} services`} title="Everything else we do" cta={false} />
+    <div class="wrap hline pr-bwrap">
+      <div class="inner">
+        {groups.map((g) => (
+          <div class="grp">
+            <p class="mono-12 grp__label">{g.label}</p>
+            <div class="svc-grid">
+              {g.items.map((s, i) => (
+                <a class="svc blur-in" href={`/services/${s.slug}`} style={`--i:${i % 3}`}>
+                  <span class="ibox" set:html={ic(s.icon)} />
+                  <h3 class="t-h6">{s.name}</h3>
+                  <p class="t-14 muted svc__d">{firstSentence(s.lede)}</p>
+                  <span class="svc__foot">
+                    <span class="svc__price"><span class="mono-12 plan__from">Starts from</span><span class="svc__amt">{s.price ?? "Scoped per project"}</span></span>
+                    <span class="svc__go" set:html={ic("ArrowUpRight")} />
+                  </span>
+                </a>
+              ))}
+              {g.label === "Motion & content" && (
+                <div class="svc svc--ask blur-in" style="--i:2">
+                  <span class="ibox" set:html={ic("MessageCircle")} />
+                  <h3 class="t-h6">Not sure what you need?</h3>
+                  <p class="t-14 muted svc__d">Tell us what you’re building and we’ll suggest the right mix.</p>
+                  <span class="svc__foot"><Button variant="chat-dark" size="sm">Let’s chat?</Button></span>
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="pr-spacer"></div>
+  </section>
+
+  <!-- How we price -->
+  <section class="pr-sec">
+    <div class="rails"><span></span></div>
+    <SectionHead num="[03]" label="How it works" right="3 options" title="Three ways to work with us" cta={false} />
+    <div class="wrap hline pr-bwrap">
+      <div class="inner ways">
+        <div class="way blur-in" style="--i:0">
+          <span class="ibox" set:html={ic("FileCheck")} />
+          <h3 class="t-h6">Fixed-price project</h3>
+          <p class="t-15 muted">One scope, one price, agreed before we start. Best for a new website, product or brand.</p>
+        </div>
+        <div class="way blur-in" style="--i:1">
+          <span class="ibox" set:html={ic("RefreshCw")} />
+          <h3 class="t-h6">Monthly retainer</h3>
+          <p class="t-15 muted">A dedicated design and build team for ongoing work. Capacity is scoped with you each month.</p>
+        </div>
+        <a class="way blur-in" href="/partners" style="--i:2">
+          <span class="ibox" set:html={ic("Handshake")} />
+          <h3 class="t-h6">Partners - for agencies</h3>
+          <p class="t-15 muted">Bring us in under your agency’s brand for design and development.</p>
+          <span class="svc__go way__go" set:html={ic("ArrowUpRight")} />
+        </a>
+      </div>
+    </div>
+    <div class="pr-spacer"></div>
+  </section>
+
+  <Faq num="[04]" title="Pricing questions" items={pricingFaqs} />
+  <ServiceCta title="Get an exact quote" text="A 15-minute call with a founder. You’ll leave with a clear scope, timeline and fixed price for your project." />
+</Base>
+
+<style>
+  .muted { color: var(--ink-50); }
+  .pr-hero { position: relative; padding: 193px 0 120px; overflow: hidden; }
+  .pr-hero__in { padding: 0 var(--inner); position: relative; z-index: 1; }
+  .eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+  .avail { display: inline-flex; align-items: center; gap: 8px; color: #fff; }
+  .avail i { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px 2px rgba(255,80,17,.5); }
+  .slash { color: #fff; font-size: 14px; }
+  .eyebrow-mono { color: var(--white-50); }
+  .pr-title { color: #fff; max-width: 900px; text-wrap: balance; }
+  .pr-lede { color: var(--white-60); max-width: 560px; margin-top: 20px; }
+  .pr-ctas { display: flex; gap: 8px; margin-top: 32px; }
+
+  .pr-sec { position: relative; background: var(--paper); padding-top: 80px; }
+  .pr-bwrap { border-bottom: 1px solid var(--line); }
+  .pr-spacer { height: 80px; }
+  .ibox { width: 44px; height: 44px; flex: none; border-radius: 8px; background: #fafafa; box-shadow: inset 0 0 0 1px #ededed; display: grid; place-items: center; color: var(--ink); }
+  .ibox :global(svg) { width: 20px; height: 20px; stroke-width: 1.6; }
+  .tick { display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: 4px; background: var(--ink); color: #fff; }
+  .tick :global(svg) { width: 12px; height: 12px; stroke-width: 2.4; }
+
+  /* plans */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+  .plan { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; padding: 40px var(--inner) 44px; border-right: 1px dashed var(--ink-06); }
+  .plan:last-child { border-right: 0; }
+  .plan--pop { background: #0c1115; color: #fff; border-right-color: transparent; }
+  .plan__glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(110% 80% at 100% 100%, rgba(255,80,17,.38), rgba(255,80,17,.06) 55%, transparent 80%); }
+  .plan__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .plan__badge { padding: 4px 8px; border-radius: 4px; background: var(--orange); color: #fff; }
+  .plan__desc { color: var(--ink-50); margin-top: 8px; min-height: 3em; max-width: 320px; }
+  .plan--pop .plan__desc { color: rgba(255,255,255,.6); }
+  .plan__price { display: flex; flex-direction: column; gap: 6px; margin-top: 32px; }
+  .plan__from { color: var(--ink-50); }
+  .plan--pop .plan__from { color: rgba(255,255,255,.5); }
+  .plan__amount { font-size: 48px; line-height: 1; letter-spacing: -0.04em; font-feature-settings: "tnum"; }
+  .plan__cta { margin-top: 28px; }
+  .plan__cta :global(a) { width: 100%; justify-content: center; }
+  .plan__list { margin-top: 32px; padding-top: 24px; border-top: 1px dashed var(--ink-06); }
+  .plan--pop .plan__list { border-top-color: rgba(255,255,255,.1); }
+  .plan__k { color: var(--ink-50); margin-bottom: 14px; }
+  .plan--pop .plan__k { color: rgba(255,255,255,.5); }
+  .plan ul, .ent__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .plan li, .ent__list li { display: flex; align-items: center; gap: 10px; }
+  .plan--pop .tick { background: #fff; color: #0c1115; }
+  .plan li.off { color: var(--ink-50); }
+  .plan li.off .tick { background: transparent; color: var(--ink-50); box-shadow: inset 0 0 0 1px #e2e2e2; }
+  .plan--pop li.off { color: rgba(255,255,255,.4); }
+  .plan--pop li.off .tick { background: transparent; color: rgba(255,255,255,.4); box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
+
+  /* enterprise */
+  .ent { display: grid; grid-template-columns: 1.1fr 1.4fr auto; gap: 40px; align-items: center; padding: 36px var(--inner); }
+  .ent__l { display: flex; gap: 16px; align-items: flex-start; }
+  .ent__l p { margin-top: 4px; max-width: 320px; }
+  .ent__list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
+  .ent__r { display: flex; align-items: center; gap: 20px; }
+  .ent__price { display: flex; flex-direction: column; gap: 4px; }
+
+  /* services */
+  .grp + .grp { border-top: 1px solid var(--line); }
+  .grp__label { padding: 20px var(--inner) 0; color: var(--ink-50); }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .svc { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 24px var(--inner) 28px; border-right: 1px dashed var(--ink-06); border-top: 1px dashed var(--ink-06); transition: background-color .3s; }
+  .svc:nth-child(-n+3) { border-top: 0; }
+  .svc:nth-child(3n) { border-right: 0; }
+  a.svc:hover { background: var(--ink-02); }
+  .svc .ibox { margin-bottom: 12px; }
+  .svc__d { max-width: 340px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .svc__foot { display: flex; align-items: flex-end; justify-content: space-between; margin-top: auto; padding-top: 20px; }
+  .svc__price { display: flex; flex-direction: column; gap: 4px; }
+  .svc__amt { font-size: 24px; line-height: 1.1; letter-spacing: -0.03em; font-feature-settings: "tnum"; }
+  .svc__go { display: inline-grid; color: var(--ink-50); transition: transform .4s var(--ease-spring), color .25s; }
+  .svc__go :global(svg) { width: 20px; height: 20px; }
+  .svc:hover .svc__go, .way:hover .svc__go { transform: translate(3px, -3px); color: var(--ink); }
+
+  /* ways */
+  .ways { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .way { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 36px var(--inner) 40px; border-right: 1px dashed var(--ink-06); transition: background-color .3s; }
+  .way:last-child { border-right: 0; }
+  a.way:hover { background: var(--ink-02); }
+  .way .ibox { margin-bottom: 14px; }
+  .way p { max-width: 340px; }
+  .way__go { position: absolute; top: 36px; right: var(--inner); }
+
+  @media (max-width: 1199.98px) {
+    .pr-hero { padding: 150px 0 90px; }
+    .plans { grid-template-columns: 1fr; }
+    .plan { border-right: 0; border-bottom: 1px dashed var(--ink-06); }
+    .plan:last-child { border-bottom: 0; }
+    .ent { grid-template-columns: 1fr; gap: 24px; }
+    .svc-grid { grid-template-columns: 1fr 1fr; }
+    .svc:nth-child(n) { border-top: 1px dashed var(--ink-06); border-right: 1px dashed var(--ink-06); }
+    .svc:nth-child(-n+2) { border-top: 0; }
+    .svc:nth-child(2n) { border-right: 0; }
+    .ways { grid-template-columns: 1fr; }
+    .way { border-right: 0; border-bottom: 1px dashed var(--ink-06); }
+    .way:last-child { border-bottom: 0; }
+  }
+  @media (max-width: 809.98px) {
+    .pr-hero { padding: 120px 0 64px; }
+    .pr-ctas { flex-wrap: wrap; }
+    .svc-grid { grid-template-columns: 1fr; }
+    .svc:nth-child(n) { border-right: 0; border-top: 1px dashed var(--ink-06); }
+    .svc:first-child { border-top: 0; }
+    .ent__list { grid-template-columns: 1fr; }
+    .ent__r { justify-content: space-between; }
+  }
+</style>

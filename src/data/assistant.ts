@@ -37,9 +37,9 @@ export const assistant = {
   kb: [
     {
       keys: "cost price pricing budget how much rates quote fee expensive cheap charge",
-      lead: "Every project is fixed-scope and fixed-price. Typical starting points:",
-      bullets: services.map((s) => `${s.tab} from ${s.price}`),
-      link: { label: "Get a quote", href: CAL },
+      lead: "Every project is fixed-scope and fixed-price. Websites start from $1,299 (Landing Page), $1,899 (Microsite) and $3,199 (Unicorn). Other starting points:",
+      bullets: services.filter((s) => s.tab !== "Web design").map((s) => `${s.tab} from ${s.price}`),
+      link: { label: "See all pricing", href: "/pricing" },
       next: ["How fast can you start?", "Show me your work", "Book a call"],
     },
     {

@@ -631,4 +631,7 @@ export const servicePages: ServicePage[] = [
   },
 ];
 
+import { draftStartingPrices } from "./pricing";
+for (const sp of servicePages) if (!sp.price && draftStartingPrices[sp.slug]) sp.price = draftStartingPrices[sp.slug];
+
 export const getServicePage = (slug: string) => servicePages.find((s) => s.slug === slug);
