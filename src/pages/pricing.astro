@@ -95,12 +95,20 @@ const count = groups.reduce((n, g) => n + g.items.length, 0);
     <SectionHead num="[02]" label="Services" right={`${count} services`} title="Everything else we do" cta={false} />
     <div class="wrap hline pr-bwrap">
       <div class="inner">
-        {groups.map((g) => (
-          <div class="grp">
-            <p class="mono-12 grp__label">{g.label}</p>
+        <div class="tabs" role="tablist">
+          {groups.map((g, i) => (
+            <button class:list={["tab", { "is-active": i === 0 }]} role="tab" aria-selected={i === 0 ? "true" : "false"} aria-controls={`grp-${i}`} data-tab={i}>
+              <span class="t-14">{g.label}</span>
+              <span class="mono-10 tab__n">{String(g.items.length).padStart(2, "0")}</span>
+              <span class="fc" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </button>
+          ))}
+        </div>
+        {groups.map((g, gi) => (
+          <div class="grp" id={`grp-${gi}`} role="tabpanel" data-panel={gi} hidden={gi !== 0}>
             <div class="svc-grid">
               {g.items.map((s, i) => (
-                <a class="svc blur-in" href={`/services/${s.slug}`} style={`--i:${i % 3}`}>
+                <a class="svc" href={`/services/${s.slug}`} style={`--i:${i % 3}`}>
                   <span class="ibox" set:html={ic(s.icon)} />
                   <h3 class="t-h6">{s.name}</h3>
                   <p class="t-14 muted svc__d">{firstSentence(s.lede)}</p>
@@ -111,7 +119,7 @@ const count = groups.reduce((n, g) => n + g.items.length, 0);
                 </a>
               ))}
               {g.label === "Motion & content" && (
-                <div class="svc svc--ask blur-in" style="--i:2">
+                <div class="svc svc--ask" style="--i:2">
                   <span class="ibox" set:html={ic("MessageCircle")} />
                   <h3 class="t-h6">Not sure what you need?</h3>
                   <p class="t-14 muted svc__d">Tell us what you’re building and we’ll suggest the right mix.</p>
@@ -156,6 +164,15 @@ const count = groups.reduce((n, g) => n + g.items.length, 0);
   <Faq num="[04]" title="Pricing questions" items={pricingFaqs} />
   <ServiceCta title="Get an exact quote" text="A 15-minute call with a founder. You’ll leave with a clear scope, timeline and fixed price for your project." />
 </Base>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>("[data-tab]")];
+  const panels = [...document.querySelectorAll<HTMLElement>("[data-panel]")];
+  tabs.forEach((t) => t.addEventListener("click", () => {
+    tabs.forEach((x) => { x.classList.toggle("is-active", x === t); x.setAttribute("aria-selected", String(x === t)); });
+    panels.forEach((p) => { p.hidden = p.dataset.panel !== t.dataset.tab; });
+  }));
+</script>
 
 <style>
   .muted { color: var(--ink-50); }
@@ -215,8 +232,23 @@ const count = groups.reduce((n, g) => n + g.items.length, 0);
   .ent__price { display: flex; flex-direction: column; gap: 4px; }
 
   /* services */
-  .grp + .grp { border-top: 1px solid var(--line); }
-  .grp__label { padding: 20px var(--inner) 0; color: var(--ink-50); }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+  .tab { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px var(--inner); color: var(--ink-50); text-align: left; border-right: 1px solid var(--line); transition: color .3s, background-color .3s; }
+  .tab:last-child { border-right: 0; }
+  .tab:hover { color: var(--ink); background: var(--ink-02); }
+  .tab.is-active { color: var(--ink); background: var(--ink-02); }
+  .tab__n { padding: 2px 5px; border-radius: 3px; background: var(--ink-06); color: var(--ink-50); transition: background-color .3s, color .3s; }
+  .tab.is-active .tab__n { background: var(--ink); color: #fff; }
+  .fc { position: absolute; inset: -1px; pointer-events: none; z-index: 2; }
+  .fc i { position: absolute; width: 7px; height: 7px; border: 0 solid var(--ink); opacity: 0; transition: opacity .3s, transform .5s var(--ease-spring); }
+  .fc i:nth-child(1) { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; transform: translate(5px, 5px); }
+  .fc i:nth-child(2) { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; transform: translate(-5px, 5px); }
+  .fc i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; transform: translate(5px, -5px); }
+  .fc i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; transform: translate(-5px, -5px); }
+  .tab.is-active .fc i { opacity: 1; transform: none; }
+  .grp[hidden] { display: none; }
+  .grp .svc { animation: svc-in .6s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--i) * 60ms); }
+  @keyframes svc-in { from { opacity: 0; filter: blur(6px); transform: translateY(10px); } to { opacity: 1; filter: none; transform: none; } }
   .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
   .svc { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 24px var(--inner) 28px; border-right: 1px dashed var(--ink-06); border-top: 1px dashed var(--ink-06); transition: background-color .3s; }
   .svc:nth-child(-n+3) { border-top: 0; }
@@ -251,6 +283,7 @@ const count = groups.reduce((n, g) => n + g.items.length, 0);
     .svc:nth-child(-n+2) { border-top: 0; }
     .svc:nth-child(2n) { border-right: 0; }
     .ways { grid-template-columns: 1fr; }
+    .tab { padding: 16px; }
     .way { border-right: 0; border-bottom: 1px dashed var(--ink-06); }
     .way:last-child { border-bottom: 0; }
   }
@@ -261,6 +294,7 @@ const count = groups.reduce((n, g) => n + g.items.length, 0);
     .svc:nth-child(n) { border-right: 0; border-top: 1px dashed var(--ink-06); }
     .svc:first-child { border-top: 0; }
     .ent__list { grid-template-columns: 1fr; }
+    .tab { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 12px; }
     .ent__r { justify-content: space-between; }
   }
 </style>
