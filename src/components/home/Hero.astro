@@ -47,10 +47,18 @@ import Button from "../Button.astro";
         </div>
       </div>
 
-      <div class="hero__image mount" style="--d:1.2s">
-        <img src="/images/hero-dashboard.webp" alt="Product dashboard designed by Betwn Studios" width="2000" height="1495" />
+      <div class="hero__image mount" style="--d:1.2s" data-reel role="button" tabindex="0" aria-label="Watch the Betwn Studios showreel">
+        <video class="hero__video" src="/videos/hero-launch.mp4" poster="/images/hero-launch-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <span class="watch" aria-hidden="true"><svg width="8" height="9" viewBox="0 0 8 9"><path d="M0 0.6v7.8c0 .5.5.7.9.5l6.7-3.9c.4-.2.4-.8 0-1L.9.1C.5-.1 0 .1 0 .6z" fill="currentColor"/></svg>Watch</span>
       </div>
     </div>
+  </div>
+
+  <div class="reel" data-reel-modal hidden role="dialog" aria-modal="true" aria-label="Showreel">
+    <button class="reel__close" type="button" aria-label="Close" data-reel-close>
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <video class="reel__video" src="/videos/hero-launch.mp4" poster="/images/hero-launch-poster.jpg" controls playsinline preload="none"></video>
   </div>
 </section>
 
@@ -92,23 +100,95 @@ import Button from "../Button.astro";
   .vc--yc b { display: grid; place-items: center; width: 22px; height: 22px; background: var(--white-20); font-weight: 500; font-size: 15px; }
 
   .hero__image {
-    position: relative; z-index: 3; height: 600px; border-radius: 8px; overflow: hidden;
-    background: radial-gradient(120% 140% at 15% 0%, #f2eef2 0%, #c7c3cc 22%, #20242f 46%, #0c1018 70%) , #1a1d24;
-    padding: 100px 100px 0; display: flex; justify-content: center;
+    position: relative; z-index: 3; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden;
+    background: #fff; cursor: pointer; outline: none;
   }
-  .hero__image img { width: 100%; height: auto; border-radius: 6px 6px 0 0; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  .hero__video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hero__image:focus-visible { box-shadow: 0 0 0 2px var(--orange); }
+
+  /* "Watch" tag that follows the cursor */
+  .watch {
+    position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none;
+    display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px;
+    border-radius: 6px; background: rgba(12,12,12,.82); color: #fff;
+    font-size: 13px; line-height: 1; letter-spacing: -.01em;
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    box-shadow: 0 6px 20px rgba(0,0,0,.25);
+    opacity: 0; transform: translate3d(var(--x, 0px), var(--y, 0px), 0) scale(.85);
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .hero__image.is-hover .watch { opacity: 1; transform: translate3d(var(--x, 0px), var(--y, 0px), 0) scale(1); transition: opacity .2s ease, transform 0s; }
+  @media (hover: none) {
+    .watch { opacity: 1; transform: none; left: 16px; top: auto; bottom: 16px; }
+  }
+
+  /* full view player */
+  .reel {
+    position: fixed; inset: 0; z-index: 1000; background: #000;
+    display: grid; place-items: center; padding: 64px 32px 32px;
+    opacity: 0; transition: opacity .25s ease;
+  }
+  .reel.is-open { opacity: 1; }
+  .reel[hidden] { display: none; }
+  .reel__video { width: min(100%, calc((100vh - 96px) * 16 / 9)); aspect-ratio: 16 / 9; background: #000; border-radius: 4px; }
+  .reel__close {
+    position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 6px;
+    display: grid; place-items: center; color: #fff; background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12); cursor: pointer; transition: background .2s ease;
+  }
+  .reel__close:hover { background: rgba(255,255,255,.16); }
 
   @media (max-width: 1199.98px) {
     .hero { padding: 160px 0 80px; }
     .hero__map { opacity: .07; }
   .hero__top { flex-direction: column; align-items: stretch; }
     .hero__right { max-width: none; }
-    .hero__image { height: 480px; padding: 60px 40px 0; }
   }
   @media (max-width: 809.98px) {
     .hero { padding: 120px 0 60px; }
     .hero__right { gap: 32px; }
-    .hero__image { height: 300px; padding: 32px 16px 0; border-radius: 6px; }
+    .hero__image { border-radius: 6px; }
     .proofs__logos { flex-wrap: wrap; }
   }
 </style>
+
+<script>
+  const box = document.querySelector<HTMLElement>("[data-reel]");
+  const modal = document.querySelector<HTMLElement>("[data-reel-modal]");
+  if (box && modal) {
+    const tag = box.querySelector<HTMLElement>(".watch")!;
+    const heroVid = box.querySelector<HTMLVideoElement>("video")!;
+    const full = modal.querySelector<HTMLVideoElement>("video")!;
+    // follow the cursor
+    box.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const r = box.getBoundingClientRect();
+      tag.style.setProperty("--x", `${e.clientX - r.left + 14}px`);
+      tag.style.setProperty("--y", `${e.clientY - r.top + 14}px`);
+      box.classList.add("is-hover");
+    });
+    box.addEventListener("pointerleave", () => box.classList.remove("is-hover"));
+
+    const open = () => {
+      modal.hidden = false;
+      document.documentElement.style.overflow = "hidden";
+      requestAnimationFrame(() => modal.classList.add("is-open"));
+      heroVid.pause();
+      full.currentTime = 0;
+      full.play().catch(() => {});
+    };
+    const close = () => {
+      modal.classList.remove("is-open");
+      full.pause();
+      document.documentElement.style.overflow = "";
+      setTimeout(() => { modal.hidden = true; }, 250);
+      heroVid.play().catch(() => {});
+      box.focus({ preventScroll: true });
+    };
+    box.addEventListener("click", open);
+    box.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    modal.querySelector("[data-reel-close]")!.addEventListener("click", close);
+    modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
+  }
+</script>
