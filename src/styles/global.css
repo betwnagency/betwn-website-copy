@@ -102,6 +102,13 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; font-weight: inherit; }
   .t-h1 { font-size: 48px; }
   .t-h2 { font-size: 40px; }
 }
+/* phones: 80px section padding + section heads left big empty gaps */
+@media (max-width: 809.98px) {
+  section.about, section.p-sec, section.s-sec, section.pr-sec, section.sv-sec, section.pain,
+  section.cta, section.faq, section.process, section.svc, section.tst { padding-top: 56px !important; }
+  section.cta, section.faq, section.process, section.svc, section.tst, section.work,
+  section.cs-more, section.cs-story, section.s-sec--dark { padding-bottom: 56px !important; }
+}
 @media (max-width: 809.98px) {
   .t-h1 { font-size: 40px; }
   .t-h2 { font-size: 33px; }

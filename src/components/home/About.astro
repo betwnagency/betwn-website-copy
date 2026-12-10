@@ -76,8 +76,12 @@ const founders = [
   .founder__meet { text-align: center; background: var(--surface-2); padding: 6px; color: var(--ink); }
 
   @media (max-width: 809.98px) {
-    .about__track { height: 1800px; }
-    .f1 { left: 0; top: 10%; }
-    .f2 { right: 0; bottom: 10%; }
+    /* phones: no pinned scroll, just the statement and the two founders */
+    .about__track { height: auto; }
+    .about__sticky { position: static; height: auto; padding: 40px 0 56px; }
+    .about__in { flex-direction: column; flex-wrap: wrap; gap: 12px; }
+    .about__text { margin-bottom: 20px; }
+    .about__w { color: var(--blue) !important; }
+    .founder { position: static; opacity: 1 !important; transform: none !important; width: 100%; max-width: 320px; }
   }
 </style>

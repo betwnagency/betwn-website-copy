@@ -239,7 +239,8 @@ const count = (t: string) => caseStudies.filter((c) => c.tags.includes(t as any)
   @media (max-width: 809.98px) {
     .w-hero { padding: 120px 0 60px; }
     .w-intro { flex-direction: column; align-items: flex-start; }
-    .w-body { grid-template-columns: 1fr; }
+    .w-body { grid-template-columns: minmax(0, 1fr); }
+    .w-side, .w-side__in, .filters { min-width: 0; }
     .w-side { border-right: 0; border-bottom: 1px solid var(--line); }
     .w-side__in { position: static; }
     .filters { flex-direction: row; overflow-x: auto; scrollbar-width: none; }

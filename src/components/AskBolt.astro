@@ -251,6 +251,13 @@ const face = (size: "lg" | "sm") => `<span class="face face--${size}" data-face 
   .ask-note { padding: 10px 16px 14px; font-size: 12px; color: rgba(23,23,23,.45); text-align: center; }
   .ask-note a { text-decoration: underline; text-underline-offset: 2px; }
 
-  @media (max-width: 809.98px) { .ask { bottom: 12px; } }
+  @media (max-width: 809.98px) {
+    .ask { bottom: 16px; }
+    .ask-pill { left: auto; right: 0; transform: none; width: 48px; height: 48px; padding: 0; gap: 0; justify-content: center; animation-name: bolt-pillInM; }
+    .ask-pill__label { display: none; }
+    .ask-pill:hover { transform: translateY(-2px); }
+    .ask.is-open .ask-pill { transform: scale(.92); }
+  }
+  @keyframes bolt-pillInM { from { opacity: 0; transform: translateY(24px); } }
   @media (prefers-reduced-motion: reduce) { .ask-sheet, .ask-in, .ask-pill { transition: none !important; } .eyes i { animation: none; } }
 </style>

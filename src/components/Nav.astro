@@ -227,12 +227,14 @@ const links = [
     burger.setAttribute("aria-expanded", String(!open));
     if (menu) menu.hidden = open;
     nav?.classList.toggle("is-open", !open);
+    document.documentElement.classList.toggle("menu-open", !open);
   });
   menu?.querySelectorAll("a").forEach((a) =>
     a.addEventListener("click", () => {
       burger?.setAttribute("aria-expanded", "false");
       if (menu) menu.hidden = true;
       nav?.classList.remove("is-open");
+      document.documentElement.classList.remove("menu-open");
     })
   );
 </script>
@@ -336,6 +338,9 @@ const links = [
 
   .nav__mobile { display: flex; flex-direction: column; gap: 4px; padding: 8px var(--gutter) 24px; }
   .nav__mobile[hidden] { display: none; }
+  .nav.is-open { bottom: 0; height: 100dvh; overflow-y: auto; background-color: var(--dark); }
+  :global(html.menu-open), :global(html.menu-open body) { overflow: hidden; }
+  :global(html.menu-open .ask) { opacity: 0; pointer-events: none; }
   .nav__mobile a:not(.btn) { padding: 12px 0; font-size: 20px; letter-spacing: -0.02em; border-bottom: 1px solid var(--white-10); }
   .nav__mobile :global(.btn) { margin-top: 16px; align-self: flex-start; }
 
