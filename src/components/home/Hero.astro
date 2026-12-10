@@ -49,7 +49,7 @@ import Button from "../Button.astro";
 
       <div class="hero__image mount" style="--d:1.2s" data-reel role="button" tabindex="0" aria-label="Watch the Betwn Studios showreel">
         <video class="hero__video" src="/videos/hero-launch.mp4" poster="/images/hero-launch-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-        <span class="watch" aria-hidden="true"><svg width="8" height="9" viewBox="0 0 8 9"><path d="M0 0.6v7.8c0 .5.5.7.9.5l6.7-3.9c.4-.2.4-.8 0-1L.9.1C.5-.1 0 .1 0 .6z" fill="currentColor"/></svg>Watch</span>
+        <span class="watch" aria-hidden="true"><svg width="10" height="11" viewBox="0 0 8 9" aria-hidden="true"><path d="M0 0.6v7.8c0 .5.5.7.9.5l6.7-3.9c.4-.2.4-.8 0-1L.9.1C.5-.1 0 .1 0 .6z" fill="#fff"/></svg>Watch</span>
       </div>
     </div>
   </div>
@@ -110,10 +110,10 @@ import Button from "../Button.astro";
   .watch {
     position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none;
     display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px;
-    border-radius: 6px; background: rgba(12,12,12,.82); color: #fff;
-    font-size: 13px; line-height: 1; letter-spacing: -.01em;
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-    box-shadow: 0 6px 20px rgba(0,0,0,.25);
+    border-radius: 6px; background: rgba(255,255,255,.12); color: #fff;
+    font-size: 13px; line-height: 1; letter-spacing: -.01em; font-weight: 500;
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    text-shadow: 0 1px 2px rgba(0,0,0,.25);
     opacity: 0; transform: translate3d(var(--x, 0px), var(--y, 0px), 0) scale(.85);
     transition: opacity .2s ease, transform .2s ease;
   }
