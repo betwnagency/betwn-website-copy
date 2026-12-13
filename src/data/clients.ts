@@ -4,7 +4,10 @@
 //   raised    — e.g. "$2.6M"   (only add real, public figures)
 //   investors — e.g. ["Y Combinator", "Accel"]
 //   caseSlug  — links the logo to /work/<slug>
-// Descriptions below come from our case-study drafts; funding is left empty on purpose.
+// Descriptions come from our case-study drafts or the company's own public pages.
+// Funding is only filled in where a public source confirms it (Economize: seed round from Titan Capital, per CB Insights).
+// To show an investor's real logo, add it to INVESTOR_LOGOS (path inside /public); otherwise a monogram is shown.
+export const INVESTOR_LOGOS: Record<string, string> = {};
 export type Client = { desc?: string; industry?: string; raised?: string; investors?: string[]; caseSlug?: string };
 
 export const clients: Record<string, Client> = {
@@ -20,5 +23,5 @@ export const clients: Record<string, Client> = {
   "Promptbar": { industry: "AI", caseSlug: "promptbar" },
   "Molto": { industry: "Consumer", caseSlug: "molto" },
   "Two Spoon": {}, "Prismport": {}, "Tessa": {}, "Sourcify": {}, "TitleCat": {}, "Infinify": {}, "Yunilabs": {},
-  "Likedby": {}, "Steadwing": {}, "Magicfeed": {}, "Demand Experts": {}, "Economize": {}, "Iverson": {}, "Lens": {}, "Faktu": {},
+  "Likedby": {}, "Steadwing": { industry: "DevOps", desc: "An autonomous on-call engineer that traces production incidents to their root cause and proposes the fix." }, "Magicfeed": {}, "Demand Experts": {}, "Economize": { industry: "Cloud cost", desc: "An AI FinOps platform that puts cloud, data and AI spend in one view for engineering and finance teams.", raised: "a seed round", investors: ["Titan Capital"] }, "Iverson": {}, "Lens": {}, "Faktu": {},
 };

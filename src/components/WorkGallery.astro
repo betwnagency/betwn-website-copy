@@ -10,15 +10,20 @@ const shots = Array.from({ length: 20 }, (_, i) => `/images/gallery/work-${Strin
       </figure>
     ))}
   </div>
+  <div class="wg__band" aria-hidden="true"></div>
 </section>
 
 <style>
-  .wg { background: var(--paper); padding: 0 48px 48px; }
+  /* sits over the FAQ's bottom padding so the FAQ's side rails don't run into the gallery */
+  .wg { position: relative; z-index: 1; background: var(--paper); margin-top: -80px; padding: 80px 48px 48px; }
+  .wg__band { max-width: 1344px; margin: 48px auto 0; height: 40px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: repeating-linear-gradient(90deg, transparent 0 9px, var(--ink-06) 9px 10px); }
   .wg__grid { max-width: 1344px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .wg__tile { margin: 0; aspect-ratio: 668 / 600; overflow: hidden; }
   .wg__tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
   @media (max-width: 809.98px) {
-    .wg { padding: 0 16px 16px; }
+    .wg { padding: 80px 16px 16px; }
+    .wg__band { margin-top: 16px; }
     .wg__grid { grid-template-columns: 1fr; }
   }
 </style>
