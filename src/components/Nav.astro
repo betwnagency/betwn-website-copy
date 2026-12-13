@@ -11,7 +11,7 @@ const Glyph = `<svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentCo
 
 // Work menu: links and two featured case studies.
 // Featured cards rotate through the case studies that have a logo.
-const featPool = caseStudies.filter((c) => c.logo).map((c) => ({ slug: c.slug, client: c.client, logo: c.logo!, icon: c.logo!.includes("/icon-"), outcome: c.outcome, tags: c.tags.map((t) => TAGS[t].label) }));
+const featPool = caseStudies.filter((c) => c.logo).map((c) => ({ slug: c.slug, client: c.client, logo: c.logoWhite ?? c.logo!, white: !!c.logoWhite, icon: c.logo!.includes("/icon-"), outcome: c.outcome, tags: c.tags.map((t) => TAGS[t].label) }));
 const featInit = [featPool[0], featPool[1]];
 
 // Services mega menu: each item opens its service page.
@@ -100,7 +100,7 @@ const links = [
             {featInit.map((f, i) => (
               <a class="feat mega__item" href={`/work/${f.slug}`} style={`--i:${i + 2}`} data-feat>
                 <span class="feat__in">
-                  <span class="feat__logo"><img src={f.logo} alt={f.client} /><span class="t-16 feat__name" hidden={!f.icon}>{f.client}</span></span>
+                  <span class="feat__logo"><img src={f.logo} alt={f.client} class:list={{ "is-white": f.white }} /><span class="t-16 feat__name" hidden={!f.icon}>{f.client}</span></span>
                   <span class="feat__body">
                     <span class="mono-10 feat__k">Outcome</span>
                     <span class="t-15 feat__v">{f.outcome}</span>
@@ -185,14 +185,14 @@ const links = [
 
     // Featured case studies: while the Work menu is open, the two cards change one after
     // the other (blur out, swap, blur in), never both at once.
-    type F = { slug: string; client: string; logo: string; icon: boolean; outcome: string; tags: string[] };
+    type F = { slug: string; client: string; logo: string; white: boolean; icon: boolean; outcome: string; tags: string[] };
     const pool: F[] = JSON.parse(document.getElementById("feat-pool")?.textContent || "[]");
     const cards = [...document.querySelectorAll<HTMLAnchorElement>("[data-feat]")];
     pool.forEach((f) => { new Image().src = f.logo; });
     let showing = cards.map((_, i) => i), next = cards.length, rot = 0, slot = 0;
     const fill = (card: HTMLAnchorElement, f: F) => {
       card.href = `/work/${f.slug}`;
-      const img = card.querySelector("img")!; img.src = f.logo; img.alt = f.client;
+      const img = card.querySelector("img")!; img.src = f.logo; img.alt = f.client; img.classList.toggle("is-white", f.white);
       const name = card.querySelector<HTMLElement>(".feat__name")!; name.textContent = f.client; name.hidden = !f.icon;
       card.querySelector(".feat__v")!.textContent = f.outcome;
       card.querySelector(".feat__tags")!.replaceChildren(...f.tags.map((t) => Object.assign(document.createElement("span"), { className: "mono-10 feat__tag", textContent: t })));
@@ -305,6 +305,7 @@ const links = [
   .feat.is-pre .feat__in { opacity: 0; filter: blur(8px); transform: translateY(6px); transition: none; }
   .feat__logo { display: flex; align-items: center; gap: 8px; height: 24px; }
   .feat__logo img { height: 18px; width: auto; max-width: 150px; filter: brightness(0) invert(1); }
+  .feat__logo img.is-white { filter: none; }
   .feat__name { color: #fff; font-weight: 500; }
   .feat__name[hidden] { display: none; }
   .feat__body { display: flex; flex-direction: column; gap: 8px; }

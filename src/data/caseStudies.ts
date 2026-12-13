@@ -27,6 +27,8 @@ export type CaseStudy = {
   client: string;
   logo?: string;
   logoH?: number;
+  /** light version for dark backgrounds (used when a plain white-out would lose detail) */
+  logoWhite?: string;
   industry: string;
   year: string;
   tags: (keyof typeof TAGS)[];
@@ -45,7 +47,7 @@ const B = "/images/hero-dashboard.webp";
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "lapy", client: "Lapy", industry: "B2B SaaS", year: "2026",
+    slug: "lapy", client: "Lapy", logo: "/images/logos/lapy.svg", logoH: 22, industry: "B2B SaaS", year: "2026",
     tags: ["web", "branding"], stack: ["figma", "framer"],
     title: "A brand and website that made an early product read as category leader",
     summary: "We repositioned Lapy for larger buyers, rebuilt the narrative around outcomes, and launched a site the team can update without engineering.",
@@ -65,7 +67,7 @@ export const caseStudies: CaseStudy[] = [
     image: B, gallery: [B, A, A, B, B, A, A, B],
   },
   {
-    slug: "river", client: "River", logo: "/images/logos/river.webp", industry: "Fintech", year: "2025",
+    slug: "river", client: "River", logo: "/images/logos/river.webp", logoH: 18, industry: "Fintech", year: "2025",
     tags: ["web", "dev"], stack: ["figma", "webflow"],
     title: "A marketing site built to earn trust in a regulated market",
     summary: "We designed and developed River’s site to explain a complex product plainly and give compliance-minded buyers the detail they look for.",
@@ -95,7 +97,7 @@ export const caseStudies: CaseStudy[] = [
     image: A, gallery: [A, B, B, A, A, B, B, A],
   },
   {
-    slug: "ordina", client: "Ordina", industry: "Operations software", year: "2025",
+    slug: "ordina", client: "Ordina", logo: "/images/logos/ordina.svg", logoH: 23, industry: "Operations software", year: "2025",
     tags: ["product", "system"], stack: ["figma"],
     title: "A design system that let a growing product team move in step",
     summary: "We audited Ordina’s product, consolidated its patterns and delivered a design system that designers and engineers both adopted.",
@@ -115,7 +117,7 @@ export const caseStudies: CaseStudy[] = [
     image: A, gallery: [A, B, A, B, A, B, A, B],
   },
   {
-    slug: "hypesonic", client: "Hypesonic", logo: "/images/logos/hypesonic.webp", logoH: 14, industry: "Media & marketing", year: "2025",
+    slug: "hypesonic", client: "Hypesonic", logo: "/images/logos/hypesonic.webp", logoH: 15, industry: "Media & marketing", year: "2025",
     tags: ["web", "motion"], stack: ["figma", "framer"],
     title: "A high-energy website with the structure of an enterprise brand",
     summary: "We kept Hypesonic’s bold personality while giving the site the clarity and proof that larger clients expect.",
@@ -125,7 +127,7 @@ export const caseStudies: CaseStudy[] = [
     image: B, gallery: [B, A, B, A, B, A, B, A],
   },
   {
-    slug: "cerno", client: "Cerno", industry: "Data & analytics", year: "2024",
+    slug: "cerno", client: "Cerno", logo: "/images/logos/cerno.svg", logoH: 26, industry: "Data & analytics", year: "2024",
     tags: ["product", "web"], stack: ["figma", "webflow"],
     title: "Making complex analytics feel simple to read",
     summary: "We designed dashboards and a supporting website that turn dense data into views people can act on.",
@@ -135,7 +137,7 @@ export const caseStudies: CaseStudy[] = [
     image: A, gallery: [A, B, B, A, A, B, B, A],
   },
   {
-    slug: "promptbar", client: "Promptbar", industry: "AI", year: "2026",
+    slug: "promptbar", client: "Promptbar", logo: "/images/logos/promptbar.svg", logoWhite: "/images/logos/promptbar-white.svg", logoH: 28, industry: "AI", year: "2026",
     tags: ["product", "web"], stack: ["figma", "framer"],
     title: "Onboarding and on-site experience for an AI agent widget",
     summary: "We designed how teams set up Promptbar and how their visitors meet it, from first resource upload to the on-site launcher.",
@@ -145,7 +147,7 @@ export const caseStudies: CaseStudy[] = [
     image: B, gallery: [B, A, A, B, B, A, A, B],
   },
   {
-    slug: "molto", client: "Molto", industry: "Consumer", year: "2024",
+    slug: "molto", client: "Molto", logo: "/images/logos/molto.svg", logoH: 25, industry: "Consumer", year: "2024",
     tags: ["branding", "web"], stack: ["figma", "framer"],
     title: "Brand identity and website for a fast-growing consumer brand",
     summary: "We built Molto’s identity and website as one system, so every page, post and pack feels like the same brand.",
