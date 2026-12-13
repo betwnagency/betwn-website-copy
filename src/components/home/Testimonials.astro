@@ -32,10 +32,10 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
       <div class="big">
         <div class="big__left">
           {F.image
-            ? <img class="big__photo" src={F.image} alt={`${F.company} work by Betwn Studios`} loading="lazy" />
+            ? <img class="big__photo" src={F.image} alt={F.name} loading="lazy" />
             : <div class="big__photo big__panel"><span class="mono-12 big__panel-src">The project</span><span class="big__panel-co">{F.project ?? F.company}</span><span class="mono-12 big__panel-src">Verified Clutch review</span></div>}
           <div class="big__content">
-            <span class="tcard__brand" set:html={brand(F)} />
+            <span class="tcard__brand big__brand" set:html={brand(F)} />
             <div class="big__bottom">
               <Fragment set:html={QuoteIcon} />
               <p class="t-14 tcard__quote">{F.quote}</p>
@@ -47,7 +47,7 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
           </div>
         </div>
         <div class="big__stats">
-          {[["50+", "Product launches shipped"], ["2–6 weeks", "Typical time to launch"], [`${CLUTCH.rating}/5`, `Average rating on Clutch, ${CLUTCH.reviews} reviews`]].map(([n, l]) => (
+          {(F.stats ?? [["2–6 weeks", "Typical time to launch"], [`${CLUTCH.rating}/5`, `Average rating on Clutch, ${CLUTCH.reviews} reviews`]]).map(([n, l]) => (
             <div class="stat">
               <p class="t-stat">{n}</p>
               <p class="t-16 stat__label">{l}</p>
@@ -104,6 +104,7 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
   .tcard__fade :global(.kearney) { font-size: 17px; letter-spacing: 0.28em; color: #fff; line-height: 19px; }
   .tcard__brand { display: inline-flex; align-items: center; gap: 8px; min-height: 22px; }
   .tcard__brand :global(.tcard__logo) { height: 20px; width: auto; max-width: 140px; filter: brightness(0) invert(1); }
+  .big__brand :global(.tcard__logo) { height: 28px; max-width: 160px; }
   .tcard__brand :global(.tcard__logo.is-icon) { filter: none; border-radius: 4px; }
   .tcard__brand :global(.tcard__co) { font-size: 17px; font-weight: 500; letter-spacing: -0.02em; color: #fff; }
   .big__panel { display: flex; flex-direction: column; justify-content: space-between; padding: 20px; background: radial-gradient(120% 90% at 0% 100%, rgba(255,80,17,.22), transparent 60%), rgba(255,255,255,.03); border: 1px solid var(--line-dark); }
@@ -117,7 +118,7 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
 
   .big { display: flex; border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
   .big__left { flex: 1; display: flex; gap: 24px; padding: 12px; border-right: 1px solid var(--line-dark); }
-  .big__photo { width: 400px; aspect-ratio: 400 / 390; object-fit: cover; object-position: top; border-radius: 4px; }
+  .big__photo { width: 400px; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 4px; }
   .big__content { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 8px 8px 12px; gap: 24px; }
   .big__bottom { display: flex; flex-direction: column; gap: 16px; max-width: 360px; }
   .big__stats { flex: 0.4; display: flex; flex-direction: column; }

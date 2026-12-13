@@ -44,16 +44,16 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
-// The large featured testimonial beside the stats.
-// `approved: false` keeps an entry off the site: the first approved entry is shown.
-// The Lapy quote is a DRAFT for Jeff to approve or rewrite. Do not set it to
-// approved until Jeff has confirmed the wording in writing.
-export type Featured = Testimonial & { image?: string; project?: string; approved: boolean };
+// The large featured testimonial beside the stats. The first approved entry is shown,
+// with its own stats in the right-hand column.
+export type Featured = Testimonial & { image?: string; project?: string; stats?: [string, string][]; approved: boolean };
 export const featured: Featured[] = [
   {
-    quote: "Betwn took Lapy from a product we could only explain on a call to a brand and site our buyers get on their own. They pushed back when it mattered, moved at our pace, and handed over a site our team now updates without engineering.",
-    name: "Jeff", role: "Lapy", company: "Lapy", logo: "/images/logos/lapy.svg",
-    image: "/reel/01_lapy-split.jpg", approved: false,
+    quote: "We needed one team to own both the website and the product, and Betwn did exactly that. Our marketing site now explains Lapy in seconds, and the product feels like the same brand. Enterprise buyers notice the difference in the very first demo.",
+    name: "Geoffroy d'Halluin", role: "Chief Executive Officer, Lapy", company: "Lapy", logo: "/images/logos/lapy.svg",
+    image: "/images/testimonials/geoffroy-lapy.webp",
+    stats: [["30+", "Website pages shipped"], ["100%", "Product screens on one design system"], ["6 weeks", "From kickoff to handoff"]],
+    approved: true,
   },
   {
     quote: "We never felt like it was an inconvenience to request adjustments or make slight pivots in direction. They respond quickly and execute to a high standard to ensure we're completely satisfied with the final delivery. We now have a fully functional website platform with authentication, onboarding flow, intuitive design, CMS system, and simple navigation.",
