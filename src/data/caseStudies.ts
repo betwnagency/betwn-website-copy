@@ -47,7 +47,7 @@ const B = "/images/hero-dashboard.webp";
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "lapy", client: "Lapy", logo: "/images/logos/lapy.svg", logoH: 22, industry: "B2B SaaS", year: "2026",
+    slug: "lapy", client: "Lapy", logo: "/images/logos/lapy.svg", logoH: 19, industry: "B2B SaaS", year: "2026",
     tags: ["web", "branding"], stack: ["figma", "framer"],
     title: "A brand and website that made an early product read as category leader",
     summary: "We repositioned Lapy for larger buyers, rebuilt the narrative around outcomes, and launched a site the team can update without engineering.",
@@ -97,7 +97,7 @@ export const caseStudies: CaseStudy[] = [
     image: A, gallery: [A, B, B, A, A, B, B, A],
   },
   {
-    slug: "ordina", client: "Ordina", logo: "/images/logos/ordina.svg", logoH: 23, industry: "Operations software", year: "2025",
+    slug: "ordina", client: "Ordina", logo: "/images/logos/ordina.svg", logoH: 20, industry: "Operations software", year: "2025",
     tags: ["product", "system"], stack: ["figma"],
     title: "A design system that let a growing product team move in step",
     summary: "We audited Ordina’s product, consolidated its patterns and delivered a design system that designers and engineers both adopted.",
@@ -137,7 +137,7 @@ export const caseStudies: CaseStudy[] = [
     image: A, gallery: [A, B, B, A, A, B, B, A],
   },
   {
-    slug: "promptbar", client: "Promptbar", logo: "/images/logos/promptbar.svg", logoWhite: "/images/logos/promptbar-white.svg", logoH: 28, industry: "AI", year: "2026",
+    slug: "promptbar", client: "Promptbar", logo: "/images/logos/promptbar.svg", logoWhite: "/images/logos/promptbar-white.svg", logoH: 31, industry: "AI", year: "2026",
     tags: ["product", "web"], stack: ["figma", "framer"],
     title: "Onboarding and on-site experience for an AI agent widget",
     summary: "We designed how teams set up Promptbar and how their visitors meet it, from first resource upload to the on-site launcher.",
