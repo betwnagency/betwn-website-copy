@@ -6,6 +6,15 @@
 @import "@fontsource-variable/inter/opsz-italic.css";
 @import "@fontsource/fragment-mono/400.css";
 
+/* Inter Display (static files from the brand kit) — headings, nav, buttons, labels */
+@font-face { font-family: "Inter Display"; src: url("/fonts/InterDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter Display"; src: url("/fonts/InterDisplay-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Inter Display"; src: url("/fonts/InterDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter Display"; src: url("/fonts/InterDisplay-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter Display"; src: url("/fonts/InterDisplay-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter Display"; src: url("/fonts/InterDisplay-Black.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+
+
 /* colours */
 :root {
   --paper: #fff;
@@ -48,7 +57,11 @@
   --inner: 32px;
 
   /* fonts */
-  --font-display: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-display: "Inter Display", "Inter Variable", system-ui, sans-serif;
+  /* body copy (paragraphs, descriptions, quotes) uses Inter at its text optical size */
+  --font-text: "Inter Variable", "Inter", system-ui, sans-serif;
+  /* big stat numbers; falls back to Inter Display until Neue Montreal files are added */
+  --font-stat: "Neue Montreal", "Inter Display", system-ui, sans-serif;
   --font-mono: "Fragment Mono", ui-monospace, monospace;
 }
 
@@ -70,8 +83,6 @@ body {
   color: var(--ink);
   transition: background-color .5s ease, color .5s ease;
   font-family: var(--font-display);
-  font-optical-sizing: auto;
-  font-variation-settings: "opsz" 32; /* = "Inter Display" */
   font-feature-settings: "cv03", "cv04", "cv09", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -86,7 +97,7 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; font-weight: inherit; }
 /* ---------- type scale (matches Framer text styles) ---------- */
 .t-h1 { font-size: 64px; line-height: 1em; letter-spacing: -0.04em; font-weight: 400; }
 .t-h2 { font-size: 48px; line-height: 1.2em; letter-spacing: -0.04em; font-weight: 400; }
-.t-stat { font-size: 56px; line-height: 1.2em; letter-spacing: -0.02em; font-weight: 400; }
+.t-stat { font-family: var(--font-stat); font-size: 56px; line-height: 1em; letter-spacing: -0.02em; font-weight: 400; }
 .t-price { font-size: 40px; line-height: 1.1em; letter-spacing: -0.04em; font-weight: 500; }
 .t-h6 { font-size: 18px; line-height: 1.35em; letter-spacing: -0.015em; font-weight: 400; }
 .t-22 { font-size: 22px; line-height: 1.3em; letter-spacing: -0.02em; font-weight: 500; }
@@ -206,3 +217,11 @@ html.js .grid-in .blur-in, html.js .blur-in.in { opacity: 1; filter: none; trans
   html { scroll-behavior: auto; }
 }
 
+
+/* ---------- body copy: Inter (text), as in the Figma ---------- */
+p.muted:not([class*="mono"]), .hero__lede, .hv__lede, .lead, .sv-lede, .s-lede, .w-lede, .pr-lede, .p-lede, .c-lede,
+.tcard__quote, .story__text, .card__body, .card__text, .plan__desc, .s-model__d, .cs-summary, .cta__p, .f-tagline,
+.ltip__desc, .faq__a-in, .mcard__body, .feat__body, .quote blockquote, .p-form__sub, .tl__note {
+  font-family: var(--font-text);
+  font-optical-sizing: auto;
+}
