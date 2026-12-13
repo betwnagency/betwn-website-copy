@@ -14,6 +14,11 @@ export const clients: Record<string, Client> = {
   "Payme": { industry: "Payments", desc: "Payments and a dashboard that help businesses get paid sooner.", caseSlug: "payme" },
   "Hypesonic": { industry: "Media & marketing", desc: "A bold media and marketing brand working with larger clients.", caseSlug: "hypesonic" },
   "Ceternity": { industry: "Developer tools", desc: "Interactive UI components for developers.", caseSlug: "aceternity" },
+  "Lapy": { industry: "B2B SaaS", caseSlug: "lapy" },
+  "Ordina": { industry: "Operations software", caseSlug: "ordina" },
+  "Cerno": { industry: "Data & analytics", caseSlug: "cerno" },
+  "Promptbar": { industry: "AI", caseSlug: "promptbar" },
+  "Molto": { industry: "Consumer", caseSlug: "molto" },
   "Two Spoon": {}, "Prismport": {}, "Tessa": {}, "Sourcify": {}, "TitleCat": {}, "Infinify": {}, "Yunilabs": {},
   "Likedby": {}, "Steadwing": {}, "Magicfeed": {}, "Demand Experts": {}, "Economize": {}, "Iverson": {}, "Lens": {}, "Faktu": {},
 };

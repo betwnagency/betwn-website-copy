@@ -2,6 +2,7 @@
 import SectionHead from "../SectionHead.astro";
 import Button from "../Button.astro";
 import { caseStudies, TAGS, STACK } from "../../data/caseStudies";
+import { figLogo } from "../../data/figLogos";
 
 
 ---
@@ -14,8 +15,9 @@ import { caseStudies, TAGS, STACK } from "../../data/caseStudies";
     <div class="inner tiles" data-tiles>
       {caseStudies.map((c, i) => (
         <button class:list={["tile", { "is-active": i === 0 }]} style={`--i:${i}`} data-index={i} aria-label={`Show ${c.client} case study`} aria-pressed={i === 0 ? "true" : "false"}>
-          {c.logo && <img src={c.logo} alt={c.client} style={`height:${c.logoH ?? 22}px`} loading="lazy" />}
-          {(!c.logo || c.logo.includes("/icon-")) && <span class="tile__word">{c.client}</span>}
+          {(() => { const f = figLogo(c.slug); return f
+            ? <img class="is-fig" src={`/images/logos/fig/${f.slug}.svg`} alt={c.client} width={f.w} height={f.h} loading="lazy" />
+            : <>{c.logo && <img src={c.logo} alt={c.client} style={`height:${c.logoH ?? 22}px`} loading="lazy" />}{(!c.logo || c.logo.includes("/icon-")) && <span class="tile__word">{c.client}</span>}</>; })()}
           <span class="tile__bar"><i></i></span>
           <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </button>
@@ -97,6 +99,7 @@ import { caseStudies, TAGS, STACK } from "../../data/caseStudies";
   .tile-cta__sub { color: var(--blue); transition: transform .4s var(--ease-spring); }
   .tile-cta:hover .tile-cta__sub { transform: translateX(4px); }
   .tile img { width: auto; max-width: 70%; object-fit: contain; opacity: .55; filter: grayscale(1) var(--logo-filter); transition: opacity .4s, transform .5s var(--ease-spring); position: relative; z-index: 1; }
+  .tile img.is-fig { height: auto; max-width: 84%; opacity: .6; filter: none; }
   .tile:hover img, .tile.is-active img { opacity: 1; }
   .tile:not(.is-active):hover img, .tile:not(.is-active):hover .tile__word { transform: scale(1.04); }
   .tile__bar { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
