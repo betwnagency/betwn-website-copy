@@ -153,7 +153,42 @@ const links = [
   </div>
 
   <div class="nav__mobile" id="mobile-menu" hidden>
-    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    {links.map((l) => l.menu ? (
+      <div class="mm" data-mm>
+        <button type="button" class="mm__head" aria-expanded="false" aria-controls={`mm-${l.menu}`}>
+          <span>{l.label}</span><span class="mm__glyph" set:html={Glyph} />
+        </button>
+        <div class="mm__panel" id={`mm-${l.menu}`}>
+          <div class="mm__in">
+            {l.menu === "work" ? (
+              <>
+                {[{ icon: BookOpen, label: "Case studies", href: "/work" }, { icon: Sparkles, label: "Gallery", href: "/gallery" }, { icon: Users, label: "Clients", href: "/#our-work" }].map((it) => (
+                  <a class="mm__item" href={it.href}><span class="mm__icon" set:html={it.icon} />{it.label}</a>
+                ))}
+                <p class="mono-12 mm__label">Featured</p>
+                <div class="mm__feat">
+                  {featInit.map((f) => (
+                    <a class="mm__card" href={`/work/${f.slug}`}>
+                      <span class="mm__logo"><img src={f.logo} alt={f.client} class:list={{ "is-white": f.white }} />{f.icon && <span>{f.client}</span>}</span>
+                      <span class="mm__out">{f.outcome}</span>
+                    </a>
+                  ))}
+                </div>
+              </>
+            ) : (
+              mega.map((g) => (
+                <>
+                  <p class="mono-12 mm__label">{g.title}</p>
+                  {g.items.map((it) => (
+                    <a class="mm__item" href={it.href} {...(it.cal ? { "data-cal": "betwn-studios/15min" } : {})}><span class="mm__icon" set:html={it.icon} />{it.label}</a>
+                  ))}
+                </>
+              ))
+            )}
+          </div>
+        </div>
+      </div>
+    ) : <a href={l.href}>{l.label}</a>)}
     <Button variant="chat-light">Let's chat?</Button>
   </div>
 </header>
@@ -228,6 +263,15 @@ const links = [
     if (menu) menu.hidden = open;
     nav?.classList.toggle("is-open", !open);
     document.documentElement.classList.toggle("menu-open", !open);
+  });
+  // expandable Work / Services sections in the mobile menu (one open at a time)
+  menu?.querySelectorAll<HTMLElement>("[data-mm]").forEach((mm, _, all) => {
+    const head = mm.querySelector<HTMLButtonElement>(".mm__head")!;
+    head.addEventListener("click", () => {
+      const open = !mm.classList.contains("is-open");
+      all.forEach((o) => { o.classList.remove("is-open"); o.querySelector(".mm__head")!.setAttribute("aria-expanded", "false"); });
+      mm.classList.toggle("is-open", open); head.setAttribute("aria-expanded", String(open));
+    });
   });
   menu?.querySelectorAll("a").forEach((a) =>
     a.addEventListener("click", () => {
@@ -340,10 +384,32 @@ const links = [
   .nav__mobile { display: flex; flex-direction: column; gap: 4px; padding: 8px var(--gutter) 24px; }
   .nav__mobile[hidden] { display: none; }
   .nav.is-open { bottom: 0; height: 100dvh; overflow-y: auto; background-color: var(--dark); }
+  .nav.is-open .nav__bar { position: sticky; top: 0; z-index: 2; background-color: var(--dark); }
   :global(html.menu-open), :global(html.menu-open body) { overflow: hidden; }
   :global(html.menu-open .ask) { opacity: 0; pointer-events: none; }
   .nav__mobile a:not(.btn) { padding: 12px 0; font-size: 20px; letter-spacing: -0.02em; border-bottom: 1px solid var(--white-10); }
   .nav__mobile :global(.btn) { margin-top: 16px; align-self: flex-start; }
+
+  /* mobile menu: expandable Work / Services */
+  .mm { border-bottom: 1px solid var(--white-10); }
+  .mm__head { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 12px 0; font-size: 20px; letter-spacing: -0.02em; color: #fff; text-align: left; }
+  .mm__glyph { display: inline-grid; font-size: 20px; color: var(--white-50); transition: transform .5s cubic-bezier(.22, 1, .36, 1), color .3s; }
+  .mm.is-open .mm__glyph { transform: rotate(90deg); color: #fff; }
+  .mm__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.22, 1, .36, 1); }
+  .mm.is-open .mm__panel { grid-template-rows: 1fr; }
+  .mm__in { overflow: hidden; display: flex; flex-direction: column; }
+  .mm.is-open .mm__in { padding-bottom: 16px; }
+  .mm__label { color: var(--white-50); margin: 14px 0 6px; }
+  .mm__label:first-child { margin-top: 4px; }
+  .nav__mobile a.mm__item { display: flex; align-items: center; gap: 12px; padding: 7px 0; border: 0; font-size: 16px; letter-spacing: -0.01em; color: rgba(255,255,255,.85); }
+  .mm__icon { width: 32px; height: 32px; flex: none; border-radius: 6px; display: grid; place-items: center; background: var(--white-10); color: #fff; }
+  .mm__icon :global(svg) { width: 16px; height: 16px; stroke-width: 1.6; }
+  .mm__feat { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .nav__mobile a.mm__card { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid var(--white-10); border-radius: 6px; background: rgba(255,255,255,.04); font-size: 13px; }
+  .mm__logo { display: flex; align-items: center; gap: 6px; height: 18px; color: #fff; font-size: 14px; font-weight: 500; }
+  .mm__logo img { height: 16px; width: auto; max-width: 110px; filter: brightness(0) invert(1); }
+  .mm__logo img.is-white { filter: none; }
+  .mm__out { color: rgba(255,255,255,.65); line-height: 1.4; }
 
   @media (max-width: 1199.98px) {
     .nav__links, .nav__figma, .nav__cta { display: none; }
