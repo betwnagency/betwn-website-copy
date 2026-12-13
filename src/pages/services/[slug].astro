@@ -199,8 +199,8 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
       const i = document.createElement("i");
       rings.appendChild(i); i.addEventListener("animationend", () => i.remove());
     };
-    card.addEventListener("pointerenter", () => {
-      if (calm) return;
+    card.addEventListener("pointerenter", (e) => {
+      if (calm || e.pointerType !== "mouse") return;
       drop(); clearInterval(timer); timer = window.setInterval(drop, 1100);
     });
     card.addEventListener("pointerleave", () => clearInterval(timer));

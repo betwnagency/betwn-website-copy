@@ -73,7 +73,7 @@ const face = (size: "lg" | "sm") => `<span class="face face--${size}" data-face 
     });
   }, { passive: true });
   const pill = root.querySelector<HTMLElement>("[data-ask-open]")!;
-  pill.addEventListener("pointerenter", () => mood("wonder"));
+  pill.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") mood("wonder"); });
   pill.addEventListener("pointerleave", () => mood(""));
 
   // pill turns white when it sits over a dark section

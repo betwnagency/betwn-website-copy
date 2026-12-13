@@ -145,6 +145,8 @@ const CELLS = 10;
     pointer-events: none; display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
     opacity: 0; transform: translate(var(--x, 0), calc(var(--y, 0) + 6px)) scale(.98); transform-origin: 50% 100%;
     transition: opacity .2s ease, transform .35s var(--ease-spring); }
+  /* touch devices never show the hover card, so it must not take up space either */
+  @media not all and (hover: hover), (max-width: 809.98px) { .ltip { display: none; } }
   .ltip.is-on { opacity: 1; transform: translate(var(--x, 0), var(--y, 0)); }
   .ltip [hidden] { display: none !important; }
   .ltip__name { display: none; }

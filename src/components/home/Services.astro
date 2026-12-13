@@ -60,6 +60,8 @@ const FIGMA = `<svg class="tool__svg" viewBox="0 0 38 57" aria-hidden="true"><pa
       tabs.forEach((x, k) => { x.classList.toggle("is-active", k === i); x.setAttribute("aria-selected", String(k === i)); });
       panels.forEach((p, k) => { p.classList.toggle("is-active", k === i); p.setAttribute("aria-hidden", String(k !== i)); });
       moveBar(tabs[i]);
+      const strip = tabs[i].parentElement!;
+      if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: tabs[i].offsetLeft - (strip.clientWidth - tabs[i].offsetWidth) / 2, behavior: "smooth" });
     };
     tabs.forEach((t, i) => t.addEventListener("click", () => select(i)));
     addEventListener("resize", () => moveBar(tabs.find((t) => t.classList.contains("is-active")) || tabs[0]));
@@ -113,8 +115,20 @@ const FIGMA = `<svg class="tool__svg" viewBox="0 0 38 57" aria-hidden="true"><pa
   .svc__panel.is-active .svc__right img { opacity: 1; transform: none; transition-delay: .15s; }
 
   @media (max-width: 1199.98px) {
-    .svc__tabs { overflow-x: auto; scrollbar-width: none; }
-    .svc__tab { flex: none; padding: 16px 20px; }
+    /* tabs become a horizontal strip you can swipe */
+    .svc__tabs { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+    .svc__tabs::-webkit-scrollbar { display: none; }
+    .svc__tab { flex: none; padding: 16px 20px; white-space: nowrap; }
     .svc__panel { flex-direction: column; }
+  }
+  @media (max-width: 809.98px) {
+    /* phones: service name → image → price and buttons */
+    .svc__panel { gap: 24px; padding: 32px var(--inner); }
+    .svc__left { display: contents; }
+    .svc__top { order: 1; }
+    .svc__right { order: 2; width: 100%; flex: none; }
+    .svc__bottom { order: 3; }
+    .svc__panel .svc__top, .svc__panel .svc__bottom { opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .7s cubic-bezier(.22, 1, .36, 1); }
+    .svc__panel.is-active .svc__top, .svc__panel.is-active .svc__bottom { opacity: 1; transform: none; transition-delay: .08s; }
   }
 </style>
