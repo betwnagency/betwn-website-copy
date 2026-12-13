@@ -13,6 +13,10 @@
 @font-face { font-family: "Inter Display"; src: url("/fonts/InterDisplay-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "Inter Display"; src: url("/fonts/InterDisplay-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Inter Display"; src: url("/fonts/InterDisplay-Black.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Neue Montreal"; src: url("/fonts/NeueMontreal-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Neue Montreal"; src: url("/fonts/NeueMontreal-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Neue Montreal"; src: url("/fonts/NeueMontreal-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Neue Montreal"; src: url("/fonts/NeueMontreal-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 
 
 /* colours */
@@ -58,6 +62,7 @@
 
   /* fonts */
   --font-display: "Inter Display", "Inter Variable", system-ui, sans-serif;
+  --font-heading: "Neue Montreal", "Inter Display", system-ui, sans-serif;
   /* body copy (paragraphs, descriptions, quotes) uses Inter at its text optical size */
   --font-text: "Inter Variable", "Inter", system-ui, sans-serif;
   /* big stat numbers; falls back to Inter Display until Neue Montreal files are added */
@@ -93,10 +98,12 @@ img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 h1, h2, h3, h4, h5, h6, p { margin: 0; font-weight: inherit; }
+/* all headings use Neue Montreal */
+h1, h2, h3, h4, h5, h6, .t-h1, .t-h2, .t-h6 { font-family: var(--font-heading); }
 
 /* ---------- type scale (matches Framer text styles) ---------- */
-.t-h1 { font-size: 64px; line-height: 1em; letter-spacing: -0.04em; font-weight: 400; }
-.t-h2 { font-size: 48px; line-height: 1.2em; letter-spacing: -0.04em; font-weight: 400; }
+.t-h1 { font-size: 64px; line-height: 1em; letter-spacing: -0.03em; font-weight: 400; }
+.t-h2 { font-size: 48px; line-height: 1.2em; letter-spacing: -0.03em; font-weight: 400; }
 .t-stat { font-family: var(--font-stat); font-size: 56px; line-height: 1em; letter-spacing: -0.02em; font-weight: 400; }
 .t-price { font-size: 40px; line-height: 1.1em; letter-spacing: -0.04em; font-weight: 500; }
 .t-h6 { font-size: 18px; line-height: 1.35em; letter-spacing: -0.015em; font-weight: 400; }

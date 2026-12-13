@@ -60,13 +60,11 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
 </section>
 
 <script>
-  // The three cards take turns: one card at a time blurs out, swaps to the
-  // next testimonial in the list, and blurs back in (as on the Framer site).
   const grid = document.querySelector<HTMLElement>("[data-tst]");
   if (grid && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const list = JSON.parse(grid.dataset.tst || "[]") as { quote: string; name: string; role: string; company: string; logo?: string; icon?: boolean }[];
     const cards = [...grid.querySelectorAll<HTMLElement>("[data-slot]")];
-    let next = 3, last = -1, timer = 0;
+    let next = 3, timer = 0;
     const fill = (card: HTMLElement, t: (typeof list)[number]) => {
       card.querySelector(".tcard__quote")!.textContent = t.quote;
       card.querySelector(".tcard__name")!.textContent = t.name;
@@ -75,16 +73,11 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
         ? `<img src="${t.logo}" alt="${t.company}" class="tcard__logo${t.icon ? " is-icon" : ""}">${t.icon ? `<span class="tcard__co">${t.company}</span>` : ""}`
         : `<span class="tcard__co">${t.company}</span>`;
     };
+    // all three cards blur out together, swap to the next three testimonials, and blur back in
     const step = () => {
-      // pick a random card (never the same one twice in a row)
-      let k: number;
-      do { k = Math.floor(Math.random() * cards.length); } while (k === last && cards.length > 1);
-      last = k;
-      const card = cards[k];
-      const t = list[next % list.length];
-      next++;
-      card.classList.add("is-out");
-      setTimeout(() => { fill(card, t); card.classList.remove("is-out"); }, 550);
+      const batch = cards.map(() => list[next++ % list.length]);
+      cards.forEach((c) => c.classList.add("is-out"));
+      setTimeout(() => { cards.forEach((c, i) => { fill(c, batch[i]); c.classList.remove("is-out"); }); }, 550);
     };
     const start = () => { clearInterval(timer); timer = window.setInterval(step, 3800); };
     new IntersectionObserver(([e]) => (e.isIntersecting ? start() : clearInterval(timer))).observe(grid);

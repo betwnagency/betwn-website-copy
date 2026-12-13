@@ -6,19 +6,17 @@ import { figLogos as pool } from "../../data/figLogos";
 // Logos come from the Figma "Logos" frame at their exact size; shown at 60% like the design.
 const CELLS = 10;
 ---
-<section class="lc">
+<section class="lc" data-grid>
   <div class="rails"><span></span></div>
-  <div class="lc__spacer"></div>
-  <div class="wrap lc__wrap hline">
+  <div class="wrap lc__head-wrap hline">
+    <div class="inner lc__top reveal">
+      <h2 class="t-h2 lc__h">Start building without the delays of traditional agencies</h2>
+      <Button variant="chat-dark" size="sm">Let’s chat?</Button>
+    </div>
+  </div>
+  <div class="wrap lc__grid-wrap hline">
     <div class="inner lc__in">
-      <div class="lc__top reveal">
-        <div class="lc__head">
-          <span class="avail"><i class="pulse"></i><span class="t-14">Available for Q3</span></span>
-          <h2 class="t-h2">Senior design capacity, without the hiring cycle</h2>
-        </div>
-        <Button variant="chat-dark" size="sm">Let’s chat?</Button>
-      </div>
-      <p class="mono-12 lc__label">Trusted by product teams at</p>
+      <div class="lc__clip">
       <div class="lc__grid" data-logos>
         {pool.slice(0, CELLS).map((l, i) => (
           <div class="lc__cell" data-cell style={`--i:${i}`}>
@@ -28,6 +26,8 @@ const CELLS = 10;
           </div>
         ))}
       </div>
+      </div>
+      <span class="lc__corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <template id="logo-pool">
         {pool.map((l) => (
           <span class="lc__logo" data-logo data-name={l.name}>
@@ -60,7 +60,7 @@ const CELLS = 10;
   const info: Record<string, C> = data.clients || {};
   const invLogos: Record<string, string> = data.logos || {};
   const tip = document.querySelector<HTMLElement>("[data-ltip]");
-  const host = grid?.parentElement;
+  const host = grid?.closest<HTMLElement>(".lc__in");
   if (grid && tip && host && matchMedia("(hover: hover)").matches) {
     const q = (s: string) => tip.querySelector<HTMLElement>(s)!;
     let cur: HTMLElement | null = null;
@@ -112,18 +112,23 @@ const CELLS = 10;
 <style>
   .lc { position: relative; background: var(--paper); }
   .lc__spacer { height: 80px; }
-  .lc__wrap { background: var(--ink-02); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .lc__in { padding: 48px var(--inner) 60px; display: flex; flex-direction: column; }
-  .lc__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; margin-bottom: 48px; }
-  .lc__head { display: flex; flex-direction: column; gap: 12px; }
-  .lc__head .t-h2 { max-width: 640px; }
-  .avail { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
-  .avail i { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px 2px rgba(255,80,17,.35); }
-  .lc__label { align-self: flex-end; color: var(--ink-50); margin-bottom: 16px; }
-  .lc__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-  .lc__cell { position: relative; overflow: hidden; background: var(--cell); border-radius: 6px; height: 96px; transition: background-color .3s;
-    opacity: 0; transform: scale(.9); }
-  :global(.grid-in) .lc__cell, :global(html:not(.js)) .lc__cell { opacity: 1; transform: none; transition: opacity .7s var(--ease-spring) calc(.3s + var(--i) * .06s), transform .9s var(--ease-spring) calc(.3s + var(--i) * .06s); }
+  .lc__head-wrap { border-bottom: 1px solid var(--line); }
+  .lc__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; padding: 80px var(--inner) 60px; }
+  .lc__h { max-width: 600px; font-size: 48px; line-height: 52px; letter-spacing: -0.03em; color: rgba(23,23,23,.9); }
+  .lc__grid-wrap { border-bottom: 1px solid var(--line); z-index: 2; }
+  .lc__in { position: relative; }
+  .lc__clip { overflow: hidden; }
+  /* dashed dividers between cells; the outer edges are the page rails */
+  .lc__grid { display: grid; grid-template-columns: repeat(5, 1fr); width: calc(100% + 1px); margin-bottom: -1px; }
+  .lc__cell { position: relative; overflow: hidden; height: 120px; border-right: 1px dashed rgba(23,23,23,.08); border-bottom: 1px dashed rgba(23,23,23,.08);
+    transition: background-color .3s; opacity: 0; transform: scale(.96); }
+  .lc__cell:hover { background: rgba(23,23,23,.015); }
+  :global(.grid-in) .lc__cell, :global(html:not(.js)) .lc__cell { opacity: 1; transform: none; transition: opacity .7s var(--ease-spring) calc(.3s + var(--i) * .06s), transform .9s var(--ease-spring) calc(.3s + var(--i) * .06s), background-color .3s; }
+  .lc__corners i { position: absolute; width: 8px; height: 8px; border: 0 solid var(--ink); pointer-events: none; z-index: 3; }
+  .lc__corners i:nth-child(1) { top: -1px; left: -1px; border-top-width: 1px; border-left-width: 1px; }
+  .lc__corners i:nth-child(2) { top: -1px; right: -1px; border-top-width: 1px; border-right-width: 1px; }
+  .lc__corners i:nth-child(3) { bottom: -1px; left: -1px; border-bottom-width: 1px; border-left-width: 1px; }
+  .lc__corners i:nth-child(4) { bottom: -1px; right: -1px; border-bottom-width: 1px; border-right-width: 1px; }
 
   .lc__logo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
     opacity: 0; transform: translateY(70%); filter: blur(8px);
@@ -156,12 +161,17 @@ const CELLS = 10;
   .ltip.is-slim .ltip__name { display: block; font-size: 14px; font-weight: 500; }
   .ltip.is-slim > :not(.ltip__name) { display: none; }
 
-  @media (max-width: 1199.98px) { .lc__grid { grid-template-columns: repeat(3, 1fr); } .lc__cell:nth-child(n+10) { display: none; } }
+  @media (max-width: 1199.98px) {
+    .lc__grid { grid-template-columns: repeat(3, 1fr); }
+    .lc__cell:nth-child(n+10) { display: none; }
+    .lc__h { font-size: 40px; line-height: 44px; }
+  }
   @media (max-width: 809.98px) {
     .lc__grid { grid-template-columns: repeat(2, 1fr); }
     .lc__cell:nth-child(n+9) { display: none; }
-    .lc__cell { height: 80px; }
-    .lc__top { flex-direction: column; align-items: flex-start; gap: 24px; }
-    .lc__label { align-self: flex-start; }
+    .lc__cell { height: 96px; }
+    .lc__top { flex-direction: column; align-items: flex-start; gap: 24px; padding: 56px var(--inner) 40px; }
+    .lc__h { font-size: 33px; line-height: 38px; }
+    .lc__spacer { height: 56px; }
   }
 </style>
