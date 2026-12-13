@@ -16,7 +16,7 @@ import { figLogo } from "../../data/figLogos";
       {caseStudies.map((c, i) => (
         <button class:list={["tile", { "is-active": i === 0 }]} style={`--i:${i}`} data-index={i} aria-label={`Show ${c.client} case study`} aria-pressed={i === 0 ? "true" : "false"}>
           {(() => { const f = figLogo(c.slug); return f
-            ? <img class="is-fig" src={`/images/logos/fig/${f.slug}.svg`} alt={c.client} width={f.w} height={f.h} loading="lazy" />
+            ? <span class="tile__fig"><img class="is-fig" src={`/images/logos/fig/${f.slug}.svg`} alt={c.client} width={f.w} height={f.h} loading="lazy" /><img class="is-fig-color" src={`/images/logos/fig-color/${f.slug}.svg`} alt="" aria-hidden="true" width={f.w} height={f.h} loading="lazy" /></span>
             : <>{c.logo && <img src={c.logo} alt={c.client} style={`height:${c.logoH ?? 22}px`} loading="lazy" />}{(!c.logo || c.logo.includes("/icon-")) && <span class="tile__word">{c.client}</span>}</>; })()}
           <span class="tile__bar"><i></i></span>
           <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -99,7 +99,14 @@ import { figLogo } from "../../data/figLogos";
   .tile-cta__sub { color: var(--blue); transition: transform .4s var(--ease-spring); }
   .tile-cta:hover .tile-cta__sub { transform: translateX(4px); }
   .tile img { width: auto; max-width: 70%; object-fit: contain; opacity: .55; filter: grayscale(1) var(--logo-filter); transition: opacity .4s, transform .5s var(--ease-spring); position: relative; z-index: 1; }
-  .tile img.is-fig { height: auto; max-width: 84%; opacity: .6; filter: none; }
+  /* gray logo by default; the active tile swaps to the colour logo (same size, from the Figma colour frame) */
+  .tile__fig { position: relative; z-index: 1; display: grid; max-width: 84%; transition: transform .5s var(--ease-spring); }
+  .tile__fig > img { grid-area: 1 / 1; height: auto; max-width: 100%; filter: none; transition: opacity .4s; }
+  .tile .tile__fig .is-fig { opacity: .6; }
+  .tile .tile__fig .is-fig-color { opacity: 0; }
+  .tile:hover .tile__fig .is-fig { opacity: 1; }
+  .tile.is-active .tile__fig .is-fig { opacity: 0; }
+  .tile.is-active .tile__fig .is-fig-color { opacity: 1; }
   .tile:hover img, .tile.is-active img { opacity: 1; }
   .tile:not(.is-active):hover img, .tile:not(.is-active):hover .tile__word { transform: scale(1.04); }
   .tile__bar { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }

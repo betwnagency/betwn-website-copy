@@ -1,0 +1,24 @@
+---
+// Pre-footer wall of work shots (Figma 742:1270). Images are 2x exports of each 668×600 tile.
+const shots = Array.from({ length: 20 }, (_, i) => `/images/gallery/work-${String(i + 1).padStart(2, "0")}.webp`);
+---
+<section class="wg" aria-label="More of our work">
+  <div class="wg__grid">
+    {shots.map((src, i) => (
+      <figure class="wg__tile reveal" style={`--d:${(i % 2) * 0.08}s`}>
+        <img src={src} alt="" width="668" height="600" loading="lazy" decoding="async" />
+      </figure>
+    ))}
+  </div>
+</section>
+
+<style>
+  .wg { background: var(--paper); padding: 0 48px 48px; }
+  .wg__grid { max-width: 1344px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .wg__tile { margin: 0; aspect-ratio: 668 / 600; overflow: hidden; }
+  .wg__tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 809.98px) {
+    .wg { padding: 0 16px 16px; }
+    .wg__grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -12,7 +12,7 @@ export const CLUTCH = { rating: "4.9", reviews: 13, url: "https://clutch.co/prof
 export const testimonials: Testimonial[] = [
   {
     quote: "The product now looks amazing and has all the features users requested. The marketing site now looks stunning. The quality of the designs is some of the best I've seen in the market.",
-    name: "Joao Coutinho", role: "Co-Founder, Sourcify AI", company: "Sourcify", logo: "/images/logos/icon-sourcify.webp", icon: true,
+    name: "Joao Coutinho", role: "Co-Founder, Sourcify AI", company: "Sourcify", logo: "/images/logos/fig-white/sourcify.svg",
   },
   {
     quote: "We never felt like it was an inconvenience to request adjustments or make slight pivots in direction. They respond quickly and execute to a high standard to ensure we're completely satisfied with the final delivery.",
@@ -20,23 +20,19 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote: "What impressed me most was the outstanding balance of price and performance, paired with the high quality of the delivered work. The results exceeded expectations while remaining cost-efficient.",
-    name: "Jonathan Nägele", role: "CEO, JLN Consulting (CloseAI)", company: "CloseAI", logo: "/images/logos/closeai.webp",
-  },
-  {
-    quote: "The best thing about them was the flexibility, but also good feedback and push back when they felt the choices we were making were not in the best interest. They showed that they cared about the project.",
-    name: "Syed Mujtaba", role: "Co-Founder, Xynth Finance", company: "Xynth Finance",
+    name: "Jonathan Nägele", role: "CEO, JLN Consulting (CloseAI)", company: "CloseAI", logo: "/images/logos/fig-white/closeai.svg",
   },
   {
     quote: "Not only did they meet every deadline without compromising on quality, but they also went above and beyond, delivering more than what was initially scoped.",
-    name: "Anirudh Murali", role: "CEO, Economize", company: "Economize", logo: "/images/logos/economize.webp",
+    name: "Anirudh Murali", role: "CEO, Economize", company: "Economize", logo: "/images/logos/fig-white/economize.svg",
   },
   {
     quote: "The conversion of the ads has improved compared to the previous landing pages. Change requests, minor errors on the page, or further adjustments were always corrected quickly and on the same day.",
-    name: "Adrian Schick", role: "Marketing, Yunilabs", company: "Yunilabs", logo: "/images/logos/yunilabs.webp",
+    name: "Adrian Schick", role: "Marketing, Yunilabs", company: "Yunilabs", logo: "/images/logos/fig-white/yunilabs.svg",
   },
   {
     quote: "They were inventive with their designs. I didn't give them much to go off of, and they figured out a design and brand on their own.",
-    name: "Scot Lawrie", role: "Co-Founder & CTO, TitleCat", company: "TitleCat", logo: "/images/logos/titlecat.webp",
+    name: "Scot Lawrie", role: "Co-Founder & CTO, TitleCat", company: "TitleCat", logo: "/images/logos/fig-white/titlecat.svg",
   },
   {
     quote: "The team's dedication and meticulous attention to detail ensured a seamless, high-quality launch on a tight timeline.",
@@ -50,7 +46,7 @@ export type Featured = Testimonial & { image?: string; project?: string; stats?:
 export const featured: Featured[] = [
   {
     quote: "We needed one team to own both the website and the product, and Betwn did exactly that. Our marketing site now explains Lapy in seconds, and the product feels like the same brand. Enterprise buyers notice the difference in the very first demo.",
-    name: "Geoffroy d'Halluin", role: "Chief Executive Officer, Lapy", company: "Lapy", logo: "/images/logos/lapy.svg",
+    name: "Geoffroy d'Halluin", role: "Chief Executive Officer, Lapy", company: "Lapy", logo: "/images/logos/fig-white/lapy.svg",
     image: "/images/testimonials/geoffroy-lapy.webp",
     stats: [["30+", "Website pages shipped"], ["100%", "Product screens on one design system"], ["6 weeks", "From kickoff to handoff"]],
     approved: true,
