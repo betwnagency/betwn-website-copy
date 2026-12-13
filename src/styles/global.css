@@ -80,6 +80,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 html.lenis, html.lenis body { height: auto; }
+/* safety net: nothing can make a page scroll sideways (clip keeps sticky elements working) */
+html, body { overflow-x: clip; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 body {

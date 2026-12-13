@@ -64,6 +64,9 @@ const FIGMA = `<svg class="tool__svg" viewBox="0 0 38 57" aria-hidden="true"><pa
       if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: tabs[i].offsetLeft - (strip.clientWidth - tabs[i].offsetWidth) / 2, behavior: "smooth" });
     };
     tabs.forEach((t, i) => t.addEventListener("click", () => select(i)));
+    const strip = root.querySelector<HTMLElement>(".svc__tabs");
+    const edges = () => { if (!strip) return; const max = strip.scrollWidth - strip.clientWidth; strip.classList.toggle("fade-l", strip.scrollLeft > 2); strip.classList.toggle("fade-r", max > 2 && strip.scrollLeft < max - 2); };
+    strip?.addEventListener("scroll", edges, { passive: true }); addEventListener("resize", edges); requestAnimationFrame(edges);
     addEventListener("resize", () => moveBar(tabs.find((t) => t.classList.contains("is-active")) || tabs[0]));
     requestAnimationFrame(() => moveBar(tabs[0]));
     // links like /#services-2 (from the nav's Services menu) open that tab and scroll here
@@ -84,8 +87,13 @@ const FIGMA = `<svg class="tool__svg" viewBox="0 0 38 57" aria-hidden="true"><pa
 <style>
   .svc { position: relative; background: var(--paper); padding: 80px 0; }
   .svc__tabs-wrap { position: relative; z-index: 1; }
-  .svc__tabs { display: flex; position: relative; }
-  .svc__tab { flex: 1; padding: 16px 8px; text-align: center; color: var(--ink-50); border-right: 1px solid var(--line); transition: color .3s, background-color .3s; }
+  /* tabs stretch to fill the row; when they don't fit they become a swipeable strip */
+  .svc__tabs { display: flex; position: relative; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .svc__tabs::-webkit-scrollbar { display: none; }
+  .svc__tabs.fade-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); }
+  .svc__tabs.fade-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px); mask-image: linear-gradient(90deg, transparent, #000 48px); }
+  .svc__tabs.fade-l.fade-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
+  .svc__tab { flex: 1 0 auto; white-space: nowrap; padding: 16px 20px; text-align: center; color: var(--ink-50); border-right: 1px solid var(--line); transition: color .3s, background-color .3s; }
   .svc__tab:last-of-type { border-right: 0; }
   .svc__tab:hover { color: var(--ink); background: var(--ink-02); }
   .svc__tab.is-active { color: var(--ink); }
@@ -115,10 +123,6 @@ const FIGMA = `<svg class="tool__svg" viewBox="0 0 38 57" aria-hidden="true"><pa
   .svc__panel.is-active .svc__right img { opacity: 1; transform: none; transition-delay: .15s; }
 
   @media (max-width: 1199.98px) {
-    /* tabs become a horizontal strip you can swipe */
-    .svc__tabs { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
-    .svc__tabs::-webkit-scrollbar { display: none; }
-    .svc__tab { flex: none; padding: 16px 20px; white-space: nowrap; }
     .svc__panel { flex-direction: column; }
   }
   @media (max-width: 809.98px) {
