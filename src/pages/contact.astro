@@ -47,18 +47,18 @@ const X = `<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><p
             </span>
             <a class="badge" href="https://clutch.co/profile/betwn-studios" target="_blank" rel="noopener">
               <ClutchMark size={16} tone="light" />
-              <span class="t-14">5/5</span>
-              <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="t-14">4.9/5</span>
+              <span class="stars" aria-label="Rated 4.9 out of 5 on Clutch">★★★★★</span>
             </a>
           </div>
           <figure class="quote mount" style="--d:.7s">
             <div class="quote__top">
-              {t.logo === "kearney" ? <span class="kearney">KEARNEY</span> : <img src={t.logo} alt="" height="19" />}
+              <span class="quote__brand">{t.logo && <img src={t.logo} alt={t.company} class:list={{ "is-icon": t.icon }} />}{(!t.logo || t.icon) && <span>{t.company}</span>}</span>
               <Fragment set:html={QuoteIcon} />
             </div>
             <blockquote class="t-14">{t.quote}</blockquote>
             <figcaption class="quote__who">
-              <img src="/images/testimonial-photo.png" alt="" width="36" height="36" />
+              <span class="quote__av" aria-hidden="true">{t.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
               <span><b class="t-14">{t.name}</b><span class="t-14">{t.role}</span></span>
             </figcaption>
           </figure>
@@ -255,6 +255,10 @@ const X = `<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><p
   .quote { margin: 0; padding: 24px; border: 1px solid var(--line-dark); display: flex; flex-direction: column; gap: 20px; background: rgba(255,255,255,.015); }
   .quote__top { display: flex; justify-content: space-between; align-items: center; }
   .kearney { font-size: 17px; letter-spacing: .28em; color: #fff; }
+  .quote__brand { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: 16px; font-weight: 500; }
+  .quote__brand img { height: 20px; width: auto; filter: brightness(0) invert(1); }
+  .quote__brand img.is-icon { filter: none; border-radius: 4px; }
+  .quote__av { width: 36px; height: 36px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--white-10); color: #fff; font-size: 13px; font-weight: 500; }
   .quote blockquote { margin: 0; color: var(--white-80); }
   .quote__who { display: flex; gap: 12px; align-items: center; }
   .quote__who img { width: 36px; height: 36px; border-radius: 6px; object-fit: cover; }

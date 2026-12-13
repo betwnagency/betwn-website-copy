@@ -1,9 +1,9 @@
 ---
 import SectionHead from "../SectionHead.astro";
-const quote = "We need this to be clean and must be very component-driven, because it's simply faster to build that way. For us specifically, it's not the brand, animations, or fancy visuals that sell";
-const longQuote = "We need this to be clean and must be very component-driven, because it's simply faster to build that way. For us specifically, it's not the brand, animations, or fancy visuals that sell, it's the content. So it needs to be clean, content must be clear, but it also needs to have that delicate touch.";
-import { testimonials } from "../../data/testimonials";
+import { testimonials, featuredLive as F, CLUTCH } from "../../data/testimonials";
 const slots = [0, 1, 2].map((i) => testimonials[i % testimonials.length]);
+const brand = (t: { logo?: string; icon?: boolean; company: string }) =>
+  t.logo ? `<img src="${t.logo}" alt="${t.company}" class="tcard__logo${t.icon ? " is-icon" : ""}" />${t.icon ? `<span class="tcard__co">${t.company}</span>` : ""}` : `<span class="tcard__co">${t.company}</span>`;
 const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 3h16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-9l-4.5 3.5V18H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm4 5v4h2.2c0 1-.6 1.7-1.6 2l.4 1c2-.5 3-2 3-4V8H8zm5 0v4h2.2c0 1-.6 1.7-1.6 2l.4 1c2-.5 3-2 3-4V8h-4z"/></svg>`;
 ---
 <section class="tst dark" id="testimonials">
@@ -16,7 +16,7 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
           <div class="tcard" data-slot={i}>
             <div class="tcard__fade">
               <div class="tcard__top">
-                <span class="tcard__brand">{t.logo === "kearney" ? <span class="kearney">KEARNEY</span> : <img src={t.logo} alt="" height="19" class="tcard__logo" />}</span>
+                <span class="tcard__brand" set:html={brand(t)} />
                 <Fragment set:html={QuoteIcon} />
               </div>
               <p class="t-14 tcard__quote">{t.quote}</p>
@@ -31,21 +31,23 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
 
       <div class="big">
         <div class="big__left">
-          <img class="big__photo" src="/images/testimonial-photo.png" alt="Chloe Finley" width="375" height="512" loading="lazy" />
+          {F.image
+            ? <img class="big__photo" src={F.image} alt={`${F.company} work by Betwn Studios`} loading="lazy" />
+            : <div class="big__photo big__panel"><span class="mono-12 big__panel-src">The project</span><span class="big__panel-co">{F.project ?? F.company}</span><span class="mono-12 big__panel-src">Verified Clutch review</span></div>}
           <div class="big__content">
-            <span class="kearney">KEARNEY</span>
+            <span class="tcard__brand" set:html={brand(F)} />
             <div class="big__bottom">
               <Fragment set:html={QuoteIcon} />
-              <p class="t-14 tcard__quote">{longQuote}</p>
+              <p class="t-14 tcard__quote">{F.quote}</p>
               <div>
-                <p class="t-14">Chloe Finley</p>
-                <p class="t-14 tcard__role">Senior Product Manager @Qmin</p>
+                <p class="t-14">{F.name}</p>
+                <p class="t-14 tcard__role">{F.role}</p>
               </div>
             </div>
           </div>
         </div>
         <div class="big__stats">
-          {[["50+", "Product launches shipped"], ["2–6 weeks", "Typical time to launch"], ["5/5", "Average rating on Clutch"]].map(([n, l]) => (
+          {[["50+", "Product launches shipped"], ["2–6 weeks", "Typical time to launch"], [`${CLUTCH.rating}/5`, `Average rating on Clutch, ${CLUTCH.reviews} reviews`]].map(([n, l]) => (
             <div class="stat">
               <p class="t-stat">{n}</p>
               <p class="t-16 stat__label">{l}</p>
@@ -62,14 +64,16 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
   // next testimonial in the list, and blurs back in (as on the Framer site).
   const grid = document.querySelector<HTMLElement>("[data-tst]");
   if (grid && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const list = JSON.parse(grid.dataset.tst || "[]") as { quote: string; name: string; role: string; logo: string }[];
+    const list = JSON.parse(grid.dataset.tst || "[]") as { quote: string; name: string; role: string; company: string; logo?: string; icon?: boolean }[];
     const cards = [...grid.querySelectorAll<HTMLElement>("[data-slot]")];
     let next = 3, last = -1, timer = 0;
     const fill = (card: HTMLElement, t: (typeof list)[number]) => {
       card.querySelector(".tcard__quote")!.textContent = t.quote;
       card.querySelector(".tcard__name")!.textContent = t.name;
       card.querySelector(".tcard__role")!.textContent = t.role;
-      card.querySelector(".tcard__brand")!.innerHTML = t.logo === "kearney" ? '<span class="kearney">KEARNEY</span>' : `<img src="${t.logo}" alt="" height="19" class="tcard__logo">`;
+      card.querySelector(".tcard__brand")!.innerHTML = t.logo
+        ? `<img src="${t.logo}" alt="${t.company}" class="tcard__logo${t.icon ? " is-icon" : ""}">${t.icon ? `<span class="tcard__co">${t.company}</span>` : ""}`
+        : `<span class="tcard__co">${t.company}</span>`;
     };
     const step = () => {
       // pick a random card (never the same one twice in a row)
@@ -98,7 +102,13 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
     transition: opacity .55s cubic-bezier(.4, 0, .2, 1), filter .55s cubic-bezier(.4, 0, .2, 1), transform .55s cubic-bezier(.4, 0, .2, 1); }
   .tcard.is-out .tcard__fade { opacity: 0; filter: blur(12px); transform: translateY(-4px); }
   .tcard__fade :global(.kearney) { font-size: 17px; letter-spacing: 0.28em; color: #fff; line-height: 19px; }
-  .tcard__fade :global(.tcard__logo) { height: 19px; width: auto; }
+  .tcard__brand { display: inline-flex; align-items: center; gap: 8px; min-height: 22px; }
+  .tcard__brand :global(.tcard__logo) { height: 20px; width: auto; max-width: 140px; filter: brightness(0) invert(1); }
+  .tcard__brand :global(.tcard__logo.is-icon) { filter: none; border-radius: 4px; }
+  .tcard__brand :global(.tcard__co) { font-size: 17px; font-weight: 500; letter-spacing: -0.02em; color: #fff; }
+  .big__panel { display: flex; flex-direction: column; justify-content: space-between; padding: 20px; background: radial-gradient(120% 90% at 0% 100%, rgba(255,80,17,.22), transparent 60%), rgba(255,255,255,.03); border: 1px solid var(--line-dark); }
+  .big__panel-co { font-size: 24px; line-height: 1.25; font-weight: 400; letter-spacing: -0.02em; color: #fff; margin: auto 0; }
+  .big__panel-src { color: var(--white-50); }
   .tcard__top { display: flex; justify-content: space-between; align-items: center; }
   .tcard__logo { height: 19px; width: auto; }
   .kearney { font-size: 17px; letter-spacing: 0.28em; font-weight: 400; color: #fff; line-height: 19px; align-self: flex-start; }
