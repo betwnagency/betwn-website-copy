@@ -126,6 +126,14 @@ const FIGMA = `<svg class="tool__svg" viewBox="0 0 38 57" aria-hidden="true"><pa
     .svc__panel { flex-direction: column; }
   }
   @media (max-width: 809.98px) {
+    /* phones: every tab visible at once as a button grid, so any service is one tap away (no sideways swiping) */
+    .svc__tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 16px var(--inner); overflow: visible; -webkit-mask-image: none !important; mask-image: none !important; }
+    .svc__tab { white-space: normal; padding: 12px 10px; font-size: 14px; line-height: 18px; border: 1px solid #ededed; border-radius: 4px; background: var(--paper);
+      position: relative; transition: color .25s, border-color .25s, background-color .25s; }
+    .svc__tab:last-of-type { border-right: 1px solid #ededed; }
+    .svc__tab:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
+    .svc__tab.is-active { color: var(--ink); border-color: var(--ink); background: var(--ink-02); }
+    .svc__indicator { display: none; }
     /* phones: service name → image → price and buttons */
     .svc__panel { gap: 24px; padding: 32px var(--inner); }
     .svc__left { display: contents; }
