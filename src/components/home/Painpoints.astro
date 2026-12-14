@@ -1,28 +1,29 @@
 ---
 import SectionHead from "../SectionHead.astro";
+// Copy and isometric icons from Figma 728:4390 (icons exported as SVG into /public/images/icons/pain)
 const points = [
-  { strong: "Slow execution cycles.", rest: "By the time the website or feature ships, the launch window it was meant for has closed." },
-  { strong: "Layers of account management.", rest: "Feedback passes through several people before it reaches the designer doing the work." },
-  { strong: "Junior teams on senior briefs.", rest: "You meet the leads in the pitch, then the work is handed to whoever is available." },
-  { strong: "Designs that don’t survive build.", rest: "Handoffs miss states, edge cases and specs, so engineering fills the gaps on its own." },
-  { strong: "No system behind the pixels.", rest: "Every new page starts from scratch, and the brand drifts a little further each quarter." },
-  { strong: "Opaque scope and pricing.", rest: "Change requests turn into new invoices, and nobody can say when the project ends." },
+  { icon: 1, w: 56, strong: "Slow execution cycles.", rest: "By the time the website or feature ships, the launch window it was meant for has closed." },
+  { icon: 2, w: 56, strong: "Layers of account management.", rest: "Feedback passes through several people before it reaches the designer doing the work." },
+  { icon: 3, w: 56, strong: "Junior teams on senior briefs.", rest: "You meet the leads in the pitch, then the work is handed to whoever is available." },
+  { icon: 4, w: 56, strong: "Designs that don’t survive build.", rest: "Handoffs miss states, edge cases and specs, so engineering fills the gaps on its own." },
+  { icon: 5, w: 70, strong: "No system behind the pixels.", rest: "Every new page starts from scratch, and the brand drifts a little further each quarter." },
+  { icon: 6, w: 56, strong: "Opaque scope and pricing.", rest: "Change requests turn into new invoices, and nobody can say when the project ends." },
 ];
 ---
 <section class="pain dark">
   <div class="rails"><span></span></div>
-  <SectionHead title="" num="[02]" label="The problem" right="Why teams switch" cta={false} />
+  <SectionHead title="" num="[02]" label="Pain points" right="Problems" cta={false} />
   <div class="wrap pain__head-wrap">
     <div class="inner pain__head reveal">
-      <h2 class="t-h2"><span class="w">Most agencies add process.</span><br /><span class="g">Your roadmap needs momentum.</span></h2>
+      <h2 class="pain__h"><span class="w">Traditional agencies bury your momentum</span> <br /><span class="g">under layers of process, timelines, and approvals.</span></h2>
     </div>
   </div>
   <div class="wrap pain__grid-wrap">
     <div class="inner pain__grid">
       {points.map((p, i) => (
         <div class="pain__card blur-in" style={`--i:${i};--b:.35s`}>
-          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 3h16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-9l-4.5 3.5V18H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm4 5v4h2.2c0 1-.6 1.7-1.6 2l.4 1c2-.5 3-2 3-4V8H8zm5 0v4h2.2c0 1-.6 1.7-1.6 2l.4 1c2-.5 3-2 3-4V8h-4z"/></svg>
-          <p class="t-15"><strong>{p.strong}</strong> <span>{p.rest}</span></p>
+          <img class="pain__icon" src={`/images/icons/pain/${p.icon}.svg`} alt="" width={p.w} height="56" loading="lazy" />
+          <p class="pain__text"><strong>{p.strong}</strong> <span>{p.rest}</span></p>
         </div>
       ))}
     </div>
@@ -32,20 +33,30 @@ const points = [
 <style>
   .pain { position: relative; padding: 80px 0 0; }
   .pain__head-wrap { position: relative; z-index: 1; }
-  .pain__head { padding: 60px var(--inner); text-align: center; }
-  .pain__head .w { color: #fff; }
-  .pain__head .g { color: var(--white-50); }
+  .pain__head { padding: 60px var(--inner) 0; }
+  /* headline: 960px block, first line indented (as in Figma) */
+  .pain__h { max-width: 960px; margin: 0 auto; text-indent: 141px; font-size: 48px; line-height: 52px; letter-spacing: -0.03em; font-weight: 400; }
+  .pain__h .w { color: #fff; }
+  .pain__h .g { color: rgba(255,255,255,.4); }
   .pain__grid-wrap { border-bottom: 1px solid var(--line-dark); position: relative; z-index: 1; }
-  .pain__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 32px; padding: 80px var(--inner); }
-  .pain__card { border-left: 1px solid var(--line-dark); padding: 16px 32px; display: flex; flex-direction: column; gap: 24px; }
-  .pain__card p { color: var(--white-50); }
-  .pain__card strong { color: #fff; font-weight: 500; }
-  .pain::after { content: ""; display: block; height: 80px; }
+  /* cards start on the page rails; each has a hairline on its left */
+  .pain__grid { display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 40px; padding: 140px 0 80px; }
+  .pain__card { border-left: 1px solid var(--line-dark); padding: 24px 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+  .pain__icon { height: 56px; width: auto; display: block; }
+  .pain__text { max-width: 363px; font-family: var(--font-text); font-size: 16px; line-height: 22px; letter-spacing: -0.02em; font-weight: 500; color: rgba(255,255,255,.4); }
+  .pain__text strong { color: #fff; font-weight: 500; }
+  .pain::after { content: ""; display: block; height: 120px; }
 
-  @media (max-width: 1199.98px) { .pain__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 1199.98px) {
+    .pain__grid { grid-template-columns: repeat(2, 1fr); padding: 96px 0 64px; }
+    .pain__h { font-size: 40px; line-height: 44px; text-indent: 0; max-width: 760px; }
+  }
   @media (max-width: 809.98px) {
-    .pain__grid { grid-template-columns: 1fr; padding: 40px var(--inner); gap: 24px; }
-    .pain__head { text-align: left; padding: 40px var(--inner); }
-    .pain__head br { display: none; }
+    .pain__head { padding: 40px var(--inner) 0; }
+    .pain__h { font-size: 32px; line-height: 36px; }
+    .pain__h br { display: none; }
+    .pain__grid { grid-template-columns: 1fr; padding: 48px 0 40px; row-gap: 16px; }
+    .pain__card { gap: 20px; padding: 16px var(--inner); }
+    .pain::after { height: 56px; }
   }
 </style>
