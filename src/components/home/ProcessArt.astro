@@ -147,7 +147,7 @@ const cursor = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 19.5
   .nav em, .cta { font-style: normal; margin-left: auto; font-size: 1.15em; color: #fff; background: #1b3df5; padding: .55em .9em; border-radius: .55em; box-shadow: inset 0 -.12em 0 rgba(0,0,0,.2); }
   .canvas { position: relative; height: 12.8em; border-radius: 1em; background: #f0f0f0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4em; }
   .cta { margin: 0; font-size: 1.3em; animation: ctaPress 8s ease-in-out infinite; }
-  @keyframes ctaPress { 0%, 62%, 74%, 100% { transform: none; } 66% { transform: scale(.94); } }
+  @keyframes ctaPress { 0%, 61%, 70%, 100% { transform: none; } 64% { transform: scale(.94); } }
   .sel { position: relative; display: grid; place-items: center; padding: .4em 1em; border: .12em dashed #3b5bff; background: rgba(59,91,255,.07); animation: selPulse 8s ease-in-out infinite; }
   .h { grid-area: 1 / 1; font-size: 2.15em; font-weight: 500; letter-spacing: -.045em; white-space: nowrap; transition: none; }
   .h--a { animation: swapA 8s ease-in-out infinite; }
@@ -158,7 +158,7 @@ const cursor = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 19.5
   .k { position: absolute; width: .7em; height: .7em; background: #fff; border: .12em solid #3b5bff; }
   .k1 { left: -.4em; top: -.4em; } .k2 { right: -.4em; top: -.4em; } .k3 { left: -.4em; bottom: -.4em; } .k4 { right: -.4em; bottom: -.4em; }
   .cur--des { left: 31.6em; top: 26.6em; animation: desMove 8s cubic-bezier(.65,0,.35,1) infinite; }
-  @keyframes desMove { 0%, 30% { transform: translate(0, 0); } 40%, 48% { transform: translate(-2.4em, -4.4em); } 44% { transform: translate(-2.4em, -4.4em) scale(.85); } 60%, 66% { transform: translate(-10em, -2.6em); } 64% { transform: translate(-10em, -2.6em) scale(.85); } 80%, 100% { transform: translate(0, 0); } }
+  @keyframes desMove { 0%, 30% { transform: translate(0, 0); } 40%, 48% { transform: translate(-2.4em, -4.4em); } 44% { transform: translate(-2.4em, -4.4em) scale(.85); } 60%, 66% { transform: translate(-10em, .3em); } 64% { transform: translate(-10em, .3em) scale(.85); } 80%, 100% { transform: translate(0, 0); } }
 
   /* ---------- 3 · launch ---------- */
   .check { position: absolute; left: 6.2em; top: 6.6em; width: 31.6em; padding: 1.6em 1.8em 3.4em; background: #fff; border-radius: 1.8em; box-shadow: 0 0 0 .7em rgba(255,255,255,.65), 0 0 0 .8em rgba(0,0,0,.04), 0 1.2em 2.4em -1.2em rgba(0,0,0,.18); }
