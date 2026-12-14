@@ -92,8 +92,8 @@ const {
       // Smooth, eased scrolling (Lenis). Skipped for people who prefer reduced motion.
       import Lenis from "lenis";
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        // syncTouch: phones and tablets get the same eased scrolling as desktop
-        const lenis = new Lenis({ duration: 1.1, syncTouch: true, syncTouchLerp: 0.08, touchInertiaExponent: 1.7, easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), anchors: { offset: -80 } });
+        // Locomotive-style smooth scroll (heavier glide via lerp); syncTouch gives phones and tablets the same feel
+        const lenis = new Lenis({ lerp: 0.07, wheelMultiplier: 0.9, smoothWheel: true, syncTouch: true, syncTouchLerp: 0.075, touchInertiaExponent: 1.7, anchors: { offset: -80, duration: 1.4 } });
         const raf = (time: number) => { lenis.raf(time); requestAnimationFrame(raf); };
         requestAnimationFrame(raf);
         (window as any).lenis = lenis;
