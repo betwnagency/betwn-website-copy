@@ -118,7 +118,7 @@ const FIGMA = `<svg class="tool__svg" viewBox="0 0 38 57" aria-hidden="true"><pa
   .svc__tab.is-active { color: var(--ink); }
   .svc__indicator { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--blue); transition: transform .6s var(--ease-spring), width .6s var(--ease-spring); }
 
-  .svc__stage { display: grid; }
+  .svc__stage { display: grid; grid-template-columns: minmax(0, 1fr); }
   .svc__stage-wrap { border-bottom: 1px solid var(--line); }
   .svc__tabs-wrap > .wrap:first-child { border-bottom: 1px solid var(--line); }
   .svc__panel { grid-area: 1 / 1; display: flex; gap: 48px; padding: 48px var(--inner);
@@ -164,6 +164,10 @@ const FIGMA = `<svg class="tool__svg" viewBox="0 0 38 57" aria-hidden="true"><pa
     .svc__panel { gap: 24px; padding: 32px var(--inner); }
     .svc__left { display: contents; }
     .svc__top { order: 1; }
+    /* phones: bigger service heading, tool icons scaled with it */
+    .svc__heading { font-size: 24px; line-height: 1.3em; gap: 10px 12px; }
+    .tool { gap: 8px; }
+    .tool img, .tool :global(.tool__svg) { width: 26px; height: 28px; }
     .svc__right { order: 2; width: 100%; flex: none; }
     .svc__bottom { order: 3; }
     .svc__panel .svc__top, .svc__panel .svc__bottom { opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .7s cubic-bezier(.22, 1, .36, 1); }

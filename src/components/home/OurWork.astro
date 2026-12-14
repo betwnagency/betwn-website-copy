@@ -40,7 +40,7 @@ import { figLogo } from "../../data/figLogos";
               <p class="t-15 muted">{c.summary}</p>
             </div>
             <div class="case__bottom">
-              <p class="mono-12 muted">Tech stack</p>
+              <p class="mono-12 muted">Tools used</p>
               <div class="stack">
                 {c.stack.map((s) => <img src={STACK[s].src} alt={STACK[s].alt} width={STACK[s].w} height={STACK[s].h} class:list={["stack__logo", `stack__logo--${s}`]} />)}
               </div>
@@ -127,7 +127,9 @@ import { figLogo } from "../../data/figLogos";
   :global(html.js [data-grid]) :is(.tile, .tile-cta) { opacity: 0; transform: scale(.96); }
   :global(html.js [data-grid].grid-in) :is(.tile, .tile-cta) { opacity: 1; transform: none; transition: opacity .7s var(--ease-spring) calc(.25s + var(--i) * .05s), transform .9s var(--ease-spring) calc(.25s + var(--i) * .05s), background-color .4s; }
 
-  .case-stage { display: grid; }
+  .case-stage { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .case, .case__left, .case__right, .case__top, .case__bottom { min-width: 0; }
+  .case h3, .case p { overflow-wrap: break-word; }
   .case { grid-area: 1 / 1; display: flex; align-items: center; gap: 48px; padding: 48px var(--inner);
     opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .5s ease, transform .8s var(--ease-spring), visibility 0s .5s; }
   .case.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .6s ease .1s, transform .9s var(--ease-spring) .1s, visibility 0s; }
@@ -162,6 +164,11 @@ import { figLogo } from "../../data/figLogos";
     .tiles > :nth-child(2n) { border-right: 0; }
     .tiles > :nth-child(n+11) { border-bottom: 0; }
     .tile:nth-child(n+9) { border-bottom: 0; }
-    .case { padding: 32px var(--inner); }
+    .case { padding: 32px var(--inner); gap: 24px; }
+    /* phones: heading + description, then the image, then tools used and buttons */
+    .case__left { display: contents; }
+    .case__top { order: 1; }
+    .case__right { order: 2; width: 100%; flex: none; }
+    .case__bottom { order: 3; }
   }
 </style>

@@ -80,8 +80,11 @@ const founders = [
     .about__track { height: auto; }
     .about__sticky { position: static; height: auto; padding: 40px 0 56px; }
     .about__in { flex-direction: column; flex-wrap: wrap; gap: 12px; }
-    .about__text { margin-bottom: 20px; }
     .about__w { color: var(--blue) !important; }
     .founder { position: static; opacity: 1 !important; transform: none !important; width: 100%; max-width: 320px; }
+    /* phones: Piyush's card, then the statement, then Swaraj's card; text kept inside the page margins */
+    .about__in { padding: 0 var(--inner); box-sizing: border-box; width: 100%; min-width: 0; }
+    .about__text { width: 100%; max-width: 100%; min-width: 0; margin: 12px 0; overflow-wrap: break-word; }
+    .f1 { order: -1; }
   }
 </style>
