@@ -61,10 +61,10 @@
   --inner: 32px;
 
   /* fonts */
-  --font-display: "Inter Display", "Inter Variable", system-ui, sans-serif;
+  --font-display: "Neue Montreal", "Inter Display", system-ui, sans-serif;
   --font-heading: "Neue Montreal", "Inter Display", system-ui, sans-serif;
   /* body copy (paragraphs, descriptions, quotes) uses Inter at its text optical size */
-  --font-text: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-text: "Neue Montreal", "Inter Display", system-ui, sans-serif;
   /* big stat numbers; falls back to Inter Display until Neue Montreal files are added */
   --font-stat: "Neue Montreal", "Inter Display", system-ui, sans-serif;
   --font-mono: "Fragment Mono", ui-monospace, monospace;
@@ -109,11 +109,11 @@ h1, h2, h3, h4, h5, h6, .t-h1, .t-h2, .t-h6 { font-family: var(--font-heading); 
 .t-stat { font-family: var(--font-stat); font-size: 56px; line-height: 1em; letter-spacing: -0.02em; font-weight: 400; }
 .t-price { font-size: 40px; line-height: 1.1em; letter-spacing: -0.04em; font-weight: 500; }
 .t-h6 { font-size: 18px; line-height: 1.35em; letter-spacing: -0.015em; font-weight: 400; }
-.t-22 { font-size: 22px; line-height: 1.3em; letter-spacing: -0.02em; font-weight: 500; }
-.t-16 { font-size: 16px; line-height: 1.3em; letter-spacing: -0.02em; font-weight: 500; }
-.t-15 { font-size: 15px; line-height: 1.4em; letter-spacing: -0.02em; font-weight: 500; }
-.t-14 { font-size: 14px; line-height: 1.4em; font-weight: 500; }
-.t-12 { font-size: 12px; line-height: 1.4em; font-weight: 500; }
+.t-22 { font-size: 22px; line-height: 1.3em; letter-spacing: 0; font-weight: 500; }
+.t-16 { font-size: 16px; line-height: 1.3em; letter-spacing: 0; font-weight: 500; }
+.t-15 { font-size: 15px; line-height: 1.4em; letter-spacing: 0; font-weight: 500; }
+.t-14 { font-size: 14px; line-height: 1.4em; letter-spacing: 0; font-weight: 500; }
+.t-12 { font-size: 12px; line-height: 1.4em; letter-spacing: 0; font-weight: 500; }
 .mono-14 { font-family: var(--font-mono); font-size: 14px; line-height: 1.2em; letter-spacing: -0.02em; text-transform: uppercase; }
 .mono-12 { font-family: var(--font-mono); font-size: 12px; line-height: 1.6em; letter-spacing: -0.02em; text-transform: uppercase; }
 .mono-10 { font-family: var(--font-mono); font-size: 10px; line-height: 1.6em; letter-spacing: -0.02em; text-transform: uppercase; }
@@ -227,7 +227,7 @@ html.js .grid-in .blur-in, html.js .blur-in.in { opacity: 1; filter: none; trans
 }
 
 
-/* ---------- body copy: Inter (text), as in the Figma ---------- */
+/* ---------- body copy: Neue Montreal, letter-spacing 0 ---------- */
 p.muted:not([class*="mono"]), .hero__lede, .hv__lede, .lead, .sv-lede, .s-lede, .w-lede, .pr-lede, .p-lede, .c-lede,
 .tcard__quote, .story__text, .card__body, .card__text, .plan__desc, .s-model__d, .cs-summary, .cta__p, .f-tagline,
 .ltip__desc, .faq__a-in, .mcard__body, .feat__body, .quote blockquote, .p-form__sub, .tl__note {

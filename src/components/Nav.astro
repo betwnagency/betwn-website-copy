@@ -387,12 +387,12 @@ const links = [
   .nav.is-open .nav__bar { position: sticky; top: 0; z-index: 2; background-color: var(--dark); }
   :global(html.menu-open), :global(html.menu-open body) { overflow: hidden; }
   :global(html.menu-open .ask) { opacity: 0; pointer-events: none; }
-  .nav__mobile a:not(.btn) { padding: 12px 0; font-size: 20px; letter-spacing: -0.02em; border-bottom: 1px solid var(--white-10); }
+  .nav__mobile a:not(.btn) { padding: 12px 0; font-size: 20px; letter-spacing: 0; border-bottom: 1px solid var(--white-10); }
   .nav__mobile :global(.btn) { margin-top: 16px; align-self: flex-start; }
 
   /* mobile menu: expandable Work / Services */
   .mm { border-bottom: 1px solid var(--white-10); }
-  .mm__head { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 12px 0; font-size: 20px; letter-spacing: -0.02em; color: #fff; text-align: left; }
+  .mm__head { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 12px 0; font-size: 20px; letter-spacing: 0; color: #fff; text-align: left; }
   .mm__glyph { display: inline-grid; font-size: 20px; color: var(--white-50); transition: transform .5s cubic-bezier(.22, 1, .36, 1), color .3s; }
   .mm.is-open .mm__glyph { transform: rotate(90deg); color: #fff; }
   .mm__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.22, 1, .36, 1); }
@@ -401,7 +401,7 @@ const links = [
   .mm.is-open .mm__in { padding-bottom: 16px; }
   .mm__label { color: var(--white-50); margin: 14px 0 6px; }
   .mm__label:first-child { margin-top: 4px; }
-  .nav__mobile a.mm__item { display: flex; align-items: center; gap: 12px; padding: 7px 0; border: 0; font-size: 16px; letter-spacing: -0.01em; color: rgba(255,255,255,.85); }
+  .nav__mobile a.mm__item { display: flex; align-items: center; gap: 12px; padding: 7px 0; border: 0; font-size: 16px; letter-spacing: 0; color: rgba(255,255,255,.85); }
   .mm__icon { width: 32px; height: 32px; flex: none; border-radius: 6px; display: grid; place-items: center; background: var(--white-10); color: #fff; }
   .mm__icon :global(svg) { width: 16px; height: 16px; stroke-width: 1.6; }
   .mm__feat { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

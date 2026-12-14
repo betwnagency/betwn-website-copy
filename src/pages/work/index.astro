@@ -180,7 +180,7 @@ const count = (t: string) => caseStudies.filter((c) => c.tags.includes(t as any)
   .search input::placeholder { color: var(--ink-50); }
   .search input::-webkit-search-cancel-button { display: none; }
   .kbd { display: inline-flex; gap: 3px; }
-  .kbd kbd, .pal kbd { font: 500 11px/1 var(--font-display); letter-spacing: .04em; border: 1px solid var(--ink-15); border-radius: 4px; padding: 3px 5px; color: var(--ink-50); background: var(--paper); }
+  .kbd kbd, .pal kbd { font: 500 11px/1 var(--font-display); letter-spacing: 0; border: 1px solid var(--ink-15); border-radius: 4px; padding: 3px 5px; color: var(--ink-50); background: var(--paper); }
   .kbd:hover kbd { color: var(--ink); border-color: var(--ink-50); }
   .w-side__label { color: var(--ink-50); padding: 24px 16px 12px; }
   .filters { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
@@ -213,7 +213,7 @@ const count = (t: string) => caseStudies.filter((c) => c.tags.includes(t as any)
   .pal__list li[hidden] { display: none; }
   .pal__list li.is-sel { background: var(--ink-05); }
   .pal__client { color: var(--ink); }
-  .pal__title { color: var(--ink-50); font-size: 13px; font-weight: 400; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pal__title { color: var(--ink-50); font-size: 13px; font-weight: 400; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pal__logo { width: 28px; height: 28px; border-radius: 6px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--ink-06); display: grid; place-items: center; font-size: 13px; font-weight: 600; color: var(--ink-50); }
   .pal__list li.is-sel .pal__logo { background: var(--paper); }
   .pal__chip { padding: 4px 8px; border-radius: 6px; background: var(--surface); color: var(--ink-60); white-space: nowrap; }
