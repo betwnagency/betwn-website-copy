@@ -2,11 +2,22 @@
 /** Case study card used in "More to read" and on the /work index. */
 import Button from "../Button.astro";
 import { TAGS, type CaseStudy } from "../../data/caseStudies";
+import { figLogo } from "../../data/figLogos";
 interface Props { c: CaseStudy; delay?: number; class?: string }
 const { c, delay = 0, class: cls } = Astro.props;
+const f = figLogo(c.slug);
+const SCALE = 1.5; // white logo size on the cover, relative to its Figma size
 ---
 <a class:list={["mcard", cls]} href={`/work/${c.slug}`} style={`--i:${delay}`} data-tags={c.tags.join(" ")} data-search={`${c.client} ${c.industry} ${c.title} ${c.tags.map((t) => TAGS[t].label).join(" ")}`.toLowerCase()}>
-  <div class="mcard__img"><img src={c.image} alt="" loading="lazy" /></div>
+  <div class="mcard__img">
+    <img class="mcard__bg" src={`/images/case-bg/${c.slug}.webp`} alt="" loading="lazy" width="1600" height="1000" />
+    <span class="mcard__logo">
+      {f
+        ? <img src={`/images/logos/fig-white/${f.slug}.svg`} alt={c.client} width={f.w * SCALE} height={f.h * SCALE} loading="lazy" />
+        : <>{c.logo && <img class="is-mono" src={c.logo} alt="" style={`height:${(c.logoH ?? 22) * SCALE}px`} loading="lazy" />}<span class="mcard__word">{c.client}</span></>}
+    </span>
+    <span class="t-12 mcard__industry">{c.industry}</span>
+  </div>
   <div class="mcard__body">
     <div class="mcard__top">
       <span class="mono-12 mcard__meta">{c.client} · {c.industry}</span>
@@ -21,9 +32,15 @@ const { c, delay = 0, class: cls } = Astro.props;
 <style>
   .mcard { position: relative; display: flex; flex-direction: column; gap: 24px; padding: 32px var(--inner) 40px; transition: background-color .4s; }
   .mcard:hover { background: var(--ink-02); }
-  .mcard__img { aspect-ratio: 1.6; border-radius: 6px; background: var(--surface); display: grid; place-items: center; overflow: hidden; }
-  .mcard__img img { width: 82%; height: 82%; object-fit: contain; transition: transform 1s var(--ease-spring); }
-  .mcard:hover .mcard__img img { transform: scale(1.03); }
+  /* cover: generated silky background, client logo in white, industry tag top-right */
+  .mcard__img { position: relative; aspect-ratio: 1.6; border-radius: 6px; background: #111; display: grid; place-items: center; overflow: hidden; isolation: isolate; }
+  .mcard__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transform: scale(1.02); transition: transform 1.2s var(--ease-spring); }
+  .mcard:hover .mcard__bg { transform: scale(1.07); }
+  .mcard__logo { display: inline-flex; align-items: center; gap: 10px; color: #fff; filter: drop-shadow(0 2px 12px rgba(0, 0, 0, .25)); }
+  .mcard__logo img { display: block; height: auto; max-width: 62vw; }
+  .mcard__logo img.is-mono { filter: brightness(0) invert(1); width: auto; max-width: none; }
+  .mcard__word { font-family: var(--font-heading); font-size: 30px; letter-spacing: -0.02em; line-height: 1; }
+  .mcard__industry { position: absolute; top: 12px; right: 12px; padding: 4px 8px; border-radius: 4px; color: #fff; background: rgba(10, 10, 12, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   .mcard__body { flex: 1; display: flex; flex-direction: column; gap: 12px; }
   .mcard__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .mcard__meta { color: var(--ink-50); }
