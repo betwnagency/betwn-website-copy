@@ -3,7 +3,7 @@
 export type FigLogo = { slug: string; name: string; w: number; h: number; y: number };
 const L = (slug: string, name: string, w: number, h = 24, y = 0): FigLogo => ({ slug, name, w, h, y });
 export const figLogos: FigLogo[] = [
-  L("socialscale", "Socialscale", 126.22),
+  L("socialscale", "Socialscale", 135.24, 20),
   L("lapy", "Lapy", 78.36),
   L("sifthub", "SiftHub", 93.71),
   L("economize", "Economize", 99.91, 24.94),

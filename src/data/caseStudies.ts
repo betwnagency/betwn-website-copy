@@ -57,7 +57,7 @@ export const caseStudies: CaseStudy[] = [
     image: A, gallery: [A, B, B, A, A, B, B, A],
   },
   {
-    slug: "socialscale", client: "Socialscale", logo: "/images/logos/socialscale.webp", logoH: 16, industry: "Creator commerce", year: "2026",
+    slug: "socialscale", client: "Socialscale", logo: "/images/logos/socialscale.svg", logoH: 18, industry: "Creator commerce", year: "2026",
     tags: ["product", "system"], stack: ["figma"],
     title: "Redesigning onboarding for a social commerce platform",
     summary: "We rebuilt the first-run experience so brands and creators reach their first campaign faster, with fewer drop-offs along the way.",
