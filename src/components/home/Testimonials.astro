@@ -79,6 +79,21 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
       cards.forEach((c) => c.classList.add("is-out"));
       setTimeout(() => { cards.forEach((c, i) => { fill(c, batch[i]); c.classList.remove("is-out"); }); }, 550);
     };
+    // no layout shift: load every logo up front, and size the cards to the tallest testimonial at this width
+    list.forEach((t) => { if (t.logo) new Image().src = t.logo; });
+    const lock = () => {
+      const probe = cards[0].cloneNode(true) as HTMLElement;
+      probe.removeAttribute("data-slot");
+      Object.assign(probe.style, { position: "absolute", visibility: "hidden", pointerEvents: "none", left: "0", top: "0", minHeight: "0", width: `${cards[0].getBoundingClientRect().width}px` });
+      grid.appendChild(probe);
+      let max = 0;
+      for (const t of list) { fill(probe, t); max = Math.max(max, probe.getBoundingClientRect().height); }
+      probe.remove();
+      cards.forEach((c) => (c.style.minHeight = `${Math.ceil(max)}px`));
+    };
+    lock();
+    document.fonts?.ready.then(lock);
+    let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = window.setTimeout(lock, 150); });
     const start = () => { clearInterval(timer); timer = window.setInterval(step, 3800); };
     new IntersectionObserver(([e]) => (e.isIntersecting ? start() : clearInterval(timer))).observe(grid);
   }
@@ -95,7 +110,7 @@ const QuoteIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="
     transition: opacity .55s cubic-bezier(.4, 0, .2, 1), filter .55s cubic-bezier(.4, 0, .2, 1), transform .55s cubic-bezier(.4, 0, .2, 1); }
   .tcard.is-out .tcard__fade { opacity: 0; filter: blur(12px); transform: translateY(-4px); }
   .tcard__fade :global(.kearney) { font-size: 17px; letter-spacing: 0.28em; color: #fff; line-height: 19px; }
-  .tcard__brand { display: inline-flex; align-items: center; gap: 8px; min-height: 22px; }
+  .tcard__brand { display: inline-flex; align-items: center; gap: 8px; height: 28px; }
   /* white logos from the Figma logo frame, shown at their exact Figma size */
   .tcard__brand :global(.tcard__logo) { height: auto; width: auto; max-width: 100%; filter: none; }
   .tcard__brand :global(.tcard__logo.is-icon) { filter: none; border-radius: 4px; }
