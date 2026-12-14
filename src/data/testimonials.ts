@@ -16,7 +16,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote: "We never felt like it was an inconvenience to request adjustments or make slight pivots in direction. They respond quickly and execute to a high standard to ensure we're completely satisfied with the final delivery.",
-    name: "Executive", role: "The Market Lens", company: "The Market Lens",
+    name: "Executive", role: "The Market Lens", company: "The Market Lens", logo: "/images/logos/fig-white/marketlens.svg",
   },
   {
     quote: "What impressed me most was the outstanding balance of price and performance, paired with the high quality of the delivered work. The results exceeded expectations while remaining cost-efficient.",
@@ -53,7 +53,7 @@ export const featured: Featured[] = [
   },
   {
     quote: "We never felt like it was an inconvenience to request adjustments or make slight pivots in direction. They respond quickly and execute to a high standard to ensure we're completely satisfied with the final delivery. We now have a fully functional website platform with authentication, onboarding flow, intuitive design, CMS system, and simple navigation.",
-    name: "Executive", role: "The Market Lens", company: "The Market Lens",
+    name: "Executive", role: "The Market Lens", company: "The Market Lens", logo: "/images/logos/fig-white/marketlens.svg",
     project: "A members' platform for a trading education company: wireframes, Figma design and a Framer build with sign-in, onboarding and a CMS.", approved: true,
   },
 ];

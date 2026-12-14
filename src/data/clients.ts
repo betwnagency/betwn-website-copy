@@ -22,6 +22,7 @@ export const clients: Record<string, Client> = {
   "Cerno": { industry: "Data & analytics", caseSlug: "cerno" },
   "Promptbar": { industry: "AI", caseSlug: "promptbar" },
   "Molto": { industry: "Consumer", caseSlug: "molto" },
+  "SiftHub": {}, "The Market Lens": {},
   "Two Spoon": {}, "Prismport": {}, "Tessa": {}, "Sourcify": {}, "TitleCat": {}, "Infinify": {}, "Yunilabs": {},
   "Likedby": {}, "Steadwing": { industry: "DevOps", desc: "An autonomous on-call engineer that traces production incidents to their root cause and proposes the fix." }, "Magicfeed": {}, "Demand Experts": {}, "Economize": { industry: "Cloud cost", desc: "An AI FinOps platform that puts cloud, data and AI spend in one view for engineering and finance teams.", raised: "a seed round", investors: ["Titan Capital"] }, "Iverson": {}, "Lens": {}, "Faktu": {},
 };

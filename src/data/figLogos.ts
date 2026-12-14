@@ -5,6 +5,7 @@ const L = (slug: string, name: string, w: number, h = 24, y = 0): FigLogo => ({ 
 export const figLogos: FigLogo[] = [
   L("socialscale", "Socialscale", 126.22),
   L("lapy", "Lapy", 78.36),
+  L("sifthub", "SiftHub", 93.71),
   L("economize", "Economize", 99.91, 24.94),
   L("closeai", "CloseAI", 88.12, 24.62, -0.62),
   L("river", "River", 80.63),
@@ -26,5 +27,6 @@ export const figLogos: FigLogo[] = [
   L("infinify", "Infinify", 93.5),
   L("prismport", "Prismport", 115),
   L("sourcify", "Sourcify", 101, 24.32),
+  L("marketlens", "The Market Lens", 49.42),
 ];
 export const figLogo = (slug: string) => figLogos.find((l) => l.slug === slug);
