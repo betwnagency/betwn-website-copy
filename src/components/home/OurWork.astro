@@ -1,6 +1,7 @@
 ---
 import SectionHead from "../SectionHead.astro";
 import Button from "../Button.astro";
+import CaseCover from "../work/CaseCover.astro";
 import { caseStudies, TAGS, STACK } from "../../data/caseStudies";
 import { figLogo } from "../../data/figLogos";
 
@@ -51,7 +52,7 @@ import { figLogo } from "../../data/figLogos";
             </div>
           </div>
           <div class="case__right">
-            <img src={c.image} alt={c.title} loading="lazy" />
+            <CaseCover c={c} scale={1.8} />
           </div>
         </article>
       ))}
@@ -143,10 +144,7 @@ import { figLogo } from "../../data/figLogos";
   .stack__logo { width: auto; height: 20px; object-fit: contain; }
   .stack__logo--webflow { height: 15px; }
   .case__btns { display: flex; gap: 12px; flex-wrap: wrap; }
-  .case__right { flex: 1; aspect-ratio: 1.15556; background: var(--surface); border-radius: 6px; display: grid; place-items: center; overflow: hidden; }
-  .case__right img { width: 88%; height: 88%; object-fit: contain; transform: scale(1.04); transition: transform 1.2s var(--ease-spring); }
-  .case.is-active .case__right img { transform: none; }
-  .case__right:hover img { transform: scale(1.02); }
+  .case__right { position: relative; flex: 1; aspect-ratio: 1.15556; border-radius: 6px; overflow: hidden; }
 
   @media (max-width: 1199.98px) and (min-width: 810px) {
     .tiles { grid-template-columns: repeat(4, 1fr); }

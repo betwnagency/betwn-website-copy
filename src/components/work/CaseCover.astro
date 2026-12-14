@@ -1,0 +1,26 @@
+---
+/** Case study cover: generated silky background with the client's logo in white. Fills its parent. */
+import type { CaseStudy } from "../../data/caseStudies";
+import { figLogo } from "../../data/figLogos";
+interface Props { c: CaseStudy; scale?: number }
+const { c, scale = 1.5 } = Astro.props;
+const f = figLogo(c.slug);
+---
+<span class="cover">
+  <img class="cover__bg" src={`/images/case-bg/${c.slug}.webp`} alt="" loading="lazy" width="1600" height="1000" />
+  <span class="cover__logo">
+    {f
+      ? <img src={`/images/logos/fig-white/${f.slug}.svg`} alt={c.client} width={f.w * scale} height={f.h * scale} loading="lazy" />
+      : <>{c.logo && <img class="is-mono" src={c.logo} alt="" style={`height:${(c.logoH ?? 22) * scale}px`} loading="lazy" />}<span class="cover__word">{c.client}</span></>}
+  </span>
+</span>
+
+<style>
+  .cover { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; isolation: isolate; background: #222; }
+  .cover__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transform: scale(1.02); transition: transform 1.2s var(--ease-spring); }
+  .cover__logo { display: inline-flex; align-items: center; gap: 10px; color: #fff; filter: drop-shadow(0 2px 12px rgba(0, 0, 0, .25)); }
+  .cover__logo img { display: block; height: auto; max-width: 62vw; }
+  .cover__logo img.is-mono { filter: brightness(0) invert(1); width: auto; max-width: none; }
+  .cover__word { font-family: var(--font-heading); font-size: 30px; letter-spacing: -0.02em; line-height: 1; }
+  :global(a:hover) .cover__bg, :global(.case__right:hover) .cover__bg { transform: scale(1.07); }
+</style>
