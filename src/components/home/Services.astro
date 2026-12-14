@@ -42,7 +42,15 @@ const FIGMA = `<svg class="tool__svg" viewBox="0 0 38 57" aria-hidden="true"><pa
                 </div>
               </div>
             </div>
-            <div class="svc__right"><img src={s.image} alt="" loading="lazy" /></div>
+            {s.tab === "Web design" ? (
+              <div class="svc__right svc__deck" data-deck aria-label="Websites we designed">
+                {Array.from({ length: 13 }, (_, k) => (
+                  <img class={k === 0 ? "is-top" : ""} src={`/images/webanim/${String(k + 1).padStart(2, "0")}.webp`} alt="" width="1200" height="880" loading={k < 2 ? "eager" : "lazy"} decoding="async" />
+                ))}
+              </div>
+            ) : (
+              <div class="svc__right"><img src={s.image} alt="" loading="lazy" /></div>
+            )}
           </div>
         ))}
       </div>
@@ -51,6 +59,26 @@ const FIGMA = `<svg class="tool__svg" viewBox="0 0 38 57" aria-hidden="true"><pa
 </section>
 
 <script>
+  // Web design panel: website frames stack one on top of the next and loop seamlessly (same motion as the Jitter file)
+  {
+    const deck = document.querySelector<HTMLElement>("[data-deck]");
+    if (deck && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const cards = [...deck.querySelectorAll<HTMLImageElement>("img")];
+      let i = 0, timer = 0, visible = false;
+      const step = () => {
+        const prev = cards[i]; i = (i + 1) % cards.length; const next = cards[i];
+        cards.forEach((c) => c.classList.remove("is-under"));
+        prev.classList.remove("is-top"); prev.classList.add("is-under");
+        next.classList.remove("is-under"); void next.offsetWidth; next.classList.add("is-top");
+        const ahead = cards[(i + 1) % cards.length]; if (ahead.loading === "lazy") ahead.loading = "eager";
+      };
+      const panel = deck.closest<HTMLElement>(".svc__panel");
+      const run = () => { clearInterval(timer); if (visible && panel?.classList.contains("is-active")) timer = window.setInterval(step, 2400); };
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(deck);
+      if (panel) new MutationObserver(run).observe(panel, { attributes: true, attributeFilter: ["class"] });
+    }
+  }
+
   document.querySelectorAll<HTMLElement>("[data-tabs]").forEach((root) => {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-tab]")];
     const panels = [...root.querySelectorAll<HTMLElement>("[data-panel]")];
@@ -115,12 +143,18 @@ const FIGMA = `<svg class="tool__svg" viewBox="0 0 38 57" aria-hidden="true"><pa
   .svc__btns { display: flex; gap: 8px; flex-wrap: wrap; }
   .svc__right { flex: 1; aspect-ratio: 1.15556; background: var(--surface); border-radius: 6px; display: grid; place-items: center; overflow: hidden; }
   .svc__right img { width: 86%; height: 86%; object-fit: contain; }
+  /* web design deck: each frame rises over the last one, which eases back and fades */
+  .svc__deck { position: relative; display: block; }
+  .svc__deck img { position: absolute; inset: 0; margin: auto; width: 86%; height: auto; aspect-ratio: 15 / 11; max-height: 86%;
+    opacity: 0; transform: translateY(14%) scale(1.04); transition: none; filter: drop-shadow(0 18px 40px rgba(0,0,0,.08)); }
+  .svc__deck img.is-top { opacity: 1; transform: none; z-index: 2; transition: opacity .55s ease, transform .9s cubic-bezier(.22, 1, .36, 1); }
+  .svc__deck img.is-under { opacity: 0; transform: scale(.9); z-index: 1; transition: opacity .7s ease .1s, transform .9s cubic-bezier(.22, 1, .36, 1); }
 
   /* tab switch: the copy settles in as one block, the image eases in a beat later */
   .svc__left { opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .7s cubic-bezier(.22, 1, .36, 1); }
   .svc__panel.is-active .svc__left { opacity: 1; transform: none; transition-delay: .08s; }
-  .svc__right img { opacity: 0; transform: scale(1.03); transition: opacity .6s ease, transform 1.2s cubic-bezier(.22, 1, .36, 1); }
-  .svc__panel.is-active .svc__right img { opacity: 1; transform: none; transition-delay: .15s; }
+  .svc__right:not(.svc__deck) img { opacity: 0; transform: scale(1.03); transition: opacity .6s ease, transform 1.2s cubic-bezier(.22, 1, .36, 1); }
+  .svc__panel.is-active .svc__right:not(.svc__deck) img { opacity: 1; transform: none; transition-delay: .15s; }
 
   @media (max-width: 1199.98px) {
     .svc__panel { flex-direction: column; }
