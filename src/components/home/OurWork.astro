@@ -144,7 +144,7 @@ import { figLogo } from "../../data/figLogos";
   .stack__logo { width: auto; height: 20px; object-fit: contain; }
   .stack__logo--webflow { height: 15px; }
   .case__btns { display: flex; gap: 12px; flex-wrap: wrap; }
-  .case__right { position: relative; flex: 1; aspect-ratio: 1.15556; border-radius: 6px; overflow: hidden; }
+  .case__right { position: relative; flex: 1; height: 440px; align-self: center; border-radius: 6px; overflow: hidden; }
 
   @media (max-width: 1199.98px) and (min-width: 810px) {
     .tiles { grid-template-columns: repeat(4, 1fr); }
@@ -155,6 +155,7 @@ import { figLogo } from "../../data/figLogos";
   @media (max-width: 1199.98px) {
     .case { flex-direction: column; align-items: stretch; }
     .case__left { gap: 40px; }
+    .case__right { align-self: stretch; flex: none; width: 100%; }
   }
   @media (max-width: 809.98px) {
     .tiles { grid-template-columns: repeat(2, 1fr); }
