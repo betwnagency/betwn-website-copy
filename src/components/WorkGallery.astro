@@ -1,6 +1,6 @@
 ---
-// Pre-footer wall of work shots (Figma 742:1270). Images are 2x exports of each 668×600 tile.
-const shots = Array.from({ length: 20 }, (_, i) => `/images/gallery/work-${String(i + 1).padStart(2, "0")}.webp`);
+// Pre-footer wall of work shots (Figma 742:1270). 2x exports of each 668×600 tile, in the order supplied.
+const shots = Array.from({ length: 38 }, (_, i) => `/images/gallery/work-${String(i + 1).padStart(2, "0")}.webp`);
 ---
 <section class="wg" aria-label="More of our work">
   <div class="wg__grid">
@@ -19,8 +19,10 @@ const shots = Array.from({ length: 20 }, (_, i) => `/images/gallery/work-${Strin
   .wg__band { max-width: 1344px; margin: 48px auto 0; height: 40px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
     background: repeating-linear-gradient(90deg, transparent 0 9px, var(--ink-06) 9px 10px); }
   .wg__grid { max-width: 1344px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .wg__tile { margin: 0; aspect-ratio: 668 / 600; overflow: hidden; }
-  .wg__tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* tile = flat light-gray card; on hover the mockup inside eases up in size, the card itself stays put */
+  .wg__tile { margin: 0; aspect-ratio: 668 / 600; overflow: hidden; border-radius: 6px; background: #f8f8f8; isolation: isolate; }
+  .wg__tile img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1); transition: transform .7s cubic-bezier(.22, 1, .36, 1); will-change: transform; }
+  .wg__tile:hover img { transform: scale(1.045); }
   @media (max-width: 809.98px) {
     .wg { padding: 80px 16px 16px; }
     .wg__band { margin-top: 16px; }
