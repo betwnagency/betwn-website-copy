@@ -39,6 +39,8 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
     <div class="rails"><span></span></div>
     <div class="wrap">
       <div class="inner s-hero__in">
+      <div class:list={["s-hero__grid", { "has-film": film }]}>
+        <div class="s-hero__main">
         <div class="eyebrow mount" style="--d:.1s;--y:10px">
           <span class="avail"><i class="pulse"></i><span class="t-14">Available for Q3</span></span>
           <span class="slash">/</span>
@@ -49,7 +51,7 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
           <span class="mono-14 eyebrow-mono">{s.name}</span>
         </div>
         <h1 class="t-h1 s-title words" aria-label={s.title}>{s.title.split(" ").map((w, i) => <span class="w" style={`--i:${i}`} aria-hidden="true">{w} </span>)}</h1>
-        <div class:list={["s-hero__body", { "has-film": film }]}>
+        <div class="s-hero__body">
           <div class="s-hero__left">
             <p class="t-15 s-lede mount" style="--d:.45s">{s.lede}</p>
             <div class="s-meta mount" style="--d:.55s">
@@ -67,12 +69,14 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
               <Button href="#how" variant="glass">See how it works</Button>
             </div>
           </div>
-          {film && (
-            <div class="s-film mount" style="--d:.5s">
-              <video data-sfilm src={`/videos/${film.file}.mp4`} poster={`/videos/${film.file}-poster.webp`} muted loop playsinline preload="metadata" width="1800" height="1320" aria-label={film.label}></video>
-            </div>
-          )}
         </div>
+        </div>
+        {film && (
+          <div class="s-film mount" style="--d:.5s">
+              <video data-sfilm src={`/videos/${film.file}.mp4`} poster={`/videos/${film.file}-poster.webp`} muted loop playsinline preload="metadata" width="1800" height="1320" aria-label={film.label}></video>
+          </div>
+        )}
+      </div>
       </div>
     </div>
   </section>
@@ -247,12 +251,13 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
   .eyebrow-mono { color: var(--white-50); }
   a.eyebrow-mono:hover { color: #fff; }
   .s-title { color: #fff; max-width: 980px; text-wrap: balance; }
-  /* hero body: subtext, then price/tools, then buttons on the left; showcase video on the right (Website + Product design) */
-  .s-hero__body { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; margin-top: 24px; }
+  /* hero: left column = breadcrumb, title, subtext, price/tools, buttons; right column = showcase video only (Website + Product design) */
+  .s-hero__grid { display: block; }
+  .s-hero__grid.has-film { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 64px; align-items: center; }
+  .s-hero__body { margin-top: 24px; }
   .s-hero__left { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; max-width: 560px; }
   .s-hero__left .s-ctas { margin-top: 0; }
-  .s-hero__body.has-film { align-items: center; }
-  .s-film { flex: 0 1 600px; aspect-ratio: 15 / 11; border-radius: 0.944% / 1.288%; overflow: hidden; }
+  .s-film { width: 100%; aspect-ratio: 15 / 11; border-radius: 0.944% / 1.288%; overflow: hidden; }
   .s-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
   .s-lede { color: var(--white-60); max-width: 560px; }
   .s-meta { display: flex; border: 1px solid var(--line-dark); }
@@ -349,8 +354,7 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
 
   @media (max-width: 1199.98px) {
     .s-hero { padding-top: 150px; }
-    .s-hero__body, .s-hero__body.has-film { flex-direction: column; align-items: flex-start; }
-    .s-film { flex: none; width: 100%; }
+    .s-hero__grid.has-film { grid-template-columns: 1fr; gap: 48px; }
     .s-grid3, .s-others { grid-template-columns: 1fr 1fr; }
     .s-cell:nth-child(n), .s-check:nth-child(n), .s-other:nth-child(n) { border-right: 1px dashed var(--ink-06); border-bottom: 1px dashed var(--ink-06); }
     .s-cell:nth-child(2n), .s-check:nth-child(2n), .s-other:nth-child(2n) { border-right: 0; }
