@@ -70,7 +70,7 @@ const links = [
       </a>
       <a class="nav__cta" href="https://cal.com/betwn-studios/15min" data-cal="betwn-studios/15min">
         <img src="/images/google-meet.png" alt="" width="20" height="20" />
-        <span>Let's chat?</span>
+        <span class="nav__cta-label"><span>Let's chat?</span><span aria-hidden="true">Let's chat?</span></span>
       </a>
       <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span>
@@ -374,6 +374,10 @@ const links = [
     background: var(--white); color: var(--ink);
     font-size: 14px; font-weight: 500;
   }
+  /* same text roll as the site buttons: two stacked copies, the label slides up on hover */
+  .nav__cta-label { position: relative; display: inline-block; overflow: hidden; height: 1.4em; line-height: 1.4em; }
+  .nav__cta-label > span { display: block; transition: transform .6s var(--ease-spring); }
+  .nav__cta:hover .nav__cta-label > span { transform: translateY(-100%); }
   .nav__burger { display: none; width: 40px; height: 40px; border-radius: 6px; background: var(--white-10); position: relative; }
   .nav__burger span { position: absolute; left: 12px; right: 12px; height: 1.5px; background: #fff; transition: transform .3s; }
   .nav__burger span:first-child { top: 16px; }
