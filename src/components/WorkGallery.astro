@@ -1,8 +1,10 @@
 ---
 // Pre-footer wall of work shots (Figma 742:1270). 2x exports of each 668×600 tile, in the order supplied.
+// standalone: used as a page section (Gallery page) instead of tucked under the homepage FAQ
+const { standalone = false } = Astro.props as { standalone?: boolean };
 const shots = Array.from({ length: 38 }, (_, i) => `/images/gallery/work-${String(i + 1).padStart(2, "0")}.webp`);
 ---
-<section class="wg" aria-label="More of our work">
+<section class:list={["wg", { "wg--page": standalone }]} aria-label="More of our work">
   <div class="wg__grid">
     {shots.map((src, i) => (
       <figure class="wg__tile reveal" style={`--d:${(i % 2) * 0.08}s`}>
@@ -16,6 +18,7 @@ const shots = Array.from({ length: 38 }, (_, i) => `/images/gallery/work-${Strin
 <style>
   /* sits over the FAQ's bottom padding so the FAQ's side rails don't run into the gallery */
   .wg { position: relative; z-index: 1; background: var(--paper); margin-top: -80px; padding: 80px 48px 48px; }
+  .wg--page { margin-top: 0; padding-top: 48px; }
   .wg__band { max-width: 1344px; margin: 48px auto 0; height: 40px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
     background: repeating-linear-gradient(90deg, transparent 0 9px, var(--ink-06) 9px 10px); }
   .wg__grid { max-width: 1344px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
