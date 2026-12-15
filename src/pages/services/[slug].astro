@@ -362,6 +362,8 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
   }
   @media (max-width: 809.98px) {
     .s-hero { padding-top: 120px; }
+    .s-hero__in { padding: 0; }   /* the wrap already gives 16px; match the homepage hero edges */
+    .s-lede { display: none; }    /* phones: no hero subtext */
     .s-grid3, .s-others, .s-work, .s-models { grid-template-columns: 1fr; }
     .s-cell, .s-check, .s-other { border-right: 0 !important; }
     .s-model { border-right: 0; border-bottom: 1px solid var(--line-dark); } .s-model:last-child { border-bottom: 0; }

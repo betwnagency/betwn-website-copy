@@ -17,6 +17,7 @@ const { head = true } = Astro.props as { head?: boolean };  // head=false: grid 
     </div>
   </div>
   )}
+  {!head && <div class="lc__topspace" aria-hidden="true"></div>}
   <div class="wrap lc__grid-wrap hline">
     <div class="inner lc__in">
       <div class="lc__clip">
@@ -119,6 +120,7 @@ const { head = true } = Astro.props as { head?: boolean };  // head=false: grid 
   .lc__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; padding: 80px var(--inner) 60px; }
   .lc__h { max-width: 600px; font-size: 48px; line-height: 52px; letter-spacing: -0.03em; color: rgba(23,23,23,.9); }
   .lc__grid-wrap { border-bottom: 1px solid var(--line); z-index: 2; }
+  .lc__topspace { height: 80px; border-bottom: 1px solid var(--line); }   /* service pages: space above the grid (no heading) */
   .lc__in { position: relative; }
   .lc__clip { overflow: hidden; }
   /* dashed dividers between cells; the outer edges are the page rails */
@@ -176,7 +178,8 @@ const { head = true } = Astro.props as { head?: boolean };  // head=false: grid 
     .lc__cell:nth-child(n+9) { display: none; }
     .lc__cell { height: 96px; }
     .lc__top { flex-direction: column; align-items: flex-start; gap: 24px; padding: 56px var(--inner) 40px; }
-    .lc__h { font-size: 33px; line-height: 38px; }
     .lc__spacer { height: 56px; }
+    .lc__h { font-size: 33px; line-height: 38px; }
+    .lc__topspace { height: 56px; }
   }
 </style>
