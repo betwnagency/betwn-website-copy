@@ -52,6 +52,10 @@ const {
     <Footer />
     <AskBolt />
 
+    <a class="meet-fab" href="https://cal.com/betwn-studios/15min" data-cal="betwn-studios/15min" aria-label="Book a call on Google Meet" tabindex="-1">
+      <img src="/images/google-meet.png" alt="" width="22" height="22" />
+    </a>
+
     <div class="expert-tab">
       <svg width="10" height="14" viewBox="0 0 12 17" aria-hidden="true"><path d="M0 0h10.6v5.3H5.3zM0 5.3h5.3l5.3 5.3H5.3v5.3L0 10.6z" fill="#fff"/></svg>
       <span>Official Framer Expert</span>
@@ -87,6 +91,17 @@ const {
         };
         addEventListener("scroll", check, { passive: true });
         check();
+      }
+
+      // Google Meet button: sits just above the Framer tab, appears once the gallery section is reached
+      const fab = document.querySelector<HTMLElement>(".meet-fab");
+      const gallery = document.querySelector<HTMLElement>(".wg");
+      if (fab && tab && gallery) {
+        const place = () => { const r = tab.getBoundingClientRect(); fab.style.top = `${Math.max(r.top - 12 - fab.offsetHeight, 12)}px`; };
+        place(); addEventListener("resize", place);
+        const show = (on: boolean) => { fab.classList.toggle("is-on", on); fab.tabIndex = on ? 0 : -1; };
+        // visible from the moment the gallery enters the viewport, and while scrolling below it
+        new IntersectionObserver(([e]) => show(e.isIntersecting || e.boundingClientRect.top < 0), { threshold: 0 }).observe(gallery);
       }
 
       // Smooth, eased scrolling (Lenis). Skipped for people who prefer reduced motion.
@@ -135,6 +150,13 @@ const {
       .expert-tab.on-dark path { fill: #171717; }
       .expert-tab svg { transform: rotate(90deg); }
       @media (max-width: 809.98px) { .expert-tab { display: none; } }
+      .meet-fab { position: fixed; left: 4px; z-index: 41; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+        background: #fff; border: 1px solid #ededed; box-shadow: 0 4px 14px rgba(0, 0, 0, .1), 0 1px 3px rgba(0, 0, 0, .06);
+        opacity: 0; transform: scale(.6); pointer-events: none; transition: opacity .35s ease, transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease; }
+      .meet-fab.is-on { opacity: 1; transform: scale(1); pointer-events: auto; }
+      .meet-fab.is-on:hover { transform: scale(1.08); box-shadow: 0 8px 22px rgba(0, 0, 0, .14), 0 2px 5px rgba(0, 0, 0, .08); }
+      .meet-fab img { width: 22px; height: 22px; display: block; }
+      @media (max-width: 809.98px) { .meet-fab { display: none; } }
     </style>
   </body>
 </html>
