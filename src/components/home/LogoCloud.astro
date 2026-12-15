@@ -5,15 +5,18 @@ import { ArrowUpRight } from "lucide-static";
 import { figLogos as pool } from "../../data/figLogos";
 // Logos come from the Figma "Logos" frame at their exact size; shown at 60% like the design.
 const CELLS = 10;
+const { head = true } = Astro.props as { head?: boolean };  // head=false: grid only (service pages)
 ---
 <section class="lc" data-grid>
   <div class="rails"><span></span></div>
+  {head && (
   <div class="wrap lc__head-wrap hline">
     <div class="inner lc__top reveal">
       <h2 class="t-h2 lc__h">Start building without the delays of traditional agencies</h2>
       <Button variant="chat-dark" size="sm">Let’s chat?</Button>
     </div>
   </div>
+  )}
   <div class="wrap lc__grid-wrap hline">
     <div class="inner lc__in">
       <div class="lc__clip">

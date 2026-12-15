@@ -5,6 +5,8 @@ import SectionHead from "../../components/SectionHead.astro";
 import Faq from "../../components/Faq.astro";
 import CaseCard from "../../components/work/CaseCard.astro";
 import ServiceCta from "../../components/services/ServiceCta.astro";
+import LogoCloud from "../../components/home/LogoCloud.astro";
+import { services as homeServices } from "../../data/services";
 import { icon as ic } from "../../data/icons";
 import { servicePages, getServicePage } from "../../data/servicePages";
 import { caseStudies } from "../../data/caseStudies";
@@ -20,12 +22,15 @@ const parent = s.parent ? getServicePage(s.parent) : undefined;
 const siblings = group ? servicePages.filter((o) => o.slug !== s.slug && (o.parent === group || o.slug === group)) : [];
 const others = [...siblings, ...servicePages.filter((o) => o.slug !== s.slug && !o.parent && o.slug !== group)].slice(0, 9);
 const n = s.timeline.units.length;
-const logos = [
-  { name: "CloseAI", src: "closeai.webp", h: 22 }, { name: "Tessa", src: "tessa.webp", h: 20 }, { name: "River", src: "river.webp", h: 22 },
-  { name: "Socialscale", src: "socialscale.svg", h: 18 }, { name: "Payme", src: "payme.webp", h: 22 }, { name: "Hypesonic", src: "hypesonic.webp", h: 14 },
-  { name: "TitleCat", src: "titlecat.webp", h: 22 }, { name: "Yunilabs", src: "yunilabs.webp", h: 20 }, { name: "Likedby", src: "likedby.webp", h: 20 },
-  { name: "Two Spoon", src: "twospoon.webp", h: 22 },
-];
+// Tools: use the homepage Services tab's tools when this service has a tab there
+const tab = homeServices.find((h) => h.page === s.slug);
+const tools = tab ? tab.tools.map((t) => ({ name: t.name, icon: t.icon ?? "" })) : s.tools;
+// Hero video (same loops as the homepage Services tabs), frame-sized 1800×1320
+const FILMS: Record<string, { file: string; label: string }> = {
+  "website-design": { file: "web-design-loop", label: "Websites we designed" },
+  "product-design": { file: "product-design-loop", label: "Product screens we designed" },
+};
+const film = FILMS[s.slug];
 const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2.5L12 5.5"/></svg>`;
 ---
 <Base title={`${s.name} — Betwn Studios`} description={s.lede}>
@@ -44,34 +49,36 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
           <span class="mono-14 eyebrow-mono">{s.name}</span>
         </div>
         <h1 class="t-h1 s-title words" aria-label={s.title}>{s.title.split(" ").map((w, i) => <span class="w" style={`--i:${i}`} aria-hidden="true">{w} </span>)}</h1>
-        <div class="s-hero__row">
-          <p class="t-15 s-lede mount" style="--d:.45s">{s.lede}</p>
-          <div class="s-meta mount" style="--d:.55s">
-            <div class="s-meta__item">
-              <span class="mono-12 dim">{s.price ? "Starts from" : "Pricing"}</span>
-              <span class="t-h6 s-price">{s.price ?? "Scoped per project"}</span>
+        <div class:list={["s-hero__body", { "has-film": film }]}>
+          <div class="s-hero__left">
+            <p class="t-15 s-lede mount" style="--d:.45s">{s.lede}</p>
+            <div class="s-meta mount" style="--d:.55s">
+              <div class="s-meta__item">
+                <span class="mono-12 dim">{s.price ? "Starts from" : "Pricing"}</span>
+                <span class="t-h6 s-price">{s.price ?? "Scoped per project"}</span>
+              </div>
+              <div class="s-meta__item">
+                <span class="mono-12 dim">Tools used</span>
+                <span class="s-tools">{tools.map((t) => <img src={t.icon} alt={t.name} title={t.name} width="22" height="22" class:list={{ "is-dark": /next/i.test(t.name) }} />)}</span>
+              </div>
             </div>
-            <div class="s-meta__item">
-              <span class="mono-12 dim">Tools</span>
-              <span class="s-tools">{s.tools.map((t) => <img src={t.icon} alt={t.name} title={t.name} width="22" height="22" />)}</span>
+            <div class="s-ctas mount" style="--d:.6s">
+              <Button variant="chat-light" icon="/images/google-meet.png">Let’s chat?</Button>
+              <Button href="#how" variant="glass">See how it works</Button>
             </div>
           </div>
-        </div>
-        <div class="s-ctas mount" style="--d:.6s">
-          <Button variant="chat-light">Start a project</Button>
-          <Button href="#how" variant="glass">See how it works</Button>
+          {film && (
+            <div class="s-film mount" style="--d:.5s">
+              <video data-sfilm src={`/videos/${film.file}.mp4`} poster={`/videos/${film.file}-poster.webp`} muted loop playsinline preload="metadata" width="1800" height="1320" aria-label={film.label}></video>
+            </div>
+          )}
         </div>
       </div>
-    </div>
-    <div class="wrap">
-      <div class="inner s-logos mount" style="--d:.8s" data-slogos>
-        {logos.slice(0, 5).map((l) => (
-          <div class="s-logo" data-cell><span class="s-logo__i is-shown" data-logo data-name={l.name}><img src={`/images/logos/${l.src}`} alt={l.name} style={`height:${l.h}px`} loading="lazy" /></span></div>
-        ))}
-      </div>
-      <template id="slogo-pool">{logos.map((l) => <span class="s-logo__i" data-logo data-name={l.name}><img src={`/images/logos/${l.src}`} alt={l.name} style={`height:${l.h}px`} /></span>)}</template>
     </div>
   </section>
+
+  <!-- Client logos: same line-grid cloud as the homepage, without its heading -->
+  <LogoCloud head={false} />
 
   <!-- What you get -->
   <section class="s-sec">
@@ -134,12 +141,13 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
   {work.length > 0 && (
     <section class="s-sec">
       <div class="rails"><span></span></div>
-      <SectionHead num="[04]" label="Selected work" right="Case studies" title={`Recent ${s.name.toLowerCase()} work`} cta={false} />
+      <SectionHead num="[04]" label="Selected work" right="Case studies" title={`Recent ${s.name.toLowerCase()} work`} />
       <div class="wrap hline s-bwrap">
         <div class="inner s-work">
           {work.map((c, i) => <CaseCard c={c} delay={i} class="blur-in" />)}
         </div>
       </div>
+      <div class="s-spacer"></div>
     </section>
   )}
 
@@ -208,10 +216,11 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
 </script>
 
 <script>
-  import { logoShuffle } from "../../scripts/logoShuffle";
-  const lg = document.querySelector<HTMLElement>("[data-slogos]");
-  const lt = document.getElementById("slogo-pool") as HTMLTemplateElement | null;
-  if (lg && lt) logoShuffle(lg, lt);
+  // hero showcase video: plays while on screen (stays on the poster for reduced motion)
+  const sf = document.querySelector<HTMLVideoElement>("[data-sfilm]");
+  if (sf && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) sf.play().catch(() => {}); else sf.pause(); }).observe(sf);
+  }
 
   // timeline: point at (or tap) a step to read what happens in it
   const tl = document.querySelector<HTMLElement>("[data-tl]");
@@ -229,7 +238,7 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
 <style>
   .muted { color: var(--ink-50); }
   .dim { color: var(--white-50); }
-  .s-hero { position: relative; padding: 193px 0 0; overflow: hidden; }
+  .s-hero { position: relative; padding: 193px 0 96px; overflow: hidden; }
   .s-hero__in { padding: 0 var(--inner); position: relative; z-index: 1; }
   .eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
   .avail { display: inline-flex; align-items: center; gap: 8px; color: #fff; }
@@ -238,7 +247,13 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
   .eyebrow-mono { color: var(--white-50); }
   a.eyebrow-mono:hover { color: #fff; }
   .s-title { color: #fff; max-width: 980px; text-wrap: balance; }
-  .s-hero__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; margin-top: 24px; }
+  /* hero body: subtext, then price/tools, then buttons on the left; showcase video on the right (Website + Product design) */
+  .s-hero__body { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; margin-top: 24px; }
+  .s-hero__left { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; max-width: 560px; }
+  .s-hero__left .s-ctas { margin-top: 0; }
+  .s-hero__body.has-film { align-items: center; }
+  .s-film { flex: 0 1 600px; aspect-ratio: 15 / 11; border-radius: 0.944% / 1.288%; overflow: hidden; }
+  .s-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
   .s-lede { color: var(--white-60); max-width: 560px; }
   .s-meta { display: flex; border: 1px solid var(--line-dark); }
   .s-meta__item { display: flex; flex-direction: column; gap: 8px; padding: 16px 24px; }
@@ -246,13 +261,8 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
   .s-price { color: #fff; font-size: 24px; }
   .s-tools { display: flex; gap: 10px; align-items: center; height: 29px; }
   .s-tools img { width: 22px; height: 22px; object-fit: contain; border-radius: 5px; }
+  .s-tools img.is-dark { filter: invert(1); }   /* black Next JS mark, flipped to read on the dark hero */
   .s-ctas { display: flex; gap: 8px; margin-top: 32px; flex-wrap: wrap; }
-  .s-logos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 96px 0 80px; padding: 0 var(--inner); position: relative; z-index: 1; }
-  .s-logo { position: relative; overflow: hidden; height: 84px; border-radius: 6px; background: rgba(255,255,255,.035); border: 1px solid var(--line-dark); }
-  .s-logo__i { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(70%); filter: blur(8px); transition: opacity .6s ease, transform .9s var(--ease-spring), filter .7s ease; }
-  .s-logo__i.is-shown { opacity: 1; transform: none; filter: none; }
-  .s-logo__i.is-leaving { opacity: 0; transform: translateY(-70%); filter: blur(8px); transition: opacity .45s ease, transform .8s var(--ease-spring), filter .5s ease; }
-  .s-logo img { width: auto; max-width: 60%; object-fit: contain; filter: brightness(0) invert(1); opacity: .75; }
 
   .s-sec { position: relative; background: var(--paper); padding-top: 80px; }
   .s-bwrap { border-bottom: 1px solid var(--line); }
@@ -339,8 +349,8 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
 
   @media (max-width: 1199.98px) {
     .s-hero { padding-top: 150px; }
-    .s-hero__row { flex-direction: column; align-items: flex-start; }
-    .s-logos { grid-template-columns: repeat(3, 1fr); } .s-logos .s-logo:nth-child(n+4) { display: none; }
+    .s-hero__body, .s-hero__body.has-film { flex-direction: column; align-items: flex-start; }
+    .s-film { flex: none; width: 100%; }
     .s-grid3, .s-others { grid-template-columns: 1fr 1fr; }
     .s-cell:nth-child(n), .s-check:nth-child(n), .s-other:nth-child(n) { border-right: 1px dashed var(--ink-06); border-bottom: 1px dashed var(--ink-06); }
     .s-cell:nth-child(2n), .s-check:nth-child(2n), .s-other:nth-child(2n) { border-right: 0; }
@@ -348,7 +358,6 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
   }
   @media (max-width: 809.98px) {
     .s-hero { padding-top: 120px; }
-    .s-logos { grid-template-columns: 1fr 1fr; margin: 56px 0; } .s-logos .s-logo:nth-child(n+3) { display: none; }
     .s-grid3, .s-others, .s-work, .s-models { grid-template-columns: 1fr; }
     .s-cell, .s-check, .s-other { border-right: 0 !important; }
     .s-model { border-right: 0; border-bottom: 1px solid var(--line-dark); } .s-model:last-child { border-bottom: 0; }
