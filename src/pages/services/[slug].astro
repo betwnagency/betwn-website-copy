@@ -26,12 +26,15 @@ const n = s.timeline.units.length;
 const tab = homeServices.find((h) => h.page === s.slug);
 const tools = tab ? tab.tools.map((t) => ({ name: t.name, icon: t.icon ?? "" })) : s.tools;
 // Hero video (same loops as the homepage Services tabs), frame-sized 1800×1320
-const FILMS: Record<string, { file: string; label: string }> = {
+const FILMS: Record<string, { file: string; label: string; wide?: boolean }> = {
   "website-design": { file: "web-design-loop", label: "Websites we designed" },
   "product-design": { file: "product-design-loop", label: "Product screens we designed" },
   "illustrations": { file: "illustrations-loop", label: "Illustrations and collateral we designed" },
+  // wide: heading left, subtext/buttons/price right, then the film full width underneath
+  "motion-design": { file: "motion-design-film", label: "River launch film we animated", wide: true },
 };
 const film = FILMS[s.slug];
+const wide = !!film?.wide;
 const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2.5L12 5.5"/></svg>`;
 ---
 <Base title={`${s.name} — Betwn Studios`} description={s.lede}>
@@ -40,7 +43,7 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
     <div class="rails"><span></span></div>
     <div class="wrap">
       <div class="inner s-hero__in">
-      <div class:list={["s-hero__grid", { "has-film": film }]}>
+      <div class:list={["s-hero__grid", { "has-film": film && !wide, "is-wide": wide }]}>
         <div class="s-hero__main">
         <div class="eyebrow mount" style="--d:.1s;--y:10px">
           <span class="avail"><i class="pulse"></i><span class="t-14">Available for Q3</span></span>
@@ -73,8 +76,8 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
         </div>
         </div>
         {film && (
-          <div class="s-film mount" style="--d:.5s">
-              <video data-sfilm src={`/videos/${film.file}.mp4`} poster={`/videos/${film.file}-poster.webp`} muted loop playsinline preload="metadata" width="1800" height="1320" aria-label={film.label}></video>
+          <div class:list={["s-film mount", { "s-film--wide": wide }]} style="--d:.5s">
+              <video data-sfilm src={`/videos/${film.file}.mp4`} poster={`/videos/${film.file}-poster.webp`} muted loop playsinline preload="metadata" width={wide ? 1920 : 1800} height={wide ? 1080 : 1320} aria-label={film.label}></video>
           </div>
         )}
       </div>
@@ -261,6 +264,15 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
   .s-hero__left .s-ctas { margin-top: 0; }
   .s-film { width: 100%; aspect-ratio: 15 / 11; border-radius: 0.944% / 1.288%; overflow: hidden; }
   .s-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* wide layout (Motion Design): heading | subtext + buttons + price, then the film full width */
+  .s-hero__grid.is-wide .s-hero__main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); column-gap: 64px; }
+  .s-hero__grid.is-wide .eyebrow { grid-column: 1 / -1; }
+  .s-hero__grid.is-wide .s-title { grid-column: 1; text-wrap: pretty; max-width: none; }
+  .s-hero__grid.is-wide .s-hero__body { grid-column: 2; margin-top: 0; align-self: end; }
+  .s-hero__grid.is-wide .s-hero__left { gap: 24px; }
+  .s-hero__grid.is-wide .s-ctas { order: 2; }
+  .s-hero__grid.is-wide .s-meta { order: 3; }
+  .s-film--wide { aspect-ratio: 16 / 9; border-radius: 6px; margin-top: 64px; }
   .s-lede { color: var(--white-60); max-width: 520px; }
   .s-meta { display: flex; border: 1px solid var(--line-dark); }
   .s-meta__item { display: flex; flex-direction: column; gap: 8px; padding: 16px 24px; }
@@ -357,6 +369,9 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
   @media (max-width: 1199.98px) {
     .s-hero { padding-top: 150px; }
     .s-hero__grid.has-film { grid-template-columns: 1fr; gap: 48px; }
+    .s-hero__grid.is-wide .s-hero__main { display: block; }
+    .s-hero__grid.is-wide .s-hero__body { margin-top: 24px; }
+    .s-film--wide { margin-top: 48px; }
     .s-grid3, .s-others { grid-template-columns: 1fr 1fr; }
     .s-cell:nth-child(n), .s-check:nth-child(n), .s-other:nth-child(n) { border-right: 1px dashed var(--ink-06); border-bottom: 1px dashed var(--ink-06); }
     .s-cell:nth-child(2n), .s-check:nth-child(2n), .s-other:nth-child(2n) { border-right: 0; }

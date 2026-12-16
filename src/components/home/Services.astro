@@ -6,10 +6,11 @@ import { services as allServices } from "../../data/services";
 const services = allServices.filter((x) => x.page !== "web-development");
 const FIGMA = `<svg class="tool__svg" viewBox="0 0 38 57" aria-hidden="true"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>`;
 // tabs that show a looping showcase video instead of a still image (frame-sized, 1800x1320)
-const FILMS: Record<string, { file: string; label: string }> = {
+const FILMS: Record<string, { file: string; label: string; ratio?: string }> = {
   "Web design": { file: "web-design-loop", label: "Websites we designed" },
   "Product Design": { file: "product-design-loop", label: "Product screens we designed" },
   "Illustrations & Collateral": { file: "illustrations-loop", label: "Illustrations and collateral we designed" },
+  "Motion Design": { file: "motion-design-film", label: "River launch film we animated", ratio: "16 / 9" },
 };
 ---
 <section class="svc" id="services" data-grid>
@@ -51,8 +52,8 @@ const FILMS: Record<string, { file: string; label: string }> = {
               </div>
             </div>
             {FILMS[s.tab] ? (
-              <div class="svc__right svc__film">
-                <video data-film src={`/videos/${FILMS[s.tab].file}.mp4`} poster={`/videos/${FILMS[s.tab].file}-poster.webp`} muted loop playsinline preload="none" width="1800" height="1320" aria-label={FILMS[s.tab].label}></video>
+              <div class="svc__right svc__film" style={FILMS[s.tab].ratio ? `aspect-ratio:${FILMS[s.tab].ratio}` : undefined}>
+                <video data-film src={`/videos/${FILMS[s.tab].file}.mp4`} poster={`/videos/${FILMS[s.tab].file}-poster.webp`} muted loop playsinline preload="none" width={FILMS[s.tab].ratio ? 1920 : 1800} height={FILMS[s.tab].ratio ? 1080 : 1320} aria-label={FILMS[s.tab].label}></video>
               </div>
             ) : (
               <div class="svc__right"><img src={s.image} alt="" loading="lazy" /></div>
