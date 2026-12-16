@@ -6,11 +6,11 @@ import { services as allServices } from "../../data/services";
 const services = allServices.filter((x) => x.page !== "web-development");
 const FIGMA = `<svg class="tool__svg" viewBox="0 0 38 57" aria-hidden="true"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>`;
 // tabs that show a looping showcase video instead of a still image (frame-sized, 1800x1320)
-const FILMS: Record<string, { file: string; label: string; ratio?: string }> = {
+const FILMS: Record<string, { file: string; label: string; ratio?: string; sound?: boolean }> = {
   "Web design": { file: "web-design-loop", label: "Websites we designed" },
   "Product Design": { file: "product-design-loop", label: "Product screens we designed" },
   "Illustrations & Collateral": { file: "illustrations-loop", label: "Illustrations and collateral we designed" },
-  "Motion Design": { file: "motion-design-film", label: "River launch film we animated", ratio: "16 / 9" },
+  "Motion Design": { file: "motion-design-film", label: "River launch film we animated", ratio: "16 / 9", sound: true },
 };
 ---
 <section class="svc" id="services" data-grid>
@@ -54,6 +54,12 @@ const FILMS: Record<string, { file: string; label: string; ratio?: string }> = {
             {FILMS[s.tab] ? (
               <div class="svc__right svc__film" style={FILMS[s.tab].ratio ? `aspect-ratio:${FILMS[s.tab].ratio}` : undefined}>
                 <video data-film src={`/videos/${FILMS[s.tab].file}.mp4`} poster={`/videos/${FILMS[s.tab].file}-poster.webp`} muted loop playsinline preload="none" width={FILMS[s.tab].ratio ? 1920 : 1800} height={FILMS[s.tab].ratio ? 1080 : 1320} aria-label={FILMS[s.tab].label}></video>
+                {FILMS[s.tab].sound && (
+                  <button type="button" class="svc__sound" data-sound aria-label="Turn sound on" aria-pressed="false">
+                    <svg class="svc__sound-off" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="currentColor"/><path d="M11 6l4 4M15 6l-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+                    <svg class="svc__sound-on" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="currentColor"/><path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.3 6.3 0 0 1 0 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+                  </button>
+                )}
               </div>
             ) : (
               <div class="svc__right"><img src={s.image} alt="" loading="lazy" /></div>
@@ -77,6 +83,15 @@ const FILMS: Record<string, { file: string; label: string; ratio?: string }> = {
     });
   }
 
+
+  // Motion Design film: small sound toggle (starts muted; re-mutes when its tab is closed)
+  document.querySelectorAll<HTMLButtonElement>("[data-sound]").forEach((btn) => {
+    const v = btn.parentElement!.querySelector<HTMLVideoElement>("video")!;
+    const panel = btn.closest<HTMLElement>(".svc__panel");
+    const set = (on: boolean) => { v.muted = !on; btn.classList.toggle("is-on", on); btn.setAttribute("aria-pressed", String(on)); btn.setAttribute("aria-label", on ? "Mute" : "Turn sound on"); };
+    btn.addEventListener("click", (e) => { e.stopPropagation(); set(v.muted); if (!v.muted) v.play().catch(() => {}); });
+    if (panel) new MutationObserver(() => { if (!panel.classList.contains("is-active")) set(false); }).observe(panel, { attributes: true, attributeFilter: ["class"] });
+  });
 
   document.querySelectorAll<HTMLElement>("[data-tabs]").forEach((root) => {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-tab]")];
@@ -145,6 +160,13 @@ const FILMS: Record<string, { file: string; label: string; ratio?: string }> = {
   /* web design: the container is the frame itself (1800×1320), video fills it edge to edge */
   .svc__right.svc__film { aspect-ratio: 15 / 11; height: auto; align-self: center; background: none; border-radius: 0.944% / 1.288%; display: block; }
   .svc__film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .svc__film { position: relative; }
+  .svc__sound { position: absolute; left: 12px; bottom: 12px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+    background: rgba(12,12,12,.86); color: #fff; border: 0; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 4px 14px rgba(0,0,0,.2); transition: transform .3s cubic-bezier(.22,1,.36,1), background .2s; }
+  .svc__sound:hover { transform: scale(1.06); background: #0c0c0c; }
+  .svc__sound svg { width: 16px; height: 16px; grid-area: 1 / 1; transition: opacity .2s; }
+  .svc__sound .svc__sound-on, .svc__sound.is-on .svc__sound-off { opacity: 0; }
+  .svc__sound.is-on .svc__sound-on { opacity: 1; }
 
   /* tab switch: the copy settles in as one block, the image eases in a beat later */
   .svc__left { opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .7s cubic-bezier(.22, 1, .36, 1); }
