@@ -253,6 +253,7 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
   .s-title { color: #fff; max-width: 980px; text-wrap: balance; }
   /* hero: left column = breadcrumb, title, subtext, price/tools, buttons; right column = showcase video only (Website + Product design) */
   .s-hero__grid { display: block; }
+  .s-hero__grid.has-film .s-title { text-wrap: pretty; max-width: none; }   /* fill the left column up to the gap; no single-word last line */
   .s-hero__grid.has-film { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 64px; align-items: center; }
   .s-hero__body { margin-top: 24px; }
   .s-hero__left { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; max-width: 560px; }
