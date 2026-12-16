@@ -1,12 +1,15 @@
 ---
 import SectionHead from "../SectionHead.astro";
 import Button from "../Button.astro";
-import { services } from "../../data/services";
+import { services as allServices } from "../../data/services";
+// Web Development is hidden from the homepage tabs (its service page and the Partners list still use it)
+const services = allServices.filter((x) => x.page !== "web-development");
 const FIGMA = `<svg class="tool__svg" viewBox="0 0 38 57" aria-hidden="true"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>`;
 // tabs that show a looping showcase video instead of a still image (frame-sized, 1800x1320)
 const FILMS: Record<string, { file: string; label: string }> = {
   "Web design": { file: "web-design-loop", label: "Websites we designed" },
   "Product Design": { file: "product-design-loop", label: "Product screens we designed" },
+  "Illustrations & Collateral": { file: "illustrations-loop", label: "Illustrations and collateral we designed" },
 };
 ---
 <section class="svc" id="services" data-grid>
