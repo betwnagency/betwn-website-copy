@@ -171,7 +171,13 @@ const face = (size: "lg" | "sm") => `<span class="face face--${size}" data-face 
     transition: transform .4s var(--ease), opacity .2s, box-shadow .3s; animation: bolt-pillIn .8s var(--ease) 2.2s both; white-space: nowrap; }
   @keyframes bolt-pillIn { from { opacity: 0; transform: translateX(-50%) translateY(24px); } }
   .ask-pill:hover { transform: translateX(-50%) translateY(-2px); box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 16px 32px -10px rgba(0,0,0,.5); }
-  .ask-pill__label { font-size: 15px; letter-spacing: 0; }
+  .ask-pill__label { font-size: 15px; letter-spacing: 0; display: inline-block; max-width: 90px; overflow: hidden; transition: max-width .5s var(--ease), opacity .25s ease; }
+  /* compact (once the gallery is reached): just the face in a thin dark ring, 46px like the Meet pill */
+  .ask-pill { transition-property: transform, opacity, box-shadow, padding, gap, background-color; transition-duration: .4s, .2s, .3s, .5s, .5s, .3s; transition-timing-function: var(--ease); }
+  .ask-pill .face { transition: width .5s var(--ease), height .5s var(--ease); }
+  .ask.is-compact .ask-pill { padding: 0 4px; gap: 0; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 8px 20px -8px rgba(0,0,0,.4); }
+  .ask.is-compact .ask-pill .face--lg { --u: calc(38px / 30); }
+  .ask.is-compact .ask-pill__label { max-width: 0; opacity: 0; }
   .ask.on-dark .ask-pill { background: #fff; color: #171717; box-shadow: 0 0 0 1px rgba(23,23,23,.08), 0 12px 28px -10px rgba(0,0,0,.5); }
   .ask .msg__next { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 38px; animation: bolt-msgIn .45s var(--ease) .15s both; }
   .ask.is-open .ask-pill { opacity: 0; pointer-events: none; transform: translateX(-50%) scale(.92); }
@@ -255,6 +261,7 @@ const face = (size: "lg" | "sm") => `<span class="face face--${size}" data-face 
     .ask { bottom: 16px; }
     .ask-pill { left: auto; right: 0; transform: none; width: 48px; height: 48px; padding: 0; gap: 0; justify-content: center; animation-name: bolt-pillInM; }
     .ask-pill__label { display: none; }
+    .ask.is-compact .ask-pill { width: 46px; height: 46px; padding: 0; }
     .ask-pill:hover { transform: translateY(-2px); }
     .ask.is-open .ask-pill { transform: scale(.92); }
   }

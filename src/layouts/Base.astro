@@ -53,7 +53,7 @@ const {
     <AskBolt />
 
     <a class="meet-fab" href="https://cal.com/betwn-studios/15min" data-cal="betwn-studios/15min" aria-label="Book a call on Google Meet" tabindex="-1">
-      <img src="/images/google-meet.png" alt="" width="22" height="22" />
+      <img src="/images/google-meet.png" alt="" width="22" height="22" /><span>Let’s chat</span>
     </a>
 
     <div class="expert-tab">
@@ -107,7 +107,13 @@ const {
           fab.style.top = `${r.top + r.height / 2 - fab.offsetHeight / 2}px`;
         };
         let seen = false;
-        const sync = () => { const on = seen && !ask.classList.contains("is-open"); fab.classList.toggle("is-on", on); fab.tabIndex = on ? 0 : -1; if (on) place(); };
+        // keep the Meet pill glued to Bolt while Bolt shrinks/grows
+        let follow = 0;
+        const track = () => { cancelAnimationFrame(follow); const end = performance.now() + 650; const step = () => { place(); if (performance.now() < end) follow = requestAnimationFrame(step); }; step(); };
+        const sync = () => {
+          if (ask.classList.contains("is-compact") !== seen) { ask.classList.toggle("is-compact", seen); track(); }   // Bolt drops its label once the gallery is reached
+          const on = seen && !ask.classList.contains("is-open"); fab.classList.toggle("is-on", on); fab.tabIndex = on ? 0 : -1; if (on) place();
+        };
         addEventListener("resize", () => { place(); });
         document.fonts?.ready.then(place); setTimeout(place, 1200);
         new MutationObserver(sync).observe(ask, { attributes: true, attributeFilter: ["class"] });
@@ -161,13 +167,14 @@ const {
       .expert-tab.on-dark path { fill: #171717; }
       .expert-tab svg { transform: rotate(90deg); }
       @media (max-width: 809.98px) { .expert-tab { display: none; } }
-      .meet-fab { position: fixed; left: -100px; top: -100px; z-index: 59; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+      .meet-fab { position: fixed; left: -100px; top: -100px; z-index: 59; height: 46px; padding: 0 18px 0 14px; gap: 8px; border-radius: 999px; display: inline-flex; align-items: center; white-space: nowrap;
+        font-family: var(--font-display); font-size: 15px; color: #171717;
         background: #fff; border: 1px solid #ededed; box-shadow: 0 2px 8px rgba(0, 0, 0, .05), 0 1px 2px rgba(0, 0, 0, .04);
         opacity: 0; transform: scale(.7); pointer-events: none; transition: opacity .35s ease, transform .5s cubic-bezier(.22, 1, .36, 1), box-shadow .4s ease; }
       .meet-fab.is-on { opacity: 1; transform: scale(1); pointer-events: auto; }
       .meet-fab.is-on:hover { transform: scale(1.04); box-shadow: 0 4px 12px rgba(0, 0, 0, .07), 0 1px 3px rgba(0, 0, 0, .05); }
       .meet-fab img { width: 22px; height: 22px; display: block; }
-      @media (max-width: 809.98px) { .meet-fab { width: 48px; height: 48px; } }
+      @media (max-width: 809.98px) { .meet-fab { height: 46px; } }
     </style>
   </body>
 </html>
