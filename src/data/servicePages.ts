@@ -582,11 +582,11 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "illustrations",
-    name: "Illustrations & decks",
+    name: "Illustrations & Pitch decks",
     icon: "Shapes",
     title: "Illustrations, visuals and decks in your brand",
     lede: "Custom illustrations, product visuals, pitch decks and social assets that keep your brand consistent everywhere it shows up.",
-    price: price("Illustrations & Collateral"),
+    price: price("Illustrations & Pitch decks"),
     tools: [T.figma],
     deliverables: [
       { icon: "Shapes", t: "Custom illustrations", d: "A style that’s yours, for the site, product and campaigns." },
@@ -597,7 +597,7 @@ export const servicePages: ServicePage[] = [
       { icon: "LayoutTemplate", t: "Templates", d: "Editable templates so your team can make more." },
     ],
     timeline: {
-      label: "Collateral is scoped per piece; a typical deck runs like this.",
+      label: "Each piece is scoped on its own; a typical deck runs like this.",
       units: ["Phase 1", "Phase 2", "Phase 3"],
       note: "Dark bars are our work, light bars are yours.",
       phases: [

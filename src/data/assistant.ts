@@ -165,8 +165,8 @@ export const assistant = {
     {
       keys: "illustrations illustration deck pitch graphics social collateral assets",
       lead: "Yes. Custom illustrations, product visuals, pitch decks and social assets that match your brand.",
-      bullets: [`Illustrations & collateral from ${services[3].price}`],
-      link: { label: "Illustrations & decks", href: "/services/illustrations" },
+      bullets: [`Illustrations & pitch decks from ${services[3].price}`],
+      link: { label: "Illustrations & Pitch decks", href: "/services/illustrations" },
       next: ["Can you do the branding too?", "What does it cost?", "Book a call"],
     },
     {
