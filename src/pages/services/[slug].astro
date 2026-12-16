@@ -34,7 +34,7 @@ const FILMS: Record<string, { file: string; label: string; wide?: boolean }> = {
   "motion-design": { file: "motion-design-film", label: "River launch film we animated", wide: true },
 };
 const film = FILMS[s.slug];
-const wide = !!film?.wide;
+const wide = !!film?.wide;   // wide film, or no film at all -> split hero: heading | subtext, price, buttons
 const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2.5L12 5.5"/></svg>`;
 ---
 <Base title={`${s.name} — Betwn Studios`} description={s.lede}>
@@ -43,7 +43,7 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
     <div class="rails"><span></span></div>
     <div class="wrap">
       <div class="inner s-hero__in">
-      <div class:list={["s-hero__grid", { "has-film": film && !wide, "is-wide": wide }]}>
+      <div class:list={["s-hero__grid", { "has-film": film && !wide, "is-wide": wide || !film }]}>
         <div class="s-hero__main">
         <div class="eyebrow mount" style="--d:.1s;--y:10px">
           <span class="avail"><i class="pulse"></i><span class="t-14">Available for Q3</span></span>
