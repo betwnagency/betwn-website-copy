@@ -5,7 +5,7 @@ import { TAGS, type CaseStudy } from "../../data/caseStudies";
 import CaseCover from "./CaseCover.astro";
 import SoundFilm from "../SoundFilm.astro";
 interface Props { c: CaseStudy; delay?: number; class?: string; film?: boolean }
-const { c, delay = 0, class: cls, film = false } = Astro.props;
+const { c, delay = 0, class: cls, film = true } = Astro.props;   // cards with a film play it by default
 ---
 <a class:list={["mcard", cls]} href={`/work/${c.slug}`} style={`--i:${delay}`} data-tags={c.tags.join(" ")} data-search={`${c.client} ${c.industry} ${c.title} ${c.tags.map((t) => TAGS[t].label).join(" ")}`.toLowerCase()}>
   <div class="mcard__img">{film && c.film ? <SoundFilm file={c.film} label={`${c.client} launch film`} inLink /> : <CaseCover c={c} />}</div>
