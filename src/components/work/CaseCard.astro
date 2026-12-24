@@ -3,11 +3,12 @@
 import Button from "../Button.astro";
 import { TAGS, type CaseStudy } from "../../data/caseStudies";
 import CaseCover from "./CaseCover.astro";
-interface Props { c: CaseStudy; delay?: number; class?: string }
-const { c, delay = 0, class: cls } = Astro.props;
+import SoundFilm from "../SoundFilm.astro";
+interface Props { c: CaseStudy; delay?: number; class?: string; film?: boolean }
+const { c, delay = 0, class: cls, film = false } = Astro.props;
 ---
 <a class:list={["mcard", cls]} href={`/work/${c.slug}`} style={`--i:${delay}`} data-tags={c.tags.join(" ")} data-search={`${c.client} ${c.industry} ${c.title} ${c.tags.map((t) => TAGS[t].label).join(" ")}`.toLowerCase()}>
-  <div class="mcard__img"><CaseCover c={c} /></div>
+  <div class="mcard__img">{film && c.film ? <SoundFilm file={c.film} label={`${c.client} launch film`} inLink /> : <CaseCover c={c} />}</div>
   <div class="mcard__body">
     <div class="mcard__top">
       <span class="mono-12 mcard__meta">{c.client} · {c.industry}</span>

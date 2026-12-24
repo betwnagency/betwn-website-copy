@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import SectionHead from "../../components/SectionHead.astro";
 import Button from "../../components/Button.astro";
 import CaseCard from "../../components/work/CaseCard.astro";
+import SoundFilm from "../../components/SoundFilm.astro";
 import { caseStudies, getCase, nextCases, TAGS, STACK } from "../../data/caseStudies";
 
 export function getStaticPaths() {
@@ -60,7 +61,12 @@ const rows = layout.map((spans) => spans.map((span) => ({ span, img: c.gallery[n
   <section class="cs-show">
     <div class="rails"><span></span></div>
     <div class="wrap"><div class="inner cs-gallery">
-      {rows.map((row) => (
+      {c.film && (
+        <figure class="cs-film">
+          <SoundFilm file={c.film} label={`${c.client} launch film`} eager />
+        </figure>
+      )}
+      {(c.film ? rows.slice(1) : rows).map((row) => (
         <div class:list={["row", `row--${row.length}`]}>
           {row.map((shot) => (
             <figure class="shot" style={`--span:${shot.span}`} data-shot>
@@ -152,6 +158,7 @@ const rows = layout.map((spans) => spans.map((span) => ({ span, img: c.gallery[n
   .cs-show { position: relative; background: var(--paper); }
   .cs-gallery { display: flex; flex-direction: column; gap: 12px; padding: var(--inner) var(--inner) 80px; }
   .row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
+  .cs-film { position: relative; margin: 0; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #111; }
   .row--1 .shot { height: clamp(300px, 40vw, 600px); }
   .row--2 .shot { height: clamp(260px, 30vw, 460px); }
   .shot { grid-column: span var(--span); margin: 0; position: relative; overflow: hidden; border-radius: 6px; background: var(--surface); display: grid; place-items: center;

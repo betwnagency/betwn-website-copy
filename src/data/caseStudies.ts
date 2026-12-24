@@ -38,6 +38,8 @@ export type CaseStudy = {
   approach: string[]; // what we did, 3 short points
   outcome: string;
   image: string;     // preview image
+  /** looping launch film (public/videos/<film>.mp4 + -poster.webp): shown as the case page hero and on cards that ask for it */
+  film?: string;
   gallery: string[]; // 8 showcase images on the case study page (placeholders for now)
   stack: Stack[];
 };
@@ -64,7 +66,7 @@ export const caseStudies: CaseStudy[] = [
     challenge: "New accounts were stalling between sign-up and their first live campaign. The flow asked for too much up front and gave little sense of progress.",
     approach: ["Mapped every step of activation and removed what could wait until later", "Designed a guided setup that adapts to brands and creators separately", "Documented the patterns as reusable components for the product team"],
     outcome: "A shorter, clearer path to first value, built on components the team can reuse across the product.",
-    image: B, gallery: [B, A, A, B, B, A, A, B],
+    image: B, film: "socialscale-film", gallery: [B, A, A, B, B, A, A, B],
   },
   {
     slug: "river", client: "River", logo: "/images/logos/river.webp", logoH: 18, industry: "Fintech", year: "2025",

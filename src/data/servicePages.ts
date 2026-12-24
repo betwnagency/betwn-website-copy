@@ -18,6 +18,7 @@ export type ServicePage = {
   checks: { title: string; items: { t: string; d: string }[] };
   models: { t: string; d: string; bullets: string[] }[];
   workTags: string[];      // case-study tags to show as examples
+  workSlugs?: string[];    // pick exact case studies instead (in this order)
   faqs: { q: string; a: string[] }[];
 };
 
@@ -575,6 +576,7 @@ export const servicePages: ServicePage[] = [
       { t: "Motion retainer", d: "Ongoing motion for launches and campaigns.", bullets: ["Priority turnaround", "Consistent motion language", "Adjust month to month"] },
     ],
     workTags: ["motion"],
+    workSlugs: ["aceternity", "socialscale"],
     faqs: [
       { q: "What is Rive and why use it?", a: ["Rive makes interactive animations that are tiny in file size and can react to hover, clicks and scroll, so they work beautifully on websites and in products."] },
       { q: "Can you animate our existing illustrations?", a: ["Yes, as long as we have the source files, or we can rebuild them for animation."] },

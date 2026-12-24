@@ -15,7 +15,10 @@ export function getStaticPaths() {
   return servicePages.map((s) => ({ params: { slug: s.slug } }));
 }
 const s = getServicePage(Astro.params.slug!)!;
-const work = caseStudies.filter((c) => c.tags.some((t) => s.workTags.includes(t))).slice(0, 2);
+const work = s.workSlugs
+  ? s.workSlugs.map((slug) => caseStudies.find((c) => c.slug === slug)!).filter(Boolean)
+  : caseStudies.filter((c) => c.tags.some((t) => s.workTags.includes(t))).slice(0, 2);
+const workFilm = work.some((c) => c.film);
 // Development pages list their siblings first; everything else lists the top-level services.
 const group = s.parent ?? (servicePages.some((o) => o.parent === s.slug) ? s.slug : "");
 const parent = s.parent ? getServicePage(s.parent) : undefined;
@@ -161,8 +164,8 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
       <div class="rails"><span></span></div>
       <SectionHead num="[04]" label="Selected work" right="Case studies" title={`Recent ${s.name.toLowerCase()} work`} />
       <div class="wrap hline s-bwrap">
-        <div class="inner s-work">
-          {work.map((c, i) => <CaseCard c={c} delay={i} class="blur-in" />)}
+        <div class:list={["inner s-work", { "has-film": workFilm }]}>
+          {work.map((c, i) => <CaseCard c={c} delay={i} class="blur-in" film />)}
         </div>
       </div>
       <div class="s-spacer"></div>
@@ -384,6 +387,7 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
   .tick :global(svg) { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   .s-work { display: grid; grid-template-columns: 1fr 1fr; }
+  .s-work.has-film :global(.mcard__img) { aspect-ratio: 16 / 9; }   /* films are 16:9; keep both cards the same */
   .s-work > :global(.mcard:first-child) { border-right: 1px dashed var(--ink-06); }
 
   .s-sec--dark { background-color: var(--dark); background-image: url("/images/noise-bg.webp"); background-size: 691px auto; color: #fff; padding-bottom: 80px; }
