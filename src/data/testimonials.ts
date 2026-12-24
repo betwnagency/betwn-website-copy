@@ -45,8 +45,8 @@ export const testimonials: Testimonial[] = [
 export type Featured = Testimonial & { image?: string; project?: string; stats?: [string, string][]; approved: boolean };
 export const featured: Featured[] = [
   {
-    quote: "We needed one team to own both the website and the product, and Betwn did exactly that. Our marketing site now explains Lapy in seconds, and the product feels like the same brand. Enterprise buyers notice the difference in the very first demo.",
-    name: "Geoffroy d'Halluin", role: "Chief Executive Officer, Lapy", company: "Lapy", logo: "/images/logos/fig-white/lapy.svg",
+    quote: "We needed one team to own both the website and the product, and Betwn did exactly that. Our marketing site now explains Guideflow in seconds, and the product feels like the same brand. Enterprise buyers notice the difference in the very first demo.",
+    name: "Geoffroy d'Halluin", role: "CEO, Guideflow", company: "Guideflow", logo: "/images/logos/fig-white/guideflow.svg",
     image: "/images/testimonials/geoffroy-lapy.webp",
     stats: [["30+", "Website pages shipped"], ["100%", "Product screens on one design system"], ["6 weeks", "From kickoff to handoff"]],
     approved: true,
