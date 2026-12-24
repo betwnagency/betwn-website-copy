@@ -26,11 +26,16 @@ const Tag = inLink ? "span" : "button";
     btn.addEventListener("click", toggle);
     btn.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") toggle(e); });
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // play while on screen; going off screen pauses and mutes again
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { if (!reduce || !v.muted) { v.preload = "auto"; v.play().catch(() => {}); } }
+    // play while on screen (and not inside a hidden slide, e.g. the homepage case switcher); otherwise pause and mute again
+    const slide = root.closest<HTMLElement>("[aria-hidden]");
+    let onScreen = false;
+    const run = () => {
+      const shown = onScreen && slide?.getAttribute("aria-hidden") !== "true";
+      if (shown) { if (!reduce || !v.muted) { v.preload = "auto"; v.play().catch(() => {}); } }
       else { v.pause(); set(false); }
-    }, { threshold: 0.25 }).observe(root);
+    };
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }, { threshold: 0.25 }).observe(root);
+    if (slide) new MutationObserver(run).observe(slide, { attributes: true, attributeFilter: ["aria-hidden"] });
   });
 </script>
 

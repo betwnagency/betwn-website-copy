@@ -2,6 +2,7 @@
 import SectionHead from "../SectionHead.astro";
 import Button from "../Button.astro";
 import CaseCover from "../work/CaseCover.astro";
+import SoundFilm from "../SoundFilm.astro";
 import { caseStudies, TAGS, STACK } from "../../data/caseStudies";
 import { figLogo } from "../../data/figLogos";
 
@@ -51,8 +52,8 @@ import { figLogo } from "../../data/figLogos";
               </div>
             </div>
           </div>
-          <div class="case__right">
-            <CaseCover c={c} scale={1.8} />
+          <div class:list={["case__right", { "has-film": c.film }]}>
+            {c.film ? <SoundFilm file={c.film} label={`${c.client} launch film`} /> : <CaseCover c={c} scale={1.8} />}
           </div>
         </article>
       ))}
@@ -145,6 +146,7 @@ import { figLogo } from "../../data/figLogos";
   .stack__logo--webflow { height: 15px; }
   .case__btns { display: flex; gap: 12px; flex-wrap: wrap; }
   .case__right { position: relative; flex: 1; height: 440px; align-self: center; border-radius: 6px; overflow: hidden; }
+  .case__right.has-film { height: auto !important; aspect-ratio: 16 / 9; }   /* show the whole 16:9 film */
 
   @media (max-width: 1199.98px) and (min-width: 810px) {
     .tiles { grid-template-columns: repeat(4, 1fr); }

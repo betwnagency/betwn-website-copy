@@ -70,7 +70,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "river", client: "River", logo: "/images/logos/river.webp", logoH: 18, industry: "Fintech", year: "2025",
-    tags: ["web", "dev"], stack: ["figma", "webflow"],
+    tags: ["web", "dev"], stack: ["figma", "webflow"], film: "motion-design-film",
     title: "A marketing site built to earn trust in a regulated market",
     summary: "We designed and developed River’s site to explain a complex product plainly and give compliance-minded buyers the detail they look for.",
     challenge: "River sells into teams that read the fine print. The previous site was light on detail and heavy on claims, which slowed down serious evaluations.",
