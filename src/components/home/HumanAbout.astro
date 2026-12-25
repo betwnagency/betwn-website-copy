@@ -1,0 +1,223 @@
+---
+/**
+ * Prototype for /human-touch: two takes on the "About us" founder section.
+ *  variant="objects" → desk objects drift in around the statement as the words fill in
+ *  variant="cursors" → the founder cards travel with live, labelled cursors (like a shared Figma file)
+ * Lines marked PLACEHOLDER are for the founders to write; nothing here is a claim about the studio.
+ */
+import SectionHead from "../SectionHead.astro";
+interface Props { variant: "objects" | "cursors"; num?: string }
+const { variant, num = "[03]" } = Astro.props;
+const text = "We’re a founder-led studio. The people you meet on the first call are the people who design, build and ship your work.";
+const words = text.split(" ");
+const founders = [
+  { first: "Piyush", handle: "@piyushsphere", img: "/images/piyush.png", href: "https://x.com/piyushsphere", pos: "f1", color: "#345be7",
+    line: "PLACEHOLDER: one line from Piyush, in his words" },
+  { first: "Swaraj", handle: "@swarajgogoi", img: "/images/swaraj.png", href: "https://x.com/Swaraj524", pos: "f2", color: "#ff5011",
+    line: "PLACEHOLDER: one line from Swaraj, in his words" },
+];
+// desk objects: [key, label, position class, appears at progress, rotation]
+const objects = [
+  { k: "sketch", label: "Sketchbook", at: 0.08, rot: -8 },
+  { k: "chai", label: "Chai", at: 0.18, rot: 6 },
+  { k: "buds", label: "Earbuds", at: 0.3, rot: -14 },
+  { k: "notes", label: "Sticky notes", at: 0.42, rot: 9 },
+  { k: "swatch", label: "Colour swatches", at: 0.54, rot: -5 },
+  { k: "key", label: "⌘ key", at: 0.66, rot: 12 },
+];
+const X = `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.4L6.2 22H3.1l7.3-8.3L1 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg>`;
+---
+<section class:list={["hab", `hab--${variant}`]}>
+  <div class="rails"><span></span></div>
+  <SectionHead title="" num={num} label={variant === "objects" ? "About us · version A: desk objects" : "About us · version B: live cursors"} right="Founder-led" cta={false} />
+  <div class="hab__track" data-hab={variant}>
+    <div class="wrap hab__sticky">
+      <div class="inner hab__in">
+        <h2 class="t-h2 hab__text">{words.map((w) => <span class="hab__w">{w} </span>)}</h2>
+
+        {variant === "objects" && (
+          <>
+            {objects.map((o) => (
+              <figure class:list={["obj", `obj--${o.k}`]} data-at={o.at} style={`--r:${o.rot}deg`}>
+                <span class="obj__float">
+                  {o.k === "sketch" && (
+                    <svg viewBox="0 0 150 120" aria-hidden="true"><rect x="8" y="10" width="124" height="98" rx="6" fill="#1d2430"/><rect x="16" y="10" width="116" height="98" rx="4" fill="#f6f3ec"/><g stroke="#c9c3b6" stroke-width="1"><path d="M28 30h92M28 42h92M28 54h92M28 66h92M28 78h92M28 90h92"/></g><path d="M34 76c14-22 28 8 42-12s22 6 34-10" stroke="#345be7" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="38" y="34" width="30" height="20" rx="3" fill="none" stroke="#1d2430" stroke-width="1.6"/><g transform="rotate(-32 118 96)"><rect x="70" y="92" width="72" height="8" rx="2" fill="#ffb21e"/><path d="M142 92l10 4-10 4z" fill="#e8d2a6"/><path d="M149 95l3 1-3 1z" fill="#1d2430"/><rect x="66" y="92" width="6" height="8" rx="1" fill="#ff8aa0"/></g><circle cx="12" cy="24" r="2.4" fill="#0b0e11"/><circle cx="12" cy="44" r="2.4" fill="#0b0e11"/><circle cx="12" cy="64" r="2.4" fill="#0b0e11"/><circle cx="12" cy="84" r="2.4" fill="#0b0e11"/></svg>
+                  )}
+                  {o.k === "chai" && (
+                    <svg viewBox="0 0 90 120" aria-hidden="true"><path d="M22 18c0-8 6-6 6-14M42 18c0-8 6-6 6-14M62 18c0-8 6-6 6-14" stroke="#b9b3a8" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/><path d="M12 28h66l-8 82a6 6 0 0 1-6 5H26a6 6 0 0 1-6-5z" fill="#e9eef3" opacity=".85"/><path d="M15 46h60l-6.4 63a5 5 0 0 1-5 4.4H26.4a5 5 0 0 1-5-4.4z" fill="#c8894a"/><path d="M15 46h60l-1 8H16z" fill="#e7c49b"/><path d="M12 28h66" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g stroke="#fff" stroke-opacity=".55" stroke-width="2"><path d="M24 34l4 72M45 34v74M66 34l-4 72"/></g></svg>
+                  )}
+                  {o.k === "buds" && (
+                    <svg viewBox="0 0 110 100" aria-hidden="true"><rect x="10" y="22" width="90" height="70" rx="30" fill="#fbfbfb" stroke="#e3e3e3"/><path d="M12 50h86" stroke="#dcdcdc" stroke-width="1.5"/><circle cx="55" cy="66" r="2.6" fill="#7bd88f"/><g transform="translate(26 4) rotate(-18)"><rect x="0" y="0" width="16" height="22" rx="8" fill="#fff" stroke="#e3e3e3"/><rect x="5" y="18" width="6" height="22" rx="3" fill="#fff" stroke="#e3e3e3"/></g><g transform="translate(70 0) rotate(20)"><rect x="0" y="0" width="16" height="22" rx="8" fill="#fff" stroke="#e3e3e3"/><rect x="5" y="18" width="6" height="22" rx="3" fill="#fff" stroke="#e3e3e3"/></g></svg>
+                  )}
+                  {o.k === "notes" && (
+                    <svg viewBox="0 0 120 110" aria-hidden="true"><rect x="26" y="4" width="84" height="80" rx="2" fill="#ffe27a" transform="rotate(8 68 44)"/><rect x="8" y="20" width="84" height="80" rx="2" fill="#ffd23f"/><path d="M8 20h84v10H8z" fill="#f4c52a"/><g stroke="#8a6d00" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M20 46h52M20 58h40M20 70h56M20 82h28"/></g><path d="M66 82l8 8 14-16" stroke="#ff5011" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  )}
+                  {o.k === "swatch" && (
+                    <svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-24 22 104)"><rect x="12" y="14" width="30" height="96" rx="4" fill="#fff" stroke="#e5e5e5"/><rect x="15" y="17" width="24" height="60" rx="2" fill="#0b0e11"/></g><g transform="rotate(-8 22 104)"><rect x="12" y="14" width="30" height="96" rx="4" fill="#fff" stroke="#e5e5e5"/><rect x="15" y="17" width="24" height="60" rx="2" fill="#345be7"/></g><g transform="rotate(10 22 104)"><rect x="12" y="14" width="30" height="96" rx="4" fill="#fff" stroke="#e5e5e5"/><rect x="15" y="17" width="24" height="60" rx="2" fill="#ff5011"/></g><circle cx="22" cy="104" r="4" fill="#bdbdbd"/></svg>
+                  )}
+                  {o.k === "key" && (
+                    <svg viewBox="0 0 90 90" aria-hidden="true"><rect x="6" y="10" width="78" height="74" rx="14" fill="#d9dbe0"/><rect x="10" y="8" width="70" height="66" rx="12" fill="#f4f5f7"/><text x="45" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="30" fill="#2b2f36">⌘</text></svg>
+                  )}
+                </span>
+                <figcaption class="obj__cap t-12">{o.label}</figcaption>
+              </figure>
+            ))}
+            {founders.map((f) => (
+              <div class:list={["fcard", f.pos]} data-at={f.pos === "f1" ? 0.22 : 0.58}>
+                <div class="fcard__row">
+                  <img src={f.img} alt="" width="32" height="32" />
+                  <span class="t-14">{f.handle}</span>
+                  <a class="t-12 fcard__follow" href={f.href} target="_blank" rel="noopener">Follow</a>
+                </div>
+                <p class="t-14 fcard__meet">Meet the founders</p>
+              </div>
+            ))}
+          </>
+        )}
+
+        {variant === "cursors" && founders.map((f, i) => (
+          <div class:list={["mate", f.pos]} data-at={i === 0 ? 0.15 : 0.45} data-drift={i} style={`--c:${f.color}`}>
+            <span class="mate__cursor" aria-hidden="true">
+              <svg width="18" height="20" viewBox="0 0 18 20"><path d="M1 1l15 7.5-6.5 1.8L6.6 17z" fill="var(--c)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <span class="mate__tag t-12">{f.first}</span>
+            </span>
+            <div class="mate__card">
+              <div class="mate__top">
+                <img src={f.img} alt={f.first} width="44" height="44" />
+                <div class="mate__who">
+                  <span class="t-15">{f.first}</span>
+                  <a class="t-12 mate__x" href={f.href} target="_blank" rel="noopener"><Fragment set:html={X} /> {f.handle}</a>
+                </div>
+              </div>
+              <p class="t-14 mate__line">{f.line}</p>
+              <a class="mate__talk t-14" href="https://cal.com/betwn-studios/15min" data-cal="betwn-studios/15min">
+                <img src="/images/google-meet.png" alt="" width="16" height="16" /> Talk to {f.first}
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-hab]").forEach((track) => {
+    const variant = track.dataset.hab;
+    const words = [...track.querySelectorAll<HTMLElement>(".hab__w")];
+    const pops = [...track.querySelectorAll<HTMLElement>("[data-at]")];
+    const drifters = [...track.querySelectorAll<HTMLElement>("[data-drift]")];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let p = 0;
+    const update = () => {
+      const r = track.getBoundingClientRect();
+      const total = r.height - innerHeight;
+      p = Math.min(1, Math.max(0, -r.top / (total * 0.8)));
+      const n = Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle("on", i < n));
+      pops.forEach((el) => el.classList.toggle("show", p > Number(el.dataset.at)));
+      // objects drift up a little as you scroll, each at its own pace
+      if (variant === "objects") pops.forEach((el, i) => el.style.setProperty("--py", `${(0.5 - p) * (30 + (i % 3) * 22)}px`));
+    };
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+    // version B: cursors wander slowly, like someone moving their mouse in a shared file
+    if (variant === "cursors" && !reduce) {
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const s = (t - t0) / 1000;
+        drifters.forEach((el, i) => {
+          if (!el.classList.contains("show") || el.matches(":hover")) return;
+          const a = s * (0.35 + i * 0.12) + i * 2;
+          el.style.setProperty("--dx", `${Math.sin(a) * 26 + Math.sin(a * 2.3) * 8}px`);
+          el.style.setProperty("--dy", `${Math.cos(a * 0.8) * 18 + Math.sin(a * 1.7) * 6}px`);
+        });
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  });
+</script>
+
+<style>
+  .hab { position: relative; background: var(--paper); padding-top: 80px; }
+  .hab__track { position: relative; height: 3000px; }
+  .hab__sticky { position: sticky; top: 0; height: 100vh; align-items: center; }
+  .hab__in { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .hab__text { position: relative; z-index: 2; max-width: 820px; text-align: center; font-weight: 400; }
+  .hab__w { color: var(--blue-25); transition: color .3s; }
+  .hab__w.on { color: var(--blue); }
+
+  /* ---------- version A: desk objects ---------- */
+  .obj { position: absolute; z-index: 1; margin: 0; width: var(--w, 120px); pointer-events: auto; cursor: default;
+    opacity: 0; transform: translateY(calc(var(--py, 0px) + 60px)) rotate(calc(var(--r) * 2)) scale(.8);
+    transition: opacity .5s ease, transform .9s cubic-bezier(.34,1.56,.64,1); }
+  .obj.show { opacity: 1; transform: translateY(var(--py, 0px)) rotate(var(--r)); }
+  .obj__float { display: block; filter: drop-shadow(0 14px 18px rgba(11,14,17,.14)) drop-shadow(0 2px 3px rgba(11,14,17,.12));
+    transition: transform .35s cubic-bezier(.22,1,.36,1), filter .35s; }
+  .obj__float svg { display: block; width: 100%; height: auto; }
+  .obj:hover .obj__float { transform: translateY(-8px) scale(1.06) rotate(calc(var(--r) * -0.6)); filter: drop-shadow(0 22px 24px rgba(11,14,17,.18)) drop-shadow(0 2px 3px rgba(11,14,17,.12)); }
+  .obj__cap { position: absolute; left: 50%; bottom: -26px; transform: translate(-50%, 4px) rotate(calc(var(--r) * -1)); white-space: nowrap;
+    background: var(--ink); color: var(--paper); padding: 3px 8px; border-radius: 4px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; }
+  .obj:hover .obj__cap { opacity: 1; transform: translate(-50%, 0) rotate(calc(var(--r) * -1)); }
+  .obj--sketch { --w: 170px; left: 4%; bottom: 14%; }
+  .obj--chai   { --w: 76px;  left: 22%; top: 12%; }
+  .obj--buds   { --w: 96px;  right: 21%; top: 13%; }
+  .obj--notes  { --w: 112px; right: 3%; top: 34%; }
+  .obj--swatch { --w: 104px; left: 26%; bottom: 7%; }
+  .obj--key    { --w: 70px;  right: 30%; bottom: 10%; }
+
+  .fcard { position: absolute; z-index: 3; width: 236px; background: var(--paper); border-radius: 8px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.08); border: 1px solid var(--ink-06);
+    opacity: 0; transform: translateY(16px) scale(.96); transition: opacity .5s, transform .5s cubic-bezier(.2,.8,.2,1); }
+  .fcard.show { opacity: 1; transform: none; }
+  .hab--objects .f1 { left: 2%; top: 18%; }
+  .hab--objects .f2 { right: 6%; bottom: 20%; }
+  .fcard__row { display: flex; align-items: center; gap: 8px; padding: 6px; }
+  .fcard__row img { width: 32px; height: 32px; border-radius: 4px; object-fit: cover; }
+  .fcard__row .t-14 { color: var(--ink); flex: 1; }
+  .fcard__follow { background: var(--ink); color: var(--paper); padding: 4px 10px; border-radius: 4px; }
+  .fcard__meet { text-align: center; background: var(--surface-2); padding: 6px; color: var(--ink); }
+
+  /* ---------- version B: live cursors ---------- */
+  .mate { position: absolute; z-index: 3; width: 270px; opacity: 0;
+    transform: translate(var(--dx, 0px), calc(var(--dy, 0px) + 24px)); transition: opacity .5s ease, transform .5s cubic-bezier(.22,1,.36,1); }
+  .mate.show { opacity: 1; transform: translate(var(--dx, 0px), var(--dy, 0px)); transition: opacity .5s ease, transform .12s linear; }
+  .hab--cursors .f1 { left: 3%; top: 16%; }
+  .hab--cursors .f2 { right: 4%; bottom: 16%; }
+  .mate__cursor { position: absolute; left: -14px; top: -16px; display: flex; align-items: flex-start; gap: 2px; pointer-events: none; }
+  .mate__cursor svg { filter: drop-shadow(0 1px 2px rgba(0,0,0,.25)); }
+  .mate__tag { margin-top: 14px; background: var(--c); color: #fff; padding: 2px 7px; border-radius: 4px 4px 4px 0; line-height: 1.4; }
+  .mate__card { margin: 18px 0 0 14px; background: var(--paper); border-radius: 8px; border: 1.5px solid var(--c); padding: 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 12px 28px rgba(11,14,17,.1); display: grid; gap: 10px; }
+  .mate__top { display: flex; gap: 10px; align-items: center; }
+  .mate__top img { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; }
+  .mate__who { display: grid; gap: 2px; }
+  .mate__who .t-15 { color: var(--ink); font-weight: 500; }
+  .mate__x { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-60, #6b7280); }
+  .mate__line { color: var(--ink); background: var(--surface-2); border-radius: 6px; padding: 8px 10px; font-style: italic; opacity: .75; }
+  .mate__talk { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; border-radius: 6px;
+    background: var(--ink); color: var(--paper); font-weight: 500; transition: transform .25s cubic-bezier(.22,1,.36,1); }
+  .mate__talk:hover { transform: translateY(-1px); }
+
+  @media (max-width: 1199.98px) {
+    .obj--chai, .obj--key { display: none; }
+  }
+  @media (max-width: 809.98px) {
+    /* phones: no pinned scroll; objects become a small row under the statement */
+    .hab__track { height: auto; }
+    .hab__sticky { position: static; height: auto; padding: 64px 0; }
+    .hab__in { flex-direction: column; gap: 16px; padding: 0 var(--inner); box-sizing: border-box; width: 100%; }
+    .hab__w { color: var(--blue) !important; }
+    .hab__text { width: 100%; margin: 24px 0; }
+    .fcard, .mate { position: static; opacity: 1 !important; transform: none !important; width: 100%; max-width: 320px; }
+    .mate { position: relative; }
+    .mate__card { margin-left: 14px; }
+    .f1 { order: -1; }
+    .obj { position: static; opacity: 1; transform: rotate(var(--r)); --w: 64px !important; display: inline-block !important; }
+    .hab--objects .hab__in { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .hab--objects .hab__text, .hab--objects .fcard { flex-basis: 100%; }
+    .obj__cap { display: none; }
+  }
+</style>

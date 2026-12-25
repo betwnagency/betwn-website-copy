@@ -1,0 +1,16 @@
+---
+// Prototype page (not linked, not indexed): two takes on the founder section, with real homepage sections
+// above and below so the scroll can be judged in context.
+import Base from "../layouts/Base.astro";
+import Painpoints from "../components/home/Painpoints.astro";
+import HumanAbout from "../components/home/HumanAbout.astro";
+import Process from "../components/home/Process.astro";
+import Testimonials from "../components/home/Testimonials.astro";
+---
+<Base title="Human touch prototype — Betwn Studios" noindex>
+  <Painpoints />
+  <HumanAbout variant="objects" num="[A]" />
+  <Process />
+  <HumanAbout variant="cursors" num="[B]" />
+  <Testimonials />
+</Base>
