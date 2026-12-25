@@ -5,8 +5,8 @@ import ClutchMark from "../ClutchMark.astro";
 import Button from "../Button.astro";
 ---
 <section class="hv dark">
-  <video class="hv__video" autoplay muted loop playsinline preload="auto" poster="/images/hero-launch-poster.jpg" aria-hidden="true">
-    <source src="/videos/hero-launch.mp4" type="video/mp4" />
+  <video class="hv__video" autoplay muted loop playsinline preload="auto" poster="/images/hero-launch-poster-v2.jpg" aria-hidden="true">
+    <source src="/videos/hero-launch-v2.mp4" type="video/mp4" />
   </video>
   <div class="hv__shade" aria-hidden="true"></div>
 
@@ -80,5 +80,5 @@ import Button from "../Button.astro";
   .vc--yc b { display: inline-grid; place-items: center; width: 20px; height: 20px; background: rgba(255,255,255,.8); color: #000; font-size: 13px; }
   @media (max-width: 1199.98px) { .hv__in { flex-direction: column; align-items: flex-start; gap: 24px; } .hv__backed { display: none; } }
   @media (max-width: 809.98px) { .hv { min-height: 680px; } .hv__foot { margin-top: 28px; } .hv__in { padding: 0; } .hv__foot { padding-left: 0; padding-right: 0; } .hv__h1 { font-size: clamp(30px, 8.6vw, 40px); } .hv__video { height: 56%; object-position: 50% 35%; } .hv { min-height: 820px; } .hv__shade { background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 14%), linear-gradient(0deg, #000 0%, #000 46%, rgba(0,0,0,.6) 52%, rgba(0,0,0,0) 62%); } }
-  @media (prefers-reduced-motion: reduce) { .hv__video { display: none; } .hv { background: url(/images/hero-launch-poster.jpg) 50% 30% / cover; } }
+  @media (prefers-reduced-motion: reduce) { .hv__video { display: none; } .hv { background: url(/images/hero-launch-poster-v2.jpg) 50% 30% / cover; } }
 </style>
