@@ -10,7 +10,7 @@ export const GET: APIRoute = ({ site }) => {
   const lines = [
     "# Betwn Studios",
     "",
-    "> Betwn Studios is a founder-led design and build partner for growth-stage and enterprise teams. We design and ship websites, product UI and design systems on fixed scopes and timelines. Official Framer Expert, rated 4.9/5 on Clutch across 13 verified reviews.",
+    "> Betwn Studios is a founder-led design and build partner for growth-stage and enterprise teams. We design and ship websites, product UI and motion on fixed scopes and timelines. Official Framer Expert, rated 4.9/5 on Clutch across 13 verified reviews.",
     "",
     "- Founders: Piyush (https://x.com/piyushsphere) and Swaraj (https://x.com/Swaraj524)",
     "- Book a call: https://cal.com/betwn-studios/15min",

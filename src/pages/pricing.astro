@@ -38,6 +38,7 @@ import { planTabs, enterprise, pricingFaqs } from "../data/pricing";
             </button>
           ))}
         </div>
+        <div class="pr-gap" aria-hidden="true"></div>
         {planTabs.map((t, ti) => (
         <div class="plans" id={`plans-${t.id}`} role="tabpanel" data-panel={t.id} hidden={ti !== 0}>
           {t.plans.map((p, i) => (
@@ -202,6 +203,8 @@ import { planTabs, enterprise, pricingFaqs } from "../data/pricing";
   .fc i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; transform: translate(-5px, -5px); }
   .tab.is-active .fc i { opacity: 1; transform: none; }
   .plans[hidden] { display: none; }
+  .pr-gap { height: 80px; border-bottom: 1px solid var(--line); }
+  @media (max-width: 809.98px) { .pr-gap { height: 56px; } }
   .plans .plan { animation: svc-in .6s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--i) * 70ms); }
   @keyframes svc-in { from { opacity: 0; filter: blur(6px); transform: translateY(10px); } to { opacity: 1; filter: none; transform: none; } }
   .svc__foot { display: flex; align-items: flex-end; justify-content: space-between; margin-top: auto; padding-top: 20px; }

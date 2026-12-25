@@ -52,7 +52,7 @@ export const assistant = {
     {
       keys: "work portfolio case studies clients examples projects show results",
       lead: `Recent work includes ${caseStudies.slice(0, 5).map((c) => c.client).join(", ")} and more.`,
-      bullets: ["Websites, product UI, design systems and brand", "Growth-stage and enterprise teams"],
+      bullets: ["Websites, product UI and brand", "Growth-stage and enterprise teams"],
       link: { label: "See our work", href: "/work" },
       next: ["Do you build websites?", "Do you design products?", "What does it cost?"],
     },
@@ -111,8 +111,8 @@ export const assistant = {
     },
     {
       keys: "design system components tokens library",
-      lead: "We audit your product, consolidate patterns and deliver a design system both designers and engineers use.",
-      link: { label: "Design systems", href: "/services/design-systems" },
+      lead: "Component libraries and tokens come as part of our product design work.",
+      link: { label: "Product design", href: "/services/product-design" },
       next: ["Do you design products?", "Can you work with my team?", "Book a call"],
     },
     {
@@ -153,7 +153,7 @@ export const assistant = {
       lead: "Yes. We design product UI for SaaS and AI teams: onboarding, dashboards and core flows.",
       bullets: [`Product design from ${services[1].price}`, "Designed around real user journeys", "Handed off as components your engineers can build from"],
       link: { label: "Product design", href: "/services/product-design" },
-      next: ["Can you work with my team?", "Do you make design systems?", "What does it cost?"],
+      next: ["Can you work with my team?", "Show me your work", "What does it cost?"],
     },
     {
       keys: "motion animation video rive lottie walkthrough explainer",

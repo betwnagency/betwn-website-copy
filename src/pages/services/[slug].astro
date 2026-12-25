@@ -61,16 +61,6 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
         <div class="s-hero__body">
           <div class="s-hero__left">
             <p class="t-15 s-lede mount" style="--d:.45s">{s.lede}</p>
-            <div class="s-meta mount" style="--d:.55s">
-              <div class="s-meta__item">
-                <span class="mono-12 dim">{s.price ? "Starts from" : "Pricing"}</span>
-                <span class="t-h6 s-price">{s.price ?? "Scoped per project"}</span>
-              </div>
-              <div class="s-meta__item">
-                <span class="mono-12 dim">Tools used</span>
-                <span class="s-tools">{tools.map((t) => <img src={t.icon} alt={t.name} title={t.name} width="22" height="22" class:list={{ "is-dark": /next/i.test(t.name) }} />)}</span>
-              </div>
-            </div>
             <div class="s-ctas mount" style="--d:.6s">
               <Button variant="chat-light" icon="/images/google-meet.png">Let’s chat?</Button>
               <Button href="#how" variant="glass">See how it works</Button>

@@ -19,7 +19,6 @@ const mega = [
   { title: "Design", items: [
     { icon: Monitor, label: "Website design", href: "/services/website-design" },
     { icon: LayoutDashboard, label: "Product design", href: "/services/product-design" },
-    { icon: Component, label: "Design systems", href: "/services/design-systems" },
     { icon: PenTool, label: "Brand identity", href: "/services/brand-identity" },
     { icon: Clapperboard, label: "Motion design", href: "/services/motion-design" },
     { icon: Shapes, label: "Illustrations & Pitch decks", href: "/services/illustrations" },
@@ -39,8 +38,10 @@ const mega = [
   ] },
 ];
 
+// Work dropdown is hidden for now (Dec 2026); set to true to bring it back. Its menu markup below is untouched.
+const SHOW_WORK_MENU = false;
 const links = [
-  { label: "Work", href: "/work", menu: "work" },
+  ...(SHOW_WORK_MENU ? [{ label: "Work", href: "/work", menu: "work" }] : []),
   { label: "Services", href: "/services", menu: "services" },
   { label: "Gallery", href: "/gallery" },
   { label: "Pricing", href: "/pricing" },

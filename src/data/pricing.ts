@@ -79,7 +79,6 @@ export const enterprise = {
 // Starting prices for services that don't have one on the current site yet.
 // DRAFT: suggested figures, confirm before launch. Also shown on each service page.
 export const draftStartingPrices: Record<string, string> = {
-  "design-systems": "$4,000",
   "brand-identity": "$3,000",
   "framer-development": "$1,000",
   "webflow-development": "$1,500",
