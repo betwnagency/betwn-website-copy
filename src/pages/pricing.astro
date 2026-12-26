@@ -42,6 +42,22 @@ import { planTabs, pricingFaqs } from "../data/pricing";
           {t.plans.map((p, i) => (
             <article class:list={["plan", p.popular ? "plan--pop" : "plan--light"]} style={`--i:${i}`}>
               {p.popular && <span class="plan__glow" aria-hidden="true"></span>}
+              {p.popular && (
+                <span class="plan__art" aria-hidden="true">
+                  <span class="plan__art-blur"></span>
+                  <svg width="196" height="299" viewBox="0 0 196 299" fill="none">
+                    <defs>
+                      <path id={`lart-${t.id}`} d="M126.656 108.866C123.549 111.976 126.656 116.642 131.315 116.642L181.016 104.2C193.442 101.09 201.207 116.642 191.888 125.974L22.5937 295.493C11.7215 304.825 -3.8101 293.938 0.849386 281.496L52.1037 171.075C53.6569 167.965 48.9974 163.299 44.3379 164.854L21.0405 180.407C11.7215 186.627 -0.703777 178.851 0.849386 166.409L31.9126 18.6627C35.019 7.77614 44.3379 0 55.2101 0H168.591C181.016 0 188.782 13.9971 181.016 24.8837L126.656 108.866Z" />
+                      <mask id={`lart-m-${t.id}`} fill="white"><use href={`#lart-${t.id}`} /></mask>
+                      <linearGradient id={`lart-g-${t.id}`} x1="38" y1="-95" x2="82.5" y2="113.5" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="white" stop-opacity="0.08" /><stop offset="1" stop-color="white" stop-opacity="0.02" />
+                      </linearGradient>
+                    </defs>
+                    <use href={`#lart-${t.id}`} fill="white" fill-opacity="0.01" />
+                    <use href={`#lart-${t.id}`} stroke={`url(#lart-g-${t.id})`} stroke-width="2.4" mask={`url(#lart-m-${t.id})`} />
+                  </svg>
+                </span>
+              )}
               <header class="plan__head">
                 <h2 class="t-h6 plan__name">{p.name}</h2>
                 {p.popular && <span class="mono-10 plan__badge">Most popular</span>}
@@ -141,8 +157,13 @@ import { planTabs, pricingFaqs } from "../data/pricing";
   .plan--light { background: var(--paper); color: var(--ink); }
   .plan { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; padding: 40px var(--inner) 44px; border-right: 1px dashed var(--ink-06); }
   .plan:last-child { border-right: 0; }
-  .plan--pop { background: #11161a; color: #fff; border-right-color: transparent; }
-  .plan__glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(110% 80% at 100% 100%, rgba(255,80,17,.38), rgba(255,80,17,.06) 55%, transparent 80%); }
+  .plan--pop { background: #171717; color: #fff; border-right-color: transparent; }
+  /* glow + logo line art copied from the Figma card (946:6847), anchored to the bottom-right corner */
+  .plan__glow { position: absolute; z-index: -2; pointer-events: none; width: 1086px; height: 800px; left: calc(100% + 23px - 543px); top: calc(100% + 38px - 400px); transform: rotate(-40.7deg);
+    background: radial-gradient(closest-side, rgba(255,80,17,.24), rgba(255,80,17,.06) 51.1%, rgba(0,0,0,0)); }
+  .plan__art { position: absolute; z-index: -1; pointer-events: none; width: 196px; height: 299px; right: -52px; bottom: -46px; }
+  .plan__art svg { position: absolute; inset: 0; }
+  .plan__art-blur { position: absolute; inset: 0; clip-path: path("M126.656 108.866C123.549 111.976 126.656 116.642 131.315 116.642L181.016 104.2C193.442 101.09 201.207 116.642 191.888 125.974L22.5937 295.493C11.7215 304.825 -3.8101 293.938 0.849386 281.496L52.1037 171.075C53.6569 167.965 48.9974 163.299 44.3379 164.854L21.0405 180.407C11.7215 186.627 -0.703777 178.851 0.849386 166.409L31.9126 18.6627C35.019 7.77614 44.3379 0 55.2101 0H168.591C181.016 0 188.782 13.9971 181.016 24.8837L126.656 108.866Z"); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
   .plan__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .plan__badge { padding: 4px 8px; border-radius: 4px; background: var(--orange); color: #fff; }
   .plan__desc { color: var(--ink-50); margin-top: 8px; min-height: 3em; max-width: 320px; }
@@ -152,8 +173,7 @@ import { planTabs, pricingFaqs } from "../data/pricing";
   .plan--pop .plan__from { color: rgba(255,255,255,.5); }
   .plan__amount { font-size: 48px; line-height: 1; letter-spacing: -0.04em; font-feature-settings: "tnum"; }
   .plan__cta { margin-top: 28px; }
-  .plan__list { margin-top: 32px; padding-top: 24px; border-top: 1px dashed var(--ink-06); }
-  .plan--pop .plan__list { border-top-color: rgba(255,255,255,.1); }
+  .plan__list { margin-top: 50px; }
   .plan__k { color: var(--ink-50); margin-bottom: 14px; }
   .plan--pop .plan__k { color: rgba(255,255,255,.5); }
   .plan ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
