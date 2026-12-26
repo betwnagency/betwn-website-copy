@@ -39,6 +39,7 @@ const FILMS: Record<string, { file: string; label: string; wide?: boolean }> = {
 const film = FILMS[s.slug];
 const wide = !!film?.wide;   // wide film, or no film at all -> split hero: heading | subtext, price, buttons
 const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2.5L12 5.5"/></svg>`;
+import { glue } from "../../lib/glue";
 ---
 <Base title={`${s.name} — Betwn Studios`} description={s.lede}>
   <!-- Hero -->
@@ -57,7 +58,7 @@ const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2
           {parent && <span class="slash">/</span>}
           <span class="mono-14 eyebrow-mono">{s.name}</span>
         </div>
-        <h1 class="t-h1 s-title words" aria-label={s.title}>{s.title.split(" ").map((w, i) => <span class="w" style={`--i:${i}`} aria-hidden="true">{w} </span>)}</h1>
+        <h1 class="t-h1 s-title words" aria-label={s.title}>{glue(s.title).split(" ").map((w, i) => <span class="w" style={`--i:${i}`} aria-hidden="true">{w} </span>)}</h1>
         <div class="s-hero__body">
           <div class="s-hero__left">
             <p class="t-15 s-lede mount" style="--d:.45s">{s.lede}</p>

@@ -10,6 +10,7 @@ interface Props {
   dark?: boolean;
   center?: boolean;
 }
+import { glue } from "../lib/glue";
 const { title, num = "[01]", label = "Case studies", right = "Clients and projects", cta = true, dark = false, center = false } = Astro.props;
 ---
 <div class="sh-bar">
@@ -21,7 +22,7 @@ const { title, num = "[01]", label = "Case studies", right = "Clients and projec
 {title && (
   <div class="wrap sh-title-wrap">
     <div class:list={["inner sh-title reveal", { "sh-title--center": center }]}>
-      <h2 class="t-h2" set:html={title} />
+      <h2 class="t-h2" set:html={glue(title)} />
       {cta && <Button variant={dark ? "chat-light" : "chat-dark"} size="sm">Let’s chat?</Button>}
     </div>
   </div>
@@ -37,6 +38,9 @@ const { title, num = "[01]", label = "Case studies", right = "Clients and projec
   :global(.dark) .sh-title-wrap { border-color: var(--line-dark); }
   .sh-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; padding: 60px var(--inner); }
   .sh-title--center { justify-content: center; text-align: center; }
+  /* headings never run the full width: wrap into balanced lines */
+  .sh-title h2 { max-width: 880px; text-wrap: pretty; }
+  .sh-title--center h2 { margin: 0 auto; text-wrap: balance; }
   @media (max-width: 809.98px) {
     .sh-title { flex-direction: column; align-items: flex-start; gap: 24px; padding: 40px var(--inner); }
     .sh-bar__in { padding: 20px var(--inner); }
