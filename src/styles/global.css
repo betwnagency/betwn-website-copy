@@ -104,7 +104,7 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; font-weight: inherit; }
 h1, h2, h3, h4, h5, h6, .t-h1, .t-h2, .t-h6 { font-family: var(--font-heading); }
 
 /* ---------- type scale (matches Framer text styles) ---------- */
-.t-h1 { font-size: 56px; line-height: 1em; letter-spacing: -0.03em; font-weight: 400; }
+.t-h1 { font-size: 64px; line-height: 1em; letter-spacing: -0.03em; font-weight: 400; }
 .t-h2 { font-size: 48px; line-height: 1.2em; letter-spacing: -0.03em; font-weight: 400; }
 .t-stat { font-family: var(--font-stat); font-size: 56px; line-height: 1em; letter-spacing: -0.02em; font-weight: 400; }
 .t-price { font-size: 40px; line-height: 1.1em; letter-spacing: -0.04em; font-weight: 500; }
