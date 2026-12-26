@@ -31,8 +31,8 @@ import { planTabs, pricingFaqs } from "../data/pricing";
         <div class="tabs" role="tablist">
           {planTabs.map((t, i) => (
             <button class:list={["tab", { "is-active": i === 0 }]} role="tab" aria-selected={i === 0 ? "true" : "false"} aria-controls={`plans-${t.id}`} data-tab={t.id}>
-              <span class="t-14">{t.label}</span>
-              <span class="mono-10 tab__n">From {t.plans[0].price}</span>
+              <span class="tab__l">{t.label}</span>
+              <span class="gm tab__n">From {t.plans[0].price}</span>
             </button>
           ))}
         </div>
@@ -59,22 +59,22 @@ import { planTabs, pricingFaqs } from "../data/pricing";
                 </span>
               )}
               <header class="plan__head">
-                <h2 class="t-h6 plan__name">{p.name}</h2>
-                {p.popular && <span class="mono-10 plan__badge">Most popular</span>}
+                <h2 class="plan__name">{p.name}</h2>
+                {p.popular && <span class="gm plan__badge">Most popular</span>}
               </header>
               <p class="t-15 plan__desc">{p.desc}</p>
               <div class="plan__price">
-                <span class="mono-12 plan__from">From</span>
+                <span class="gm12 plan__from">From</span>
                 <span class="plan__amount">{p.price}</span>
               </div>
               <div class="plan__cta">
                 <Button variant={p.popular ? "chat-light" : "chat-dark"}>Let’s chat?</Button>
               </div>
               <div class="plan__list">
-                <p class="mono-12 plan__k">What’s included</p>
+                <p class="gm12 plan__k">What’s included</p>
                 <ul>
-                  {p.included.map((f) => <li class="t-14"><span class="tick" set:html={ic("Check")} />{f}</li>)}
-                  {p.notIncluded.map((f) => <li class="t-14 off"><span class="tick" set:html={ic("X")} />{f}</li>)}
+                  {p.included.map((f) => <li><span class="tick" set:html={ic("Check")} />{f}</li>)}
+                  {p.notIncluded.map((f) => <li class="off"><span class="tick" set:html={ic("X")} />{f}</li>)}
                 </ul>
               </div>
             </article>
@@ -94,18 +94,18 @@ import { planTabs, pricingFaqs } from "../data/pricing";
       <div class="inner ways">
         <div class="way blur-in" style="--i:0">
           <span class="ibox" set:html={ic("FileCheck")} />
-          <h3 class="t-h6">Fixed-price project</h3>
-          <p class="t-15 muted">One scope, one price, agreed before we start. Best for a new website, product or brand.</p>
+          <h3 class="way__t">Fixed-price project</h3>
+          <p class="way__d">One scope, one price, agreed before we start. Best for a new website, product or brand.</p>
         </div>
         <div class="way blur-in" style="--i:1">
           <span class="ibox" set:html={ic("RefreshCw")} />
-          <h3 class="t-h6">Monthly retainer</h3>
-          <p class="t-15 muted">A dedicated design and build team for ongoing work. Capacity is scoped with you each month.</p>
+          <h3 class="way__t">Monthly retainer</h3>
+          <p class="way__d">A dedicated design and build team for ongoing work. Capacity is scoped with you each month.</p>
         </div>
         <a class="way blur-in" href="/partners" style="--i:2">
           <span class="ibox" set:html={ic("Handshake")} />
-          <h3 class="t-h6">Partners - for agencies</h3>
-          <p class="t-15 muted">Bring us in under your agency’s brand for design and development.</p>
+          <h3 class="way__t">Partners - for agencies</h3>
+          <p class="way__d">Bring us in under your agency’s brand for design and development.</p>
           <span class="svc__go way__go" set:html={ic("ArrowUpRight")} />
         </a>
       </div>
@@ -137,6 +137,7 @@ import { planTabs, pricingFaqs } from "../data/pricing";
   .pr-hero__in { padding: 0 var(--inner); position: relative; z-index: 1; }
   .eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
   .avail { display: inline-flex; align-items: center; gap: 8px; color: #fff; }
+  .avail .t-14 { font-family: "Inter Display", sans-serif; font-weight: 400; line-height: 18px; }
   .avail i { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px 2px rgba(255,80,17,.5); }
   .slash { color: #fff; font-size: 14px; }
   .eyebrow-mono { color: var(--white-50); }
@@ -149,15 +150,15 @@ import { planTabs, pricingFaqs } from "../data/pricing";
   .pr-spacer { height: 80px; }
   .ibox { width: 44px; height: 44px; flex: none; border-radius: 8px; background: #fafafa; box-shadow: inset 0 0 0 1px #ededed; display: grid; place-items: center; color: var(--ink); }
   .ibox :global(svg) { width: 20px; height: 20px; stroke-width: 1.6; }
-  .tick { display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: 4px; background: var(--ink); color: #fff; }
-  .tick :global(svg) { width: 12px; height: 12px; stroke-width: 2.4; }
 
-  /* plans */
+  /* plans — sizes, weights and colours from the Figma cards (946:6705) */
+  .gm, .gm12 { font-family: "Geist Mono", ui-monospace, monospace; letter-spacing: -0.02em; text-transform: uppercase; }
+  .gm { font-size: 11px; line-height: 19px; font-weight: 500; }
+  .gm12 { font-size: 12px; line-height: 19.2px; font-weight: 400; }
   .plans { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .plan--light { background: var(--paper); color: var(--ink); }
-  .plan { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; padding: 40px var(--inner) 44px; border-right: 1px dashed var(--ink-06); }
-  .plan:last-child { border-right: 0; }
-  .plan--pop { background: #171717; color: #fff; border-right-color: transparent; }
+  .plan--light { background: #fff; color: #171717; }
+  .plan { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; padding: 39px 24px 58px; }
+  .plan--pop { background: #171717; color: #fff; }
   /* glow + logo line art copied from the Figma card (946:6847), anchored to the bottom-right corner */
   .plan__glow { position: absolute; z-index: -2; pointer-events: none; width: 1086px; height: 800px; left: calc(100% + 23px - 543px); top: calc(100% + 38px - 400px); transform: rotate(-40.7deg);
     background: radial-gradient(closest-side, rgba(255,80,17,.24), rgba(255,80,17,.06) 51.1%, rgba(0,0,0,0)); }
@@ -165,33 +166,37 @@ import { planTabs, pricingFaqs } from "../data/pricing";
   .plan__art svg { position: absolute; inset: 0; }
   .plan__art-blur { position: absolute; inset: 0; clip-path: path("M126.656 108.866C123.549 111.976 126.656 116.642 131.315 116.642L181.016 104.2C193.442 101.09 201.207 116.642 191.888 125.974L22.5937 295.493C11.7215 304.825 -3.8101 293.938 0.849386 281.496L52.1037 171.075C53.6569 167.965 48.9974 163.299 44.3379 164.854L21.0405 180.407C11.7215 186.627 -0.703777 178.851 0.849386 166.409L31.9126 18.6627C35.019 7.77614 44.3379 0 55.2101 0H168.591C181.016 0 188.782 13.9971 181.016 24.8837L126.656 108.866Z"); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
   .plan__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .plan__badge { padding: 4px 8px; border-radius: 4px; background: var(--orange); color: #fff; }
-  .plan__desc { color: var(--ink-50); margin-top: 8px; min-height: 3em; max-width: 320px; }
-  .plan--pop .plan__desc { color: rgba(255,255,255,.6); }
-  .plan__price { display: flex; flex-direction: column; gap: 6px; margin-top: 32px; }
-  .plan__from { color: var(--ink-50); }
-  .plan--pop .plan__from { color: rgba(255,255,255,.5); }
-  .plan__amount { font-size: 48px; line-height: 1; letter-spacing: -0.04em; font-feature-settings: "tnum"; }
-  .plan__cta { margin-top: 28px; }
-  .plan__list { margin-top: 50px; }
-  .plan__k { color: var(--ink-50); margin-bottom: 14px; }
-  .plan--pop .plan__k { color: rgba(255,255,255,.5); }
+  .plan__name { font-family: var(--font-heading); font-size: 20px; line-height: 26px; letter-spacing: -0.3px; font-weight: 500; }
+  .plan__badge { padding: 4px 10px; border-radius: 3px; background: #ff5011; color: #fff; }
+  .plan__desc { font-size: 15px; line-height: 21px; font-weight: 500; color: rgba(23,23,23,.6); margin-top: 9px; min-height: 42px; max-width: 310px; }
+  .plan--pop .plan__desc { font-weight: 400; color: rgba(255,255,255,.6); }
+  .plan__price { display: flex; flex-direction: column; gap: 6px; margin-top: 33px; }
+  .plan__from, .plan__k { color: rgba(23,23,23,.5); }
+  .plan--pop .plan__from, .plan--pop .plan__k { color: rgba(255,255,255,.5); }
+  .plan__amount { font-family: var(--font-heading); font-size: 48px; line-height: 48px; letter-spacing: -1.9px; font-weight: 400; font-feature-settings: "tnum"; }
+  .plan__cta { margin-top: 27px; }
+  .plan__list { margin-top: 40px; }
+  .plan__k { margin-bottom: 14px; }
   .plan ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-  .plan li { display: flex; align-items: center; gap: 10px; }
-  .plan--pop .tick { background: #fff; color: #0c1115; }
-  .plan li.off { color: var(--ink-50); }
-  .plan li.off .tick { background: transparent; color: var(--ink-50); box-shadow: inset 0 0 0 1px #e2e2e2; }
+  .plan li { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 22px; font-weight: 500; }
+  .plan li.off { color: rgba(23,23,23,.6); }
   .plan--pop li.off { color: rgba(255,255,255,.4); }
-  .plan--pop li.off .tick { background: transparent; color: rgba(255,255,255,.4); box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
+  .tick { display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: 2.5px; background: #171717; color: #fff; }
+  .tick :global(svg) { width: 12px; height: 12px; stroke-width: 2.4; }
+  .plan li.off .tick { background: rgba(23,23,23,.1); color: #171717; }
+  .plan--pop .tick { background: rgba(255,255,255,.1); color: #fff; }
+  .plan--pop li.off .tick { background: rgba(255,255,255,.1); color: #828282; }
 
-  /* services */
-  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
-  .tab { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px var(--inner); color: var(--white-50); text-align: left; border-right: 1px solid var(--line-dark); transition: color .3s, background-color .3s; }
-  .tab:last-child { border-right: 0; }
-  .tab:hover { color: #fff; background: rgba(255,255,255,.04); }
-  .tab.is-active { color: var(--ink); background: var(--paper); }
-  .tab__n { padding: 3px 6px; border-radius: 3px; background: rgba(255,255,255,.08); color: var(--white-50); transition: background-color .3s, color .3s; white-space: nowrap; }
-  .tab.is-active .tab__n { background: var(--ink); color: #fff; }
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .tab { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px 32px; text-align: left; min-width: 0;
+    background: rgba(255,255,255,.06); color: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.12); border-left: 0; transition: color .3s, background-color .3s; }
+  .tab__l { font-size: 16px; line-height: 24px; font-weight: 500; white-space: nowrap; }
+  .tab:hover { color: #fff; background: rgba(255,255,255,.09); }
+  .tab.is-active { color: #171717; background: #fff; }
+  .tab__n { padding: 4px 8px; border-radius: 3px; background: rgba(255,255,255,.06); color: rgba(255,255,255,.5); white-space: nowrap; transition: background-color .3s, color .3s; }
+  .tab.is-active .tab__n { background: #171717; color: #fff; }
+  @media (max-width: 1399.98px) { .tab { padding: 16px 20px; } }
+  @media (max-width: 1279.98px) { .tabs { grid-template-columns: 1fr 1fr; } .tab:nth-child(n+3) { border-top: 0; } }
   .plans[hidden] { display: none; }
   .pr-gap { height: 16px; background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(255,255,255,.08) 9px 10px); border-bottom: 1px solid var(--line-dark); }
   .plans .plan { animation: svc-in .6s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--i) * 70ms); }
@@ -206,6 +211,10 @@ import { planTabs, pricingFaqs } from "../data/pricing";
   .way:last-child { border-right: 0; }
   a.way:hover { background: var(--ink-02); }
   .way .ibox { margin-bottom: 14px; }
+  .way__t { font-size: 18px; line-height: 22px; letter-spacing: -0.18px; font-weight: 500; color: #171717; }
+  .way__d { font-size: 15px; line-height: 21px; font-weight: 400; color: rgba(23,23,23,.5); }
+  /* section headings on this page: 48/52 at 90% ink, per the Figma */
+  .pr-sec :global(.sh-title h2), :global(#faqs .sh-title h2), :global(.lc__h) { line-height: 52px; color: rgba(23,23,23,.9); }
   .way p { max-width: 340px; }
   .way__go { position: absolute; top: 36px; right: var(--inner); }
 
@@ -219,8 +228,7 @@ import { planTabs, pricingFaqs } from "../data/pricing";
     .ways { grid-template-columns: 1fr; }
     .tabs { grid-template-columns: 1fr 1fr; }
     .tab { padding: 16px; }
-    .tab:nth-child(2) { border-right: 0; }
-    .tab:nth-child(-n+2) { border-bottom: 1px solid var(--line-dark); }
+    .tab:nth-child(n+3) { border-top: 0; }
     .way { border-right: 0; border-bottom: 1px dashed var(--ink-06); }
     .way:last-child { border-bottom: 0; }
   }

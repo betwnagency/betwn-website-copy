@@ -5,6 +5,8 @@
 @import "@fontsource-variable/inter/opsz.css";
 @import "@fontsource-variable/inter/opsz-italic.css";
 @import "@fontsource/fragment-mono/400.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
 
 /* Inter Display (static files from the brand kit) — headings, nav, buttons, labels */
 @font-face { font-family: "Inter Display"; src: url("/fonts/InterDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
