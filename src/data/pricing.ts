@@ -12,25 +12,25 @@ export type Plan = {
 export const websitePlans: Plan[] = [
   {
     name: "Landing Page",
-    price: "$1,299",
+    price: "$1,999",
     desc: "For brands and startups looking to launch a stellar landing page.",
     included: ["1 page website design", "Framer or Webflow development", "Up to 5 custom illustrations", "Proactive CRO implementations"],
     notIncluded: ["Website integrations", "Unlimited revisions"],
   },
   {
     name: "Microsite",
-    price: "$1,899",
+    price: "$4,499",
     desc: "For early-stage projects looking to punch above their weight.",
     popular: true,
-    included: ["5 pages website design", "Framer or Webflow development", "10–15 custom illustrations", "Proactive CRO implementations"],
+    included: ["5–10 pages website design", "Framer or Webflow development", "10–15 custom illustrations", "Proactive CRO implementations"],
     notIncluded: ["Website integrations", "Unlimited revisions"],
   },
   {
     name: "Unicorn",
-    price: "$3,199",
+    price: "$7,999",
     desc: "For teams with traction that are ready to scale fast.",
-    included: ["5–10 pages website design", "Framer or Webflow development", "25–30 custom illustrations", "Proactive CRO implementations", "Website integrations", "Unlimited revisions"],
-    notIncluded: [],
+    included: ["10+ pages website design", "Framer or Webflow development", "10–15 custom illustrations", "Proactive CRO implementations"],
+    notIncluded: ["Website integrations", "Unlimited revisions"],
   },
 ];
 
@@ -63,11 +63,21 @@ export const devPlans: Plan[] = [
     included: ["Logged-in areas and auth", "Complex integrations", "Custom features", "Performance and QA", "Handover docs for your team"], notIncluded: [] },
 ];
 
+// DRAFT tiers for Illustrations & Pitch decks (tab starts "From $3,000" per the Figma design). Confirm before launch.
+export const illustrationPlans: Plan[] = [
+  { name: "Illustration set", price: "$3,000", desc: "For a set of custom illustrations for your site or product.",
+    included: ["Up to 10 custom illustrations", "One consistent style", "Source files"], notIncluded: ["Pitch deck design", "Animated illustrations"] },
+  { name: "Pitch deck", price: "$4,500", desc: "For a fundraising or sales deck that tells your story.", popular: true,
+    included: ["Up to 20 slides", "Custom illustrations and charts", "Story and structure review", "Editable Figma, Keynote or Google Slides"], notIncluded: ["Animated illustrations"] },
+  { name: "Illustration library", price: "$8,000", desc: "For teams that need illustrations across site, product and decks.",
+    included: ["30+ custom illustrations", "Pitch deck included", "Illustration guidelines", "Animated illustrations", "Unlimited revisions"], notIncluded: [] },
+];
+
 export const planTabs = [
   { id: "website", label: "Website", plans: websitePlans },
   { id: "product", label: "Product design", plans: productPlans },
-  { id: "motion", label: "Motion", plans: motionPlans },
-  { id: "dev", label: "Custom dev", plans: devPlans },
+  { id: "motion", label: "Motion design", plans: motionPlans },
+  { id: "illustrations", label: "Illustrations & Pitch decks", plans: illustrationPlans },
 ];
 
 export const enterprise = {

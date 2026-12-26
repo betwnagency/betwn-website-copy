@@ -9,16 +9,17 @@ interface Props {
   cta?: boolean;
   dark?: boolean;
   center?: boolean;
+  bar?: boolean;
 }
 import { glue } from "../lib/glue";
-const { title, num = "[01]", label = "Case studies", right = "Clients and projects", cta = true, dark = false, center = false } = Astro.props;
+const { title, num = "[01]", label = "Case studies", right = "Clients and projects", cta = true, dark = false, center = false, bar = true } = Astro.props;
 ---
-<div class="sh-bar">
+{bar && <div class="sh-bar">
   <div class="wrap"><div class="inner sh-bar__in mono-12">
     <span><span class="sh-num">{num}</span>{label}</span>
     <span>{right}</span>
   </div></div>
-</div>
+</div>}
 {title && (
   <div class="wrap sh-title-wrap">
     <div class:list={["inner sh-title reveal", { "sh-title--center": center }]}>

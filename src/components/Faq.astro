@@ -2,21 +2,21 @@
 import SectionHead from "./SectionHead.astro";
 import Button from "./Button.astro";
 import { faqs as defaultFaqs } from "../data/faqs";
-interface Props { title?: string; num?: string; items?: { q: string; a: string[] }[] }
-const { title = "Questions, answered", num = "[07]", items = defaultFaqs } = Astro.props;
+interface Props { title?: string; num?: string; right?: string; contactTitle?: string; contactText?: string; items?: { q: string; a: string[] }[] }
+const { title = "Questions, answered", num = "[07]", right = "Before you book", contactTitle = "Have a different question?", contactText = "Talk to a founder directly, with no account managers in between.", items = defaultFaqs } = Astro.props;
 const faqs = items;
 ---
 <section class="faq" id="faqs">
   <div class="rails"><span></span></div>
-  <SectionHead num={num} label="FAQs" right="Before you book" title={title} />
+  <SectionHead num={num} label="FAQs" right={right} title={title} />
   <div class="wrap faq__wrap hline">
     <div class="inner faq__in reveal" style="--d:.4s">
       <div class="faq__contact">
         <div class="bars" aria-hidden="true"></div>
         <div class="faq__contact-body">
           <div>
-            <h3 class="t-22">Have a different question?</h3>
-            <p class="t-15 muted">Talk to a founder directly, with no account managers in between.</p>
+            <h3 class="t-22">{contactTitle}</h3>
+            <p class="t-15 muted">{contactText}</p>
           </div>
           <div class="faq__btns">
             <Button href="https://cal.com/betwn-studios/15min" variant="soft" size="sm" icon="/images/google-meet.png">Book a Call</Button>

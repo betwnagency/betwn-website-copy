@@ -5,19 +5,23 @@ import { ArrowUpRight } from "lucide-static";
 import { figLogos as pool } from "../../data/figLogos";
 // Logos come from the Figma "Logos" frame at their exact size; shown at 60% like the design.
 const CELLS = 10;
-const { head = true } = Astro.props as { head?: boolean };  // head=false: grid only (service pages)
+const { head = true, tag, label } = Astro.props as { head?: boolean; tag?: string; label?: string };  // head=false: grid only (service pages)
 ---
 <section class="lc" data-grid>
   <div class="rails"><span></span></div>
   {head && (
   <div class="wrap lc__head-wrap hline">
     <div class="inner lc__top reveal">
+      <div class="lc__hl">
+      {tag && <span class="lc__tag"><i class="pulse"></i><span class="t-14">{tag}</span></span>}
       <h2 class="t-h2 lc__h">Start building without the delays of traditional agencies</h2>
+      </div>
       <Button variant="chat-dark" size="sm">Let’s chat?</Button>
     </div>
   </div>
   )}
   {!head && <div class="lc__topspace" aria-hidden="true"></div>}
+  {label && <div class="wrap hline lc__label-wrap"><div class="inner lc__label mono-12">{label}</div></div>}
   <div class="wrap lc__grid-wrap hline">
     <div class="inner lc__in">
       <div class="lc__clip">
@@ -116,6 +120,10 @@ const { head = true } = Astro.props as { head?: boolean };  // head=false: grid 
 <style>
   .lc { position: relative; background: var(--paper); }
   .lc__spacer { height: 80px; }
+  .lc__tag { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px; color: var(--ink); }
+  .lc__tag i { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px 2px rgba(255,80,17,.5); }
+  .lc__label-wrap { border-bottom: 1px solid var(--line); }
+  .lc__label { padding: 20px var(--inner); text-align: right; color: var(--grey-text); }
   .lc__head-wrap { border-bottom: 1px solid var(--line); }
   .lc__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; padding: 80px var(--inner) 60px; }
   .lc__h { max-width: 600px; font-size: 48px; line-height: 52px; letter-spacing: -0.03em; color: rgba(23,23,23,.9); }
