@@ -6,6 +6,9 @@ import Faq from "../components/Faq.astro";
 import LogoCloud from "../components/home/LogoCloud.astro";
 import { icon as ic } from "../data/icons";
 import { planTabs, pricingFaqs } from "../data/pricing";
+// Tab icons exported from the Figma tabs (946:6749), 20px, 1.5 stroke, coloured by the tab text
+const TAB_ICONS: Record<string, string> = {'website': '<path d="M7.29199 14.375H4.79199C3.41128 14.375 2.29199 13.2557 2.29199 11.875V6.45834C2.29199 5.07763 3.41128 3.95834 4.79199 3.95834H15.2087C16.5894 3.95834 17.7087 5.07763 17.7087 6.45834V11.875C17.7087 13.2557 16.5894 14.375 15.2087 14.375H12.7087M7.29199 14.375V16.875H12.7087V14.375M7.29199 14.375H12.7087" stroke-linecap="square"/>', 'product': '<path d="M8.54167 3.125H6.875C5.71015 3.125 5.12772 3.125 4.66829 3.3153C4.05572 3.56904 3.56904 4.05572 3.3153 4.66829C3.125 5.12772 3.125 5.71015 3.125 6.875H8.54167V3.125ZM11.4583 13.125H16.754C16.7891 13.125 16.8066 13.125 16.8206 13.1302C16.8434 13.1386 16.8614 13.1566 16.8698 13.1794C16.875 13.1934 16.875 13.2109 16.875 13.246C16.875 14.2974 16.875 14.8231 16.7194 15.2433C16.4661 15.927 15.927 16.4661 15.2433 16.7194C14.8231 16.875 14.2974 16.875 13.246 16.875H11.4583V13.125ZM3.125 9.79167H8.54167V16.875H7.125C5.72487 16.875 5.0248 16.875 4.49002 16.6025C4.01962 16.3628 3.63717 15.9804 3.39748 15.51C3.125 14.9752 3.125 14.2751 3.125 12.875V9.79167ZM11.4583 3.125H12.875C14.2751 3.125 14.9752 3.125 15.51 3.39748C15.9804 3.63717 16.3628 4.01962 16.6025 4.49002C16.875 5.0248 16.875 5.72487 16.875 7.125V10.2083H11.4583V3.125Z" stroke-linecap="round"/>', 'motion': '<path d="M3.125 10H6.45833M3.125 10V6.5625M3.125 10V13.4375M6.45833 10H13.5417M6.45833 10V13.4375M6.45833 10V6.5625M13.5417 10H16.875M13.5417 10V13.8194M13.5417 10V6.5625M16.875 10V6.5625M16.875 10V13.8194M13.5417 16.875H14.375C15.7557 16.875 16.875 15.7557 16.875 14.375V13.8194M13.5417 16.875V13.8194M13.5417 16.875H6.45833M13.5417 3.125H14.375C15.7557 3.125 16.875 4.24429 16.875 5.625V6.5625M13.5417 3.125V6.5625M13.5417 3.125H6.45833M13.5417 6.5625H16.875M13.5417 13.8194H16.875M6.45833 16.875H5.625C4.24429 16.875 3.125 15.7557 3.125 14.375V13.4375M6.45833 16.875V13.4375M6.45833 3.125H5.625C4.24429 3.125 3.125 4.24429 3.125 5.625V6.5625M6.45833 3.125V6.5625M3.125 6.5625H6.45833M3.125 13.4375H6.45833" stroke-linecap="square"/>', 'illustrations': '<path d="M8.125 16.875L11.875 3.125M15.2083 6.45833L16.9822 8.23224C17.9585 9.20856 17.9585 10.7915 16.9822 11.7678L15.2083 13.5417M4.79167 13.5417L3.01777 11.7678C2.04146 10.7915 2.04145 9.20856 3.01776 8.23225L4.79167 6.45833" stroke-linecap="round"/>'};
+const tabIcon = (id: string) => `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">${TAB_ICONS[id] ?? ""}</svg>`;
 ---
 <Base title="Pricing — Betwn Studios" description="Plans for websites, product design, motion and illustrations. Fixed scope, fixed price.">
   <!-- Hero + plans (dark) -->
@@ -31,8 +34,9 @@ import { planTabs, pricingFaqs } from "../data/pricing";
         <div class="tabs" role="tablist">
           {planTabs.map((t, i) => (
             <button class:list={["tab", { "is-active": i === 0 }]} role="tab" aria-selected={i === 0 ? "true" : "false"} aria-controls={`plans-${t.id}`} data-tab={t.id}>
-              <span class="tab__l">{t.label}</span>
+              <span class="tab__lw"><span class="tab__i" set:html={tabIcon(t.id)} /><span class="tab__l">{t.label}</span></span>
               <span class="gm tab__n">From {t.plans[0].price}</span>
+              <span class="fc" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             </button>
           ))}
         </div>
@@ -187,16 +191,27 @@ import { planTabs, pricingFaqs } from "../data/pricing";
   .plan--pop .tick { background: rgba(255,255,255,.1); color: #fff; }
   .plan--pop li.off .tick { background: rgba(255,255,255,.1); color: #828282; }
 
-  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .tabs { display: grid; grid-template-columns: 315fr 318fr 311fr 401fr; }
   .tab { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px 32px; text-align: left; min-width: 0;
     background: rgba(255,255,255,.06); color: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.12); border-left: 0; transition: color .3s, background-color .3s; }
   .tab__l { font-size: 16px; line-height: 24px; font-weight: 500; white-space: nowrap; }
   .tab:hover { color: #fff; background: rgba(255,255,255,.09); }
-  .tab.is-active { color: #171717; background: #fff; }
+  .tab.is-active { color: #171717; background: #fff; border-color: rgba(255,255,255,.04); }
+  .tab__lw { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+  .tab__i { display: inline-grid; width: 20px; height: 20px; flex: none; }
+  .tab__i :global(svg) { display: block; }
+  /* selection corners on the active tab (7x6, 1px), per the Figma */
+  .fc { position: absolute; inset: -1px -1px -1px 0; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .3s; }
+  .tab.is-active .fc { opacity: 1; }
+  .fc i { position: absolute; width: 7px; height: 6px; border: 0 solid #fff; }
+  .fc i:nth-child(1) { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+  .fc i:nth-child(2) { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+  .fc i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+  .fc i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
   .tab__n { padding: 4px 8px; border-radius: 3px; background: rgba(255,255,255,.06); color: rgba(255,255,255,.5); white-space: nowrap; transition: background-color .3s, color .3s; }
   .tab.is-active .tab__n { background: #171717; color: #fff; }
   @media (max-width: 1399.98px) { .tab { padding: 16px 20px; } }
-  @media (max-width: 1279.98px) { .tabs { grid-template-columns: 1fr 1fr; } .tab:nth-child(n+3) { border-top: 0; } }
+  @media (max-width: 1279.98px) { .tabs { grid-template-columns: 1fr 1fr !important; } .tab:nth-child(n+3) { border-top: 0; } }
   .plans[hidden] { display: none; }
   .pr-gap { height: 16px; background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(255,255,255,.08) 9px 10px); border-bottom: 1px solid var(--line-dark); }
   .plans .plan { animation: svc-in .6s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--i) * 70ms); }
