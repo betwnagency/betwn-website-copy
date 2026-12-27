@@ -7,12 +7,14 @@ const { c, scale = 1.5 } = Astro.props;
 const f = figLogo(c.slug);
 ---
 <span class="cover">
+  {c.cover ? <img class="cover__bg" src={c.cover} alt={`${c.client} cover`} loading="lazy" width="1600" height="900" /> : <>
   <img class="cover__bg" src={`/images/case-bg/${c.slug}.webp`} alt="" loading="lazy" width="1600" height="1000" />
   <span class="cover__logo">
     {f
       ? <img src={`/images/logos/fig-white/${f.slug}.svg`} alt={c.client} width={f.w * scale} height={f.h * scale} loading="lazy" />
       : <>{c.logo && <img class="is-mono" src={c.logo} alt="" style={`height:${(c.logoH ?? 22) * scale}px`} loading="lazy" />}<span class="cover__word">{c.client}</span></>}
   </span>
+  </>}
 </span>
 
 <style>

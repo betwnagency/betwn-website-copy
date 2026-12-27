@@ -42,6 +42,8 @@ export type CaseStudy = {
   film?: string;
   /** film shown on case cards only (not the case page hero); falls back to `film` */
   cardFilm?: string;
+  /** finished cover image for cards (public/images/covers/…), shown as is with no logo on top */
+  cover?: string;
   /** false when the card/hero film has no audio (hides the sound button) */
   filmSound?: boolean;
   gallery: string[]; // 8 showcase images on the case study page (placeholders for now)
@@ -93,7 +95,7 @@ export const caseStudies: CaseStudy[] = [
     image: B, gallery: [B, A, B, A, B, A, B, A],
   },
   {
-    slug: "closeai", client: "CloseAI", logo: "/images/logos/closeai.webp", industry: "AI", year: "2025",
+    slug: "closeai", client: "CloseAI", logo: "/images/logos/closeai.webp", industry: "AI", year: "2025", cover: "/images/covers/closeai.webp",
     tags: ["product", "web"], stack: ["figma", "framer"],
     title: "Product UI and launch site for an AI-native platform",
     summary: "We designed the core product experience and the website that introduced it, so both told the same story from day one.",
