@@ -107,12 +107,19 @@ const {
           fab.style.top = `${r.top + r.height / 2 - fab.offsetHeight / 2}px`;
         };
         let seen = false;
-        // keep the Meet pill glued to Bolt while Bolt shrinks/grows
-        let follow = 0;
-        const track = () => { cancelAnimationFrame(follow); const end = performance.now() + 650; const step = () => { place(); if (performance.now() < end) follow = requestAnimationFrame(step); }; step(); };
+        // keep the Meet pill glued to Bolt: while it is showing, follow Bolt every frame
+        // (Bolt slides in on load and shrinks/grows; a one-off placement could catch it mid-move)
+        let follow = 0, last = "";
+        const loop = () => {
+          const r = pill.getBoundingClientRect(), key = `${r.left}|${r.top}|${r.width}|${r.height}|${innerWidth}`;
+          if (key !== last) { last = key; place(); }
+          follow = requestAnimationFrame(loop);
+        };
         const sync = () => {
-          if (ask.classList.contains("is-compact") !== seen) { ask.classList.toggle("is-compact", seen); track(); }   // Bolt drops its label once the gallery is reached
-          const on = seen && !ask.classList.contains("is-open"); fab.classList.toggle("is-on", on); fab.tabIndex = on ? 0 : -1; if (on) place();
+          if (ask.classList.contains("is-compact") !== seen) ask.classList.toggle("is-compact", seen);   // Bolt drops its label once the gallery is reached
+          const on = seen && !ask.classList.contains("is-open"); fab.classList.toggle("is-on", on); fab.tabIndex = on ? 0 : -1;
+          cancelAnimationFrame(follow); last = "";
+          if (on) loop();
         };
         addEventListener("resize", () => { place(); });
         document.fonts?.ready.then(place); setTimeout(place, 1200);
