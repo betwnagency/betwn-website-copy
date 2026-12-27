@@ -1,0 +1,99 @@
+---
+/**
+ * CloseAI card cover, animated. Static artwork (logo, toolbar, glow) is the cleaned
+ * background image; the moving parts are drawn on top in the cover's own coordinates:
+ *  - the voice waveform along the bottom and the small waveform on "Start listening"
+ *  - the objections (top left) and replies (bottom right), which swap line by line
+ * Positions and sizes are % of the 16:9 frame, text uses container units, so it scales with the card.
+ */
+const BARS: [number, number, string][] = [[0.195, 3.42, "#81bffe"], [1.035, 4.25, "#8fc0ff"], [1.855, 8.25, "#8fc0ff"], [2.715, 6.58, "#b9d0ec"], [3.945, 7.25, "#9fc8f6"], [4.785, 8.92, "#a7ccf3"], [5.625, 8.92, "#afcef3"], [6.465, 5.17, "#b8d2f4"], [7.266, 8.08, "#b7d2f4"], [8.125, 8.75, "#afd1f4"], [8.945, 8.67, "#a8cef6"], [9.785, 7.25, "#a1cdf5"], [10.755, 7.25, "#a1cdf5"], [11.725, 2.58, "#b8d0ec"], [12.695, 2.58, "#b8d0ec"], [13.32, 2.58, "#b8d0ec"], [13.945, 4.83, "#91c6f7"], [14.805, 4.67, "#8ec6f8"], [16.035, 6.08, "#b9d0ec"], [16.865, 6.08, "#b9d0ec"], [17.695, 8.5, "#8fc0ff"], [18.496, 8.5, "#8fc0ff"], [19.297, 0.17, "#81bffe"], [20.098, 0.17, "#81bffe"], [21.035, 6.67, "#81bffe"], [21.875, 4.83, "#b8d0ec"], [22.695, 5.83, "#a4c2ff"], [23.535, 4.42, "#a5c2ff"], [24.375, 2.67, "#a4c2ff"], [25.195, 3.67, "#a4c2ff"], [26.035, 4.0, "#a5c2ff"], [26.875, 4.33, "#a4c2ff"], [27.695, 4.33, "#a4c2ff"], [28.535, 2.92, "#a5c2ff"], [29.375, 3.42, "#a4c2ff"], [30.215, 3.58, "#81bffe"], [31.035, 2.58, "#81bffe"], [31.855, 2.92, "#81bffe"], [32.695, 3.17, "#b8d0ec"], [33.535, 3.75, "#81bffe"], [34.375, 3.5, "#80bffe"], [35.195, 3.58, "#b8d0ec"], [36.035, 3.33, "#81bffe"], [36.875, 2.58, "#8ec0ff"], [37.695, 1.92, "#8ec0ff"], [38.535, 4.17, "#b9d0ec"], [39.375, 3.17, "#80bffe"], [40.195, 3.92, "#8ec0ff"], [41.035, 5.67, "#b9d0ec"], [41.875, 6.58, "#8ec0ff"], [42.695, 6.42, "#80bffe"], [43.535, 7.75, "#81bffe"], [44.375, 7.0, "#80bffe"], [45.195, 8.08, "#b8cfec"], [46.035, 7.42, "#81bffe"], [46.875, 7.33, "#80bffe"], [47.695, 6.67, "#b8cfec"], [48.535, 5.17, "#8fc0ff"], [49.375, 3.67, "#b8cfec"], [50.195, 3.67, "#b8cfec"], [51.035, 4.0, "#81bffe"], [51.875, 6.5, "#80bffe"], [52.695, 7.33, "#a4c2ff"], [53.535, 6.92, "#a5c2ff"], [54.375, 8.75, "#a4c2ff"], [55.195, 9.67, "#a4c2ff"], [56.035, 8.83, "#a5c2ff"], [56.875, 9.75, "#a4c2ff"], [57.695, 9.5, "#a4c2ff"], [58.535, 7.08, "#a5c2ff"], [59.375, 7.67, "#a4c2ff"], [60.195, 6.58, "#8ec0ff"], [61.035, 5.75, "#81bffe"], [61.875, 2.67, "#b8d0ec"], [62.695, 3.58, "#80bffe"], [63.535, 3.17, "#b9d0ec"], [64.375, 5.25, "#8ec0ff"], [65.195, 6.08, "#80bffe"], [66.035, 5.58, "#8fc0ff"], [66.875, 6.33, "#b8d0ec"], [67.695, 7.58, "#8ec0ff"], [68.535, 6.5, "#b9d0ec"], [69.375, 6.17, "#8ec0ff"], [70.195, 4.83, "#81bffe"], [71.035, 4.67, "#8fc0ff"], [71.875, 4.92, "#b8d0ec"], [72.695, 3.42, "#b8d0ec"], [73.535, 3.33, "#81bffe"], [74.375, 3.25, "#81bffe"], [75.195, 2.58, "#81bffe"], [76.035, 3.67, "#8fc0ff"], [76.875, 2.42, "#81bffe"], [77.705, 2.42, "#81bffe"], [78.535, 3.25, "#8fc0ff"], [79.365, 3.25, "#8fc0ff"], [80.195, 4.58, "#b8d0ec"], [81.035, 3.5, "#b9d0ec"], [81.875, 4.17, "#b8d0ec"], [82.695, 5.5, "#a5c2ff"], [83.535, 4.42, "#a5c2ff"], [84.375, 3.92, "#a5c2ff"], [85.195, 4.92, "#a5c2ff"], [86.035, 4.33, "#a5c2ff"], [86.875, 4.25, "#a5c2ff"], [87.695, 4.25, "#a5c2ff"], [88.32, 4.25, "#a5c2ff"], [88.945, 5.33, "#a8cef6"], [89.766, 5.92, "#afd0f5"], [90.625, 7.67, "#b7d3f4"], [91.445, 7.67, "#b9d3f3"], [92.285, 7.92, "#b4d0f2"], [93.125, 8.33, "#adcef4"], [94.16, 8.33, "#adcef4"], [95.195, 7.83, "#b9d0ec"], [96.035, 7.83, "#b9d0ec"], [96.875, 7.08, "#b8d0ec"], [97.695, 6.67, "#b8d0ec"], [98.535, 5.5, "#b9d0ec"], [99.375, 3.25, "#8fc0ff"]];
+const PROBLEMS = ["TOO EXPENSIVE /", "SEND ME AN EMAIL /", "CALL ME NEXT QUARTER /", "NO BUDGET /", "NEED TO ASK MY BOSS /", "WE HAVE A VENDOR /", "TOO EXPENSIVE /", "SEND ME AN EMAIL /", "CALL ME NEXT QUARTER /", "NO BUDGET /", "NEED TO ASK MY BOSS /", "WE HAVE A VENDOR /", "TOO EXPENSIVE /"];
+const SOLUTIONS = ["COST OF A LOST DEAL? /", "LOOP IN YOUR BOSS /", "START WITH A PILOT /", "COMPARE SIDE BY SIDE /", "I'LL SEND A 1-PAGER /", "LOCK IN THIS QUARTER /", "ROI IN WEEK ONE /", "START SMALL, SCALE /", "WHAT MAKES IT A YES? /"];
+const POOL_P = ["TOO EXPENSIVE /", "SEND ME AN EMAIL /", "CALL ME NEXT QUARTER /", "NO BUDGET /", "NEED TO ASK MY BOSS /", "WE HAVE A VENDOR /", "NOT A PRIORITY /", "WE BUILT IT IN-HOUSE /", "LEGAL HAS TO REVIEW /", "SEND ME A DECK /", "NOT THE RIGHT TIME /", "I'LL THINK ABOUT IT /", "TOO MANY TOOLS /", "CONTRACT ENDS IN MAY /"];
+const POOL_S = SOLUTIONS.concat(["HAPPY TO JOIN A CALL /", "COST OF WAITING? /", "TRY IT ON ONE TEAM /", "FITS YOUR STACK /", "SECURITY DOCS READY /"]);   // every line fits the 22-character block
+---
+<span class="cai" data-cai data-pool-p={JSON.stringify(POOL_P)} data-pool-s={JSON.stringify(POOL_S)} aria-hidden="true">
+  <img class="cai__bg" src="/images/covers/closeai-anim-bg.webp" alt="" width="1600" height="900" loading="lazy" />
+  <span class="cai__txt cai__txt--p">{PROBLEMS.map((t) => <span class="cai__ln">{t}</span>)}</span>
+  <span class="cai__txt cai__txt--s">{SOLUTIONS.map((t) => <span class="cai__ln">{t}</span>)}</span>
+  <span class="cai__wave">{BARS.map(([l, h, c]) => <i style={`left:${l}%;height:${h}%;background:${c}`}></i>)}</span>
+  <span class="cai__mic"><i style="height:30%"></i><i style="height:84%"></i><i style="height:48%"></i><i style="height:66%"></i><i style="height:30%"></i></span>
+</span>
+
+<style>
+  .cai { position: absolute; inset: 0; container-type: inline-size; overflow: hidden; background: #2b8cf5; }
+  .cai__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* mono lines: 23px type on a 29.3px pitch at 2560px wide */
+  .cai__txt { position: absolute; display: flex; flex-direction: column; font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.9cqw; line-height: 1.146cqw; letter-spacing: 0.01em; color: rgba(255,255,255,.72); white-space: pre; }
+  .cai__txt--p { left: 2.03%; top: 3.18%; }
+  .cai__txt--s { left: 84.22%; top: 68.36%; color: rgba(255,255,255,.78); }
+  .cai__wave { position: absolute; inset: 0; pointer-events: none; }
+  .cai__wave i { position: absolute; bottom: 0; width: 0.43%; border-radius: 0.3cqw 0.3cqw 0 0; transform-origin: 50% 100%; will-change: transform; }
+  /* the small waveform on "Start listening": 5 bars, 3.5px wide on a 6.3px pitch, centred at y 945 */
+  .cai__mic { position: absolute; left: 40.08%; top: 64.72%; width: 1.17%; height: 1.95%; display: flex; align-items: center; justify-content: space-between; }
+  .cai__mic i { display: block; width: 0.16cqw; min-width: 1.2px; border-radius: 0.1cqw; background: rgb(68,121,167); transform-origin: 50% 50%; will-change: transform; }
+</style>
+
+<script>
+  const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ/'-";
+  document.querySelectorAll<HTMLElement>("[data-cai]").forEach((root) => {
+    if (root.dataset.ready) return; root.dataset.ready = "1";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    const bars = [...root.querySelectorAll<HTMLElement>(".cai__wave i")];
+    const mic = [...root.querySelectorAll<HTMLElement>(".cai__mic i")];
+    const seed = bars.map((_, i) => ({ a: 0.6 + Math.random() * 1.6, b: 1.3 + Math.random() * 2.4, p: Math.random() * 6.28, q: Math.random() * 6.28 }));
+    const mseed = mic.map(() => ({ a: 2 + Math.random() * 3, p: Math.random() * 6.28 }));
+    let raf = 0, on = false, timers: number[] = [];
+    // voice-like motion: a slow "syllable" envelope travelling across, times per-bar jitter
+    const frame = (ms: number) => {
+      const t = ms / 1000;
+      const syll = 0.55 + 0.45 * Math.abs(Math.sin(t * 2.1) * Math.sin(t * 0.73 + 1));
+      bars.forEach((el, i) => {
+        const s = seed[i], x = i / bars.length;
+        const travel = 0.5 + 0.5 * Math.sin(t * 1.6 - x * 9 + s.p);
+        const jit = 0.5 + 0.5 * Math.sin(t * s.b * 2 + s.q) * Math.sin(t * s.a + s.p);
+        el.style.transform = `scaleY(${(0.45 + 1.0 * syll * (0.45 * travel + 0.55 * jit)).toFixed(3)})`;
+      });
+      mic.forEach((el, i) => { const s = mseed[i]; el.style.transform = `scaleY(${(0.35 + 0.75 * syll * (0.5 + 0.5 * Math.sin(t * s.a * 2 + s.p))).toFixed(3)})`; });
+      raf = requestAnimationFrame(frame);
+    };
+    // swap one line at a time with a quick decode
+    const pools = { p: JSON.parse(root.dataset.poolP!), s: JSON.parse(root.dataset.poolS!) } as Record<string, string[]>;
+    const decode = (el: HTMLElement, to: string) => {
+      const len = to.length; let f = 0; const total = 16;
+      const step = () => {
+        f++;
+        let out = "";
+        for (let k = 0; k < len; k++) {
+          const done = k < (f / total) * len;
+          out += done || to[k] === " " ? to[k] : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+        }
+        el.textContent = out;
+        if (f < total) timers.push(window.setTimeout(step, 40)); else el.textContent = to;
+      };
+      step();
+    };
+    const cycle = (kind: "p" | "s") => {
+      const lines = [...root.querySelectorAll<HTMLElement>(`.cai__txt--${kind} .cai__ln`)];
+      const tick = () => {
+        if (!on) return;
+        const el = lines[(Math.random() * lines.length) | 0];
+        const shown = new Set(lines.map((l) => l.textContent));
+        const opts = pools[kind].filter((t) => !shown.has(t));
+        decode(el, opts[(Math.random() * opts.length) | 0] || pools[kind][0]);
+        timers.push(window.setTimeout(tick, kind === "p" ? 900 : 1300));
+      };
+      timers.push(window.setTimeout(tick, kind === "p" ? 400 : 1000));
+    };
+    const start = () => { if (on) return; on = true; raf = requestAnimationFrame(frame); cycle("p"); cycle("s"); };
+    const stop = () => { on = false; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers = []; };
+    // run only while on screen and not inside a hidden slide (homepage case switcher)
+    const slide = root.parentElement?.closest<HTMLElement>("[aria-hidden]");
+    let vis = false;
+    const update = () => { const hidden = slide?.getAttribute("aria-hidden") === "true"; (vis && !hidden && !document.hidden) ? start() : stop(); };
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; update(); }, { threshold: 0.15 }).observe(root);
+    if (slide) new MutationObserver(update).observe(slide, { attributes: true, attributeFilter: ["aria-hidden"] });
+    document.addEventListener("visibilitychange", update);
+  });
+</script>

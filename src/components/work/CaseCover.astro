@@ -2,12 +2,13 @@
 /** Case study cover: generated silky background with the client's logo in white. Fills its parent. */
 import type { CaseStudy } from "../../data/caseStudies";
 import { figLogo } from "../../data/figLogos";
+import CloseAICover from "./CloseAICover.astro";
 interface Props { c: CaseStudy; scale?: number }
 const { c, scale = 1.5 } = Astro.props;
 const f = figLogo(c.slug);
 ---
 <span class="cover">
-  {c.cover ? <img class="cover__bg" src={c.cover} alt={`${c.client} cover`} loading="lazy" width="1600" height="900" /> : <>
+  {c.coverAnim === "closeai" ? <CloseAICover /> : c.cover ? <img class="cover__bg" src={c.cover} alt={`${c.client} cover`} loading="lazy" width="1600" height="900" /> : <>
   <img class="cover__bg" src={`/images/case-bg/${c.slug}.webp`} alt="" loading="lazy" width="1600" height="1000" />
   <span class="cover__logo">
     {f
