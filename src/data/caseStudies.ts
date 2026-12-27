@@ -40,6 +40,10 @@ export type CaseStudy = {
   image: string;     // preview image
   /** looping launch film (public/videos/<film>.mp4 + -poster.webp): shown as the case page hero and on cards that ask for it */
   film?: string;
+  /** film shown on case cards only (not the case page hero); falls back to `film` */
+  cardFilm?: string;
+  /** false when the card/hero film has no audio (hides the sound button) */
+  filmSound?: boolean;
   gallery: string[]; // 8 showcase images on the case study page (placeholders for now)
   stack: Stack[];
 };
@@ -129,7 +133,7 @@ export const caseStudies: CaseStudy[] = [
     image: B, gallery: [B, A, B, A, B, A, B, A],
   },
   {
-    slug: "cerno", client: "Cerno", logo: "/images/logos/cerno.svg", logoH: 26, industry: "Data & analytics", year: "2024",
+    slug: "cerno", client: "Cerno", logo: "/images/logos/cerno.svg", logoH: 26, industry: "Data & analytics", year: "2024", cardFilm: "cerno-film", filmSound: false,
     tags: ["product", "web"], stack: ["figma", "webflow"],
     title: "Making complex analytics feel simple to read",
     summary: "We designed dashboards and a supporting website that turn dense data into views people can act on.",

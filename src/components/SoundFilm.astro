@@ -5,26 +5,27 @@
  * `inLink`: the film sits inside a link (case cards), so the toggle is a span with
  * role="button" instead of a nested <button>, and it stops the link from opening.
  */
-interface Props { file: string; label: string; inLink?: boolean; eager?: boolean; class?: string }
-const { file, label, inLink = false, eager = false, class: cls } = Astro.props;
+interface Props { file: string; label: string; inLink?: boolean; eager?: boolean; sound?: boolean; class?: string }
+// sound={false}: the film has no audio track, so no sound toggle is shown
+const { file, label, inLink = false, eager = false, sound = true, class: cls } = Astro.props;
 const Tag = inLink ? "span" : "button";
 ---
 <span class:list={["sfilm", cls]} data-sound-film>
   <video src={`/videos/${file}.mp4`} poster={`/videos/${file}-poster.webp`} muted loop playsinline preload={eager ? "metadata" : "none"} width="1920" height="1080" aria-label={label}></video>
-  <Tag class="sfilm__sound" data-sound-toggle {...(inLink ? { role: "button", tabindex: "0" } : { type: "button" })} aria-label="Turn sound on" aria-pressed="false">
+  {sound && <Tag class="sfilm__sound" data-sound-toggle {...(inLink ? { role: "button", tabindex: "0" } : { type: "button" })} aria-label="Turn sound on" aria-pressed="false">
     <svg class="sfilm__off" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="currentColor"/><path d="M11 6l4 4M15 6l-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
     <svg class="sfilm__on" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="currentColor"/><path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.3 6.3 0 0 1 0 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
-  </Tag>
+  </Tag>}
 </span>
 
 <script>
   document.querySelectorAll<HTMLElement>("[data-sound-film]").forEach((root) => {
     const v = root.querySelector("video")!;
-    const btn = root.querySelector<HTMLElement>("[data-sound-toggle]")!;
-    const set = (on: boolean) => { v.muted = !on; btn.classList.toggle("is-on", on); btn.setAttribute("aria-pressed", String(on)); btn.setAttribute("aria-label", on ? "Mute" : "Turn sound on"); };
+    const btn = root.querySelector<HTMLElement>("[data-sound-toggle]");
+    const set = (on: boolean) => { v.muted = !on; if (!btn) return; btn.classList.toggle("is-on", on); btn.setAttribute("aria-pressed", String(on)); btn.setAttribute("aria-label", on ? "Mute" : "Turn sound on"); };
     const toggle = (e: Event) => { e.preventDefault(); e.stopPropagation(); set(v.muted); if (!v.muted) v.play().catch(() => {}); };
-    btn.addEventListener("click", toggle);
-    btn.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") toggle(e); });
+    btn?.addEventListener("click", toggle);
+    btn?.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") toggle(e); });
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     // play while on screen (and not inside a hidden slide, e.g. the homepage case switcher); otherwise pause and mute again
     const slide = root.closest<HTMLElement>("[aria-hidden]");

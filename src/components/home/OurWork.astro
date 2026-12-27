@@ -50,8 +50,8 @@ const cases = HOME.map((s) => caseStudies.find((c) => c.slug === s)!).filter(Boo
               </div>
             </div>
           </div>
-          <div class:list={["case__right", { "has-film": c.film }]}>
-            {c.film ? <SoundFilm file={c.film} label={`${c.client} launch film`} /> : <CaseCover c={c} scale={1.8} />}
+          <div class:list={["case__right", { "has-film": c.cardFilm || c.film }]}>
+            {(c.cardFilm || c.film) ? <SoundFilm file={(c.cardFilm || c.film)!} label={`${c.client} launch film`} sound={c.filmSound !== false} /> : <CaseCover c={c} scale={1.8} />}
           </div>
         </article>
       ))}
@@ -145,6 +145,8 @@ const cases = HOME.map((s) => caseStudies.find((c) => c.slug === s)!).filter(Boo
   .case__btns { display: flex; gap: 12px; flex-wrap: wrap; }
   /* every case image uses the films' 16:9 frame */
   .case__right { position: relative; flex: 1; aspect-ratio: 16 / 9; align-self: center; border-radius: 6px; overflow: hidden; }
+  /* desktop: every card image/film is a fixed 640 x 360 (16:9) */
+  @media (min-width: 1200px) { .case__right { flex: none; width: 640px; height: 360px; aspect-ratio: auto; } }
 
   @media (max-width: 1199.98px) and (min-width: 810px) {
     .tiles { grid-template-columns: repeat(3, 1fr); }
