@@ -37,7 +37,7 @@ const cases = HOME.map((s) => caseStudies.find((c) => c.slug === s)!).filter(Boo
           <div class="case__left">
             <div class="case__top">
               <div class="case__tags">{c.tags.map((t) => <span class="t-12 chip" style={`background:${TAGS[t].bg};color:${TAGS[t].fg}`}>{TAGS[t].label}</span>)}</div>
-              <h3 class="t-h6">{c.title}</h3>
+              <h3 class="t-h6 case__h">{c.title}</h3>
               <p class="t-15 muted">{c.summary}</p>
             </div>
             <div class="case__bottom">
@@ -130,6 +130,7 @@ const cases = HOME.map((s) => caseStudies.find((c) => c.slug === s)!).filter(Boo
   .case-stage { display: grid; grid-template-columns: minmax(0, 1fr); }
   .case, .case__left, .case__right, .case__top, .case__bottom { min-width: 0; }
   .case h3, .case p { overflow-wrap: break-word; }
+  .case__h { font-size: 24px; line-height: 28px; }
   .case { grid-area: 1 / 1; display: flex; align-items: center; gap: 48px; padding: 48px var(--inner);
     opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .5s ease, transform .8s var(--ease-spring), visibility 0s .5s; }
   .case.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .6s ease .1s, transform .9s var(--ease-spring) .1s, visibility 0s; }

@@ -14,7 +14,7 @@ const { c, delay = 0, class: cls, film = true } = Astro.props;   // cards with a
       <span class="mono-12 mcard__meta">{c.client} · {c.industry}</span>
       <span class="mcard__tags">{c.tags.map((t) => <span class="t-12 chip" style={`background:${TAGS[t].bg};color:${TAGS[t].fg}`}>{TAGS[t].label}</span>)}</span>
     </div>
-    <h3 class="t-h6">{c.title}</h3>
+    <h3 class="t-h6 mcard__h">{c.title}</h3>
     <div class="mcard__cta"><Button as="span" variant="outline" size="sm">Read case study</Button></div>
   </div>
   <span class="mcard__corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -28,6 +28,7 @@ const { c, delay = 0, class: cls, film = true } = Astro.props;   // cards with a
   .mcard__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .mcard__meta { color: var(--ink-50); }
   .mcard__tags { display: flex; gap: 6px; }
+  .mcard__h { font-size: 24px; line-height: 28px; }
   .chip { padding: 4px 8px; border-radius: 6px; }
   .mcard__cta { margin-top: auto; padding-top: 12px; }
   .mcard__corners { position: absolute; inset: -1px; pointer-events: none; z-index: 2; }
