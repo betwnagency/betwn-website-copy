@@ -115,7 +115,7 @@ export const caseStudies: CaseStudy[] = [
     image: B, gallery: [B, A, A, B, B, A, A, B],
   },
   {
-    slug: "payme", client: "Payme", logo: "/images/logos/payme.webp", industry: "Payments", year: "2025", cardFilm: "payme-film", filmSound: false,
+    slug: "payme", client: "Payme", logo: "/images/logos/payme.webp", industry: "Payments", year: "2025", cardFilm: "payme-film-v2", filmSound: false,
     tags: ["product"], stack: ["figma"],
     title: "Simplifying payments onboarding and the everyday dashboard",
     summary: "We redesigned onboarding and the core dashboard so businesses can get paid sooner and understand their money at a glance.",
