@@ -40,6 +40,15 @@ const film = FILMS[s.slug];
 const wide = !!film?.wide;   // wide film, or no film at all -> split hero: heading | subtext, price, buttons
 const Check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.6 2.5L12 5.5"/></svg>`;
 import { glue } from "../../lib/glue";
+import PlanCards from "../../components/PlanCards.astro";
+import { websitePlans, productPlans, motionPlans, illustrationPlans } from "../../data/pricing";
+const PLANS: Record<string, typeof websitePlans> = {
+  "website-design": websitePlans,
+  "product-design": productPlans,
+  "motion-design": motionPlans,
+  "illustrations": illustrationPlans,
+};
+const plans = PLANS[s.slug];
 ---
 <Base title={`${s.name} — Betwn Studios`} description={s.lede}>
   <!-- Hero -->
@@ -163,35 +172,26 @@ import { glue } from "../../lib/glue";
     </section>
   )}
 
-  <!-- Models (dark) -->
+  <!-- Plans (dark) — same cards as the pricing page. Design services only; dev pages have no plans section. -->
+  {plans && (
   <section class="s-sec s-sec--dark dark">
     <div class="rails"><span></span></div>
-    <SectionHead num="[05]" label="Ways to work" right={s.price ? `From ${s.price}` : "Scoped per project"} title="One project, or a team every month" cta={false} />
+    <SectionHead num="[05]" label="Pricing" right={`From ${plans[0].price}`} title={`Plans for ${s.name.toLowerCase()}`} cta={false} />
     <div class="wrap hline s-bwrap">
-      <div class="inner s-models">
-        {s.models.map((m, i) => (
-          <div class="s-model blur-in" style={`--i:${i}`} data-ripple>
-            <span class="s-model__glow" aria-hidden="true"></span>
-            <span class="s-model__rings" aria-hidden="true"></span>
-            <div class="s-model__body">
-              <span class="mono-10 s-model__k">Option {String(i + 1).padStart(2, "0")}</span>
-              <h3 class="t-h6">{m.t}</h3>
-              <p class="t-15 s-model__d">{m.d}</p>
-              <ul>{m.bullets.map((b) => <li class="t-15">{b}</li>)}</ul>
-              <div class="s-model__cta"><Button variant="chat-light" size="sm">Let’s chat?</Button></div>
-            </div>
-          </div>
-        ))}
+      <div class="inner">
+        <PlanCards plans={plans} uid={s.slug} />
       </div>
     </div>
+    <div class="s-plans-end"></div>
   </section>
+  )}
 
-  <Faq num="[06]" title={`Questions about ${s.name.toLowerCase()}`} items={s.faqs} />
+  <Faq num={plans ? "[06]" : "[05]"} title={`Questions about ${s.name.toLowerCase()}`} items={s.faqs} />
 
   <!-- Other services -->
   <section class="s-sec">
     <div class="rails"><span></span></div>
-    <SectionHead num="[07]" label="More services" right="One partner" title={s.parent ? "More ways we build and design" : `Need more than ${s.name.toLowerCase()}?`} cta={false} />
+    <SectionHead num={plans ? "[07]" : "[06]"} label="More services" right="One partner" title={s.parent ? "More ways we build and design" : `Need more than ${s.name.toLowerCase()}?`} cta={false} />
     <div class="wrap hline s-bwrap">
       <div class="inner s-others">
         {others.map((o, i) => (
@@ -442,4 +442,5 @@ import { glue } from "../../lib/glue";
     .tl__bar span { display: none; }
     .tl__note { flex-direction: column; align-items: flex-start; gap: 8px; }
   }
+  .s-plans-end { height: 40px; }
 </style>

@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Button from "../components/Button.astro";
 import SectionHead from "../components/SectionHead.astro";
 import Faq from "../components/Faq.astro";
+import PlanCards from "../components/PlanCards.astro";
 import LogoCloud from "../components/home/LogoCloud.astro";
 import { icon as ic } from "../data/icons";
 import { planTabs, pricingFaqs } from "../data/pricing";
@@ -42,48 +43,7 @@ const tabIcon = (id: string) => `<svg width="20" height="20" viewBox="0 0 20 20"
         </div>
         <div class="pr-gap" aria-hidden="true"></div>
         {planTabs.map((t, ti) => (
-        <div class="plans" id={`plans-${t.id}`} role="tabpanel" data-panel={t.id} hidden={ti !== 0}>
-          {t.plans.map((p, i) => (
-            <article class:list={["plan", p.popular ? "plan--pop" : "plan--light"]} style={`--i:${i}`}>
-              {p.popular && <span class="plan__glow" aria-hidden="true"></span>}
-              {p.popular && (
-                <span class="plan__art" aria-hidden="true">
-                  <span class="plan__art-blur"></span>
-                  <svg width="196" height="299" viewBox="0 0 196 299" fill="none">
-                    <defs>
-                      <path id={`lart-${t.id}`} d="M126.656 108.866C123.549 111.976 126.656 116.642 131.315 116.642L181.016 104.2C193.442 101.09 201.207 116.642 191.888 125.974L22.5937 295.493C11.7215 304.825 -3.8101 293.938 0.849386 281.496L52.1037 171.075C53.6569 167.965 48.9974 163.299 44.3379 164.854L21.0405 180.407C11.7215 186.627 -0.703777 178.851 0.849386 166.409L31.9126 18.6627C35.019 7.77614 44.3379 0 55.2101 0H168.591C181.016 0 188.782 13.9971 181.016 24.8837L126.656 108.866Z" />
-                      <mask id={`lart-m-${t.id}`} fill="white"><use href={`#lart-${t.id}`} /></mask>
-                      <linearGradient id={`lart-g-${t.id}`} x1="38" y1="-95" x2="82.5" y2="113.5" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="white" stop-opacity="0.08" /><stop offset="1" stop-color="white" stop-opacity="0.02" />
-                      </linearGradient>
-                    </defs>
-                    <use href={`#lart-${t.id}`} fill="white" fill-opacity="0.01" />
-                    <use href={`#lart-${t.id}`} stroke={`url(#lart-g-${t.id})`} stroke-width="2.4" mask={`url(#lart-m-${t.id})`} />
-                  </svg>
-                </span>
-              )}
-              <header class="plan__head">
-                <h2 class="plan__name">{p.name}</h2>
-                {p.popular && <span class="gm plan__badge">Most popular</span>}
-              </header>
-              <p class="t-15 plan__desc">{p.desc}</p>
-              <div class="plan__price">
-                <span class="gm12 plan__from">From</span>
-                <span class="plan__amount">{p.price}</span>
-              </div>
-              <div class="plan__cta">
-                <Button variant={p.popular ? "chat-light" : "chat-dark"}>Let’s chat?</Button>
-              </div>
-              <div class="plan__list">
-                <p class="gm12 plan__k">What’s included</p>
-                <ul>
-                  {p.included.map((f) => <li><span class="tick" set:html={ic("Check")} />{f}</li>)}
-                  {p.notIncluded.map((f) => <li class="off"><span class="tick" set:html={ic("X")} />{f}</li>)}
-                </ul>
-              </div>
-            </article>
-          ))}
-        </div>
+        <PlanCards plans={t.plans} uid={t.id} animate id={`plans-${t.id}`} role="tabpanel" data-panel={t.id} hidden={ti !== 0} />
         ))}
       </div>
     </div>
@@ -155,41 +115,6 @@ const tabIcon = (id: string) => `<svg width="20" height="20" viewBox="0 0 20 20"
   .ibox { width: 44px; height: 44px; flex: none; border-radius: 8px; background: #fafafa; box-shadow: inset 0 0 0 1px #ededed; display: grid; place-items: center; color: var(--ink); }
   .ibox :global(svg) { width: 20px; height: 20px; stroke-width: 1.6; }
 
-  /* plans — sizes, weights and colours from the Figma cards (946:6705) */
-  .gm, .gm12 { font-family: "Geist Mono", ui-monospace, monospace; letter-spacing: -0.02em; text-transform: uppercase; }
-  .gm { font-size: 11px; line-height: 19px; font-weight: 500; }
-  .gm12 { font-size: 12px; line-height: 19.2px; font-weight: 400; }
-  .plans { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .plan--light { background: #fff; color: #171717; }
-  .plan { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; padding: 39px 24px 58px; }
-  .plan--pop { background: #171717; color: #fff; }
-  /* glow + logo line art copied from the Figma card (946:6847), anchored to the bottom-right corner */
-  .plan__glow { position: absolute; z-index: -2; pointer-events: none; width: 1086px; height: 800px; left: calc(100% + 23px - 543px); top: calc(100% + 38px - 400px); transform: rotate(-40.7deg);
-    background: radial-gradient(closest-side, rgba(255,80,17,.24), rgba(255,80,17,.06) 51.1%, rgba(0,0,0,0)); }
-  .plan__art { position: absolute; z-index: -1; pointer-events: none; width: 196px; height: 299px; right: -52px; bottom: -46px; }
-  .plan__art svg { position: absolute; inset: 0; }
-  .plan__art-blur { position: absolute; inset: 0; clip-path: path("M126.656 108.866C123.549 111.976 126.656 116.642 131.315 116.642L181.016 104.2C193.442 101.09 201.207 116.642 191.888 125.974L22.5937 295.493C11.7215 304.825 -3.8101 293.938 0.849386 281.496L52.1037 171.075C53.6569 167.965 48.9974 163.299 44.3379 164.854L21.0405 180.407C11.7215 186.627 -0.703777 178.851 0.849386 166.409L31.9126 18.6627C35.019 7.77614 44.3379 0 55.2101 0H168.591C181.016 0 188.782 13.9971 181.016 24.8837L126.656 108.866Z"); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-  .plan__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .plan__name { font-family: var(--font-heading); font-size: 20px; line-height: 26px; letter-spacing: -0.3px; font-weight: 500; }
-  .plan__badge { padding: 4px 10px; border-radius: 3px; background: #ff5011; color: #fff; }
-  .plan__desc { font-size: 15px; line-height: 21px; font-weight: 500; color: rgba(23,23,23,.6); margin-top: 9px; min-height: 42px; max-width: 310px; }
-  .plan--pop .plan__desc { font-weight: 400; color: rgba(255,255,255,.6); }
-  .plan__price { display: flex; flex-direction: column; gap: 6px; margin-top: 33px; }
-  .plan__from, .plan__k { color: rgba(23,23,23,.5); }
-  .plan--pop .plan__from, .plan--pop .plan__k { color: rgba(255,255,255,.5); }
-  .plan__amount { font-family: var(--font-heading); font-size: 48px; line-height: 48px; letter-spacing: -1.9px; font-weight: 400; font-feature-settings: "tnum"; }
-  .plan__cta { margin-top: 27px; }
-  .plan__list { margin-top: 40px; }
-  .plan__k { margin-bottom: 14px; }
-  .plan ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-  .plan li { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 22px; font-weight: 500; }
-  .plan li.off { color: rgba(23,23,23,.6); }
-  .plan--pop li.off { color: rgba(255,255,255,.4); }
-  .tick { display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: 2.5px; background: #171717; color: #fff; }
-  .tick :global(svg) { width: 12px; height: 12px; stroke-width: 2.4; }
-  .plan li.off .tick { background: rgba(23,23,23,.1); color: #171717; }
-  .plan--pop .tick { background: rgba(255,255,255,.1); color: #fff; }
-  .plan--pop li.off .tick { background: rgba(255,255,255,.1); color: #828282; }
 
   .tabs { display: grid; grid-template-columns: 315fr 318fr 311fr 401fr; }
   .tab { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px 32px; text-align: left; min-width: 0;
@@ -212,10 +137,7 @@ const tabIcon = (id: string) => `<svg width="20" height="20" viewBox="0 0 20 20"
   .tab.is-active .tab__n { background: #171717; color: #fff; }
   @media (max-width: 1399.98px) { .tab { padding: 16px 20px; } }
   @media (max-width: 1279.98px) { .tabs { grid-template-columns: 1fr 1fr !important; } .tab:nth-child(n+3) { border-top: 0; } }
-  .plans[hidden] { display: none; }
   .pr-gap { height: 16px; background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(255,255,255,.08) 9px 10px); border-bottom: 1px solid var(--line-dark); }
-  .plans .plan { animation: svc-in .6s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--i) * 70ms); }
-  @keyframes svc-in { from { opacity: 0; filter: blur(6px); transform: translateY(10px); } to { opacity: 1; filter: none; transform: none; } }
   .svc__foot { display: flex; align-items: flex-end; justify-content: space-between; margin-top: auto; padding-top: 20px; }
   .svc__go { display: inline-grid; color: var(--ink-50); transition: transform .4s var(--ease-spring), color .25s; }
   .svc__go :global(svg) { width: 20px; height: 20px; }
@@ -237,9 +159,6 @@ const tabIcon = (id: string) => `<svg width="20" height="20" viewBox="0 0 20 20"
     .pr-hero { padding: 140px 0 0; }
     .pr-split { flex-direction: column; align-items: flex-start; gap: 24px; }
     .pr-side { max-width: 560px; }
-    .plans { grid-template-columns: 1fr; }
-    .plan { border-right: 0; border-bottom: 1px dashed var(--ink-06); }
-    .plan:last-child { border-bottom: 0; }
     .ways { grid-template-columns: 1fr; }
     .tabs { grid-template-columns: 1fr 1fr; }
     .tab { padding: 16px; }
