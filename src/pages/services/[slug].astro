@@ -49,10 +49,12 @@ const PLANS: Record<string, typeof websitePlans> = {
   "illustrations": illustrationPlans,
 };
 const plans = PLANS[s.slug];
+// Dev services: the logo grid sits inside the dark hero (white logos)
+const isDev = s.slug === "web-development" || s.parent === "web-development";
 ---
 <Base title={`${s.name} — Betwn Studios`} description={s.lede}>
   <!-- Hero -->
-  <section class="s-hero dark">
+  <section class:list={["s-hero dark", { "has-logos": isDev }]}>
     <div class="rails"><span></span></div>
     <div class="wrap">
       <div class="inner s-hero__in">
@@ -99,7 +101,7 @@ const plans = PLANS[s.slug];
   )}
 
   <!-- Client logos: same line-grid cloud as the homepage, without its heading -->
-  <LogoCloud head={false} />
+  <LogoCloud head={false} dark={isDev} />
 
   <!-- What you get -->
   <section class="s-sec">
@@ -283,6 +285,7 @@ const plans = PLANS[s.slug];
   .muted { color: var(--ink-50); }
   .dim { color: var(--white-50); }
   .s-hero { position: relative; padding: 193px 0 96px; overflow: hidden; }
+  .s-hero.has-logos { padding-bottom: 16px; }   /* the dark logo grid follows straight on */
   .s-hero__in { padding: 0 var(--inner); position: relative; z-index: 1; }
   .eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
   .avail { display: inline-flex; align-items: center; gap: 8px; color: #fff; }
