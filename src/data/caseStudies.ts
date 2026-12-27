@@ -95,7 +95,7 @@ export const caseStudies: CaseStudy[] = [
     image: B, gallery: [B, A, B, A, B, A, B, A],
   },
   {
-    slug: "closeai", client: "CloseAI", logo: "/images/logos/closeai.webp", industry: "AI", year: "2025", cover: "/images/covers/closeai-v2.webp",
+    slug: "closeai", client: "CloseAI", logo: "/images/logos/closeai.webp", industry: "AI", year: "2025", cover: "/images/covers/closeai-v3.webp",
     tags: ["product", "web"], stack: ["figma", "framer"],
     title: "Product UI and launch site for an AI-native platform",
     summary: "We designed the core product experience and the website that introduced it, so both told the same story from day one.",
