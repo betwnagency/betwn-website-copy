@@ -161,25 +161,11 @@ const isDev = s.slug === "web-development" || s.parent === "web-development";
     </div>
   </section>
 
-  <!-- Work -->
-  {work.length > 0 && (
-    <section class="s-sec">
-      <div class="rails"><span></span></div>
-      <SectionHead num="[04]" label="Selected work" right="Case studies" title={`Recent ${s.name.toLowerCase()} work`} />
-      <div class="wrap hline s-bwrap">
-        <div class:list={["inner s-work", { "has-film": workFilm }]}>
-          {work.map((c, i) => <CaseCard c={c} delay={i} class="blur-in" film />)}
-        </div>
-      </div>
-      <div class="s-spacer"></div>
-    </section>
-  )}
-
   <!-- Plans (dark) — same cards as the pricing page. Design services only; dev pages have no plans section. -->
   {plans && (
   <section class="s-sec s-sec--dark dark">
     <div class="rails"><span></span></div>
-    <SectionHead num="[05]" label="Pricing" right={`From ${plans[0].price}`} title={`Plans for ${s.name.toLowerCase()}`} cta={false} />
+    <SectionHead num="[04]" label="Pricing" right={`From ${plans[0].price}`} title={`Plans for ${s.name.toLowerCase()}`} cta={false} />
     <div class="wrap hline s-bwrap">
       <div class="inner">
         <PlanCards plans={plans} uid={s.slug} />
@@ -187,6 +173,20 @@ const isDev = s.slug === "web-development" || s.parent === "web-development";
     </div>
     <div class="s-plans-end"></div>
   </section>
+  )}
+
+  <!-- Work -->
+  {work.length > 0 && (
+    <section class="s-sec">
+      <div class="rails"><span></span></div>
+      <SectionHead num={plans ? "[05]" : "[04]"} label="Selected work" right="Case studies" title={`Recent ${s.name.toLowerCase()} work`} />
+      <div class="wrap hline s-bwrap">
+        <div class:list={["inner s-work", { "has-film": workFilm }]}>
+          {work.map((c, i) => <CaseCard c={c} delay={i} class="blur-in" film />)}
+        </div>
+      </div>
+      <div class="s-spacer"></div>
+    </section>
   )}
 
   <Faq num={plans ? "[06]" : "[05]"} title={`Questions about ${s.name.toLowerCase()}`} items={s.faqs} />
