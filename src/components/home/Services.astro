@@ -72,15 +72,34 @@ const FILMS: Record<string, { file: string; label: string; ratio?: string; sound
 </section>
 
 <script>
-  // Web + Product Design panels: looping showcase videos, each plays only while its panel is open and on screen
+  // Showcase videos in the tabs: each plays only while its panel is open and on screen.
+  // - all films start downloading once the section is near, so a tab never opens on a frozen poster
+  // - play() is retried (Safari refuses it while the panel is still fading in, and before data arrives)
   {
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll<HTMLVideoElement>("[data-film]").forEach((v) => {
-      const panel = v.closest<HTMLElement>(".svc__panel");
-      let visible = false;
-      const run = () => { if (visible && panel?.classList.contains("is-active")) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause(); };
-      new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { rootMargin: "200px" }).observe(v);
-      if (panel) new MutationObserver(run).observe(panel, { attributes: true, attributeFilter: ["class"] });
-    });
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const films = [...document.querySelectorAll<HTMLVideoElement>("[data-film]")];
+      const sec = films[0]?.closest("section");
+      if (sec) new IntersectionObserver(([e], io) => {
+        if (!e.isIntersecting) return;
+        films.forEach((f) => { if (f.preload !== "auto" && f.paused && f.readyState === 0) { f.preload = "auto"; f.load(); } });
+        io.disconnect();
+      }, { rootMargin: "600px" }).observe(sec);
+      films.forEach((v) => {
+        const panel = v.closest<HTMLElement>(".svc__panel");
+        let visible = false, tries: number[] = [];
+        const active = () => visible && !!panel?.classList.contains("is-active");
+        const attempt = () => { if (!active()) return; if (v.preload !== "auto") v.preload = "auto"; if (v.paused) v.play().catch(() => {}); };
+        const run = () => {
+          tries.forEach(clearTimeout); tries = [];
+          if (!active()) { v.pause(); return; }
+          attempt();
+          [120, 450, 1200, 2500].forEach((ms) => tries.push(window.setTimeout(attempt, ms)));
+        };
+        ["canplay", "loadeddata"].forEach((ev) => v.addEventListener(ev, attempt));
+        new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { rootMargin: "200px" }).observe(v);
+        if (panel) new MutationObserver(run).observe(panel, { attributes: true, attributeFilter: ["class"] });
+      });
+    }
   }
 
 
