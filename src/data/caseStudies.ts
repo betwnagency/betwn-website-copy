@@ -105,7 +105,7 @@ export const caseStudies: CaseStudy[] = [
     image: A, gallery: [A, B, B, A, A, B, B, A],
   },
   {
-    slug: "ordina", client: "Ordina", logo: "/images/logos/ordina.svg", logoH: 20, industry: "Operations software", year: "2025",
+    slug: "ordina", client: "Ordina", logo: "/images/logos/ordina.svg", logoH: 20, industry: "Operations software", year: "2025", cardFilm: "ordina-film", filmSound: false,
     tags: ["product", "system"], stack: ["figma"],
     title: "A design system that let a growing product team move in step",
     summary: "We audited Ordina’s product, consolidated its patterns and delivered a design system that designers and engineers both adopted.",
