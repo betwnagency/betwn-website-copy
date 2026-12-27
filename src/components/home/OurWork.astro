@@ -6,7 +6,7 @@ import SoundFilm from "../SoundFilm.astro";
 import { caseStudies, TAGS, STACK } from "../../data/caseStudies";
 import { figLogo } from "../../data/figLogos";
 // homepage shows one row of clients, in this order
-const HOME = ["socialscale", "cerno", "payme", "closeai", "river", "ordina"];
+const HOME = ["socialscale", "cerno", "payme", "ordina", "closeai", "river"];
 const cases = HOME.map((s) => caseStudies.find((c) => c.slug === s)!).filter(Boolean);
 
 
