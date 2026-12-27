@@ -89,6 +89,7 @@ const isDev = s.slug === "web-development" || s.parent === "web-development";
       </div>
       </div>
     </div>
+    {isDev && <LogoCloud head={false} dark embed />}
   </section>
 
   {wide && film && (
@@ -101,7 +102,7 @@ const isDev = s.slug === "web-development" || s.parent === "web-development";
   )}
 
   <!-- Client logos: same line-grid cloud as the homepage, without its heading -->
-  <LogoCloud head={false} dark={isDev} />
+  {!isDev && <LogoCloud head={false} />}
 
   <!-- What you get -->
   <section class="s-sec">
@@ -285,7 +286,7 @@ const isDev = s.slug === "web-development" || s.parent === "web-development";
   .muted { color: var(--ink-50); }
   .dim { color: var(--white-50); }
   .s-hero { position: relative; padding: 193px 0 96px; overflow: hidden; }
-  .s-hero.has-logos { padding-bottom: 16px; }   /* the dark logo grid follows straight on */
+  .s-hero.has-logos { padding-bottom: 0; }   /* the dark logo grid follows straight on */
   .s-hero__in { padding: 0 var(--inner); position: relative; z-index: 1; }
   .eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
   .avail { display: inline-flex; align-items: center; gap: 8px; color: #fff; }
