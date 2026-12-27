@@ -7,12 +7,12 @@
 
 export type Tag = { label: string; bg: string; fg: string };
 export const TAGS: Record<string, Tag> = {
-  product: { label: "Product Design", bg: "rgb(230,240,234)", fg: "rgb(19,77,47)" },
-  branding: { label: "Brand", bg: "rgb(239,230,240)", fg: "rgb(77,19,73)" },
-  web: { label: "Website", bg: "rgb(230,236,248)", fg: "rgb(30,58,138)" },
-  dev: { label: "Development", bg: "rgb(248,240,226)", fg: "rgb(120,72,10)" },
+  product: { label: "Product design", bg: "rgb(230,240,234)", fg: "rgb(19,77,47)" },
+  branding: { label: "Brand identity", bg: "rgb(239,230,240)", fg: "rgb(77,19,73)" },
+  web: { label: "Website design", bg: "rgb(230,236,248)", fg: "rgb(30,58,138)" },
+  dev: { label: "Web development", bg: "rgb(248,240,226)", fg: "rgb(120,72,10)" },
   system: { label: "Design System", bg: "rgb(236,236,236)", fg: "rgb(40,40,40)" },
-  motion: { label: "Motion", bg: "rgb(248,230,230)", fg: "rgb(130,30,30)" },
+  motion: { label: "Motion design", bg: "rgb(248,230,230)", fg: "rgb(130,30,30)" },
 };
 
 export type Stack = "framer" | "figma" | "webflow" | "nextjs";
@@ -116,12 +116,12 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "payme", client: "Payme", logo: "/images/logos/payme.webp", industry: "Payments", year: "2025", cardFilm: "payme-film-v2", filmSound: false,
-    tags: ["web"], stack: ["figma"],
+    tags: ["web", "motion"], stack: ["figma"],
     title: "A website built from scratch to make instant bank payments an easy yes",
-    summary: "We took Payme from a blank page to a launch-ready website that explains instant bank payments in seconds and moves businesses straight to sign-up.",
+    summary: "We took Payme from a blank page to a launch-ready website and product film that explain instant bank payments in seconds and move businesses straight to sign-up.",
     challenge: "Instant bank transfers are a better deal for businesses, but the idea is still unfamiliar. Payme needed a site that made the benefit obvious before visitors lost interest.",
-    approach: ["Built the story around one promise: keep 100% of every payment", "Designed product-led sections that show the payment flow on real screens", "Created the whole site from scratch, ready for launch and the pages that come next"],
-    outcome: "A clear, credible first impression that turns a new way to get paid into an easy decision.",
+    approach: ["Built the story around one promise: keep 100% of every payment", "Designed the whole site from scratch, with product-led sections on real screens", "Animated the payment flow into a launch film that shows the product working"],
+    outcome: "A clear, credible first impression, on the site and in motion, that turns a new way to get paid into an easy decision.",
     image: A, gallery: [A, B, A, B, A, B, A, B],
   },
   {
