@@ -100,9 +100,9 @@ const dir = dark ? "fig-white" : "fig";  // head=false: grid only (service pages
         q(".ltip__raised").textContent = c.investors?.length ? `Raised ${c.raised} from` : `Raised ${c.raised}`;
         q(".ltip__inv").replaceChildren(...(c.investors || []).map(chip));
       }
-      q(".ltip__go").hidden = !rich || !c.caseSlug;
-      cell.style.cursor = c.caseSlug ? "pointer" : "";
-      cell.dataset.href = c.caseSlug ? `/work/${c.caseSlug}` : "";
+      q(".ltip__go").hidden = true;   // no case study link in the hover card (case pages are not linked from here for now)
+      cell.style.cursor = "";
+      cell.dataset.href = "";
       const hr = host.getBoundingClientRect(), r = cell.getBoundingClientRect();
       const w = tip.offsetWidth;
       let x = r.left - hr.left + r.width / 2 - w / 2;
