@@ -77,7 +77,7 @@ export const caseStudies: CaseStudy[] = [
     image: B, film: "socialscale-film", gallery: [B, A, A, B, B, A, A, B],
   },
   {
-    slug: "river", client: "River", logo: "/images/logos/river.webp", logoH: 18, industry: "Fintech", year: "2025",
+    slug: "river", client: "River", logo: "/images/logos/river.webp", logoH: 18, industry: "Marketing AI", year: "2025",
     tags: ["web", "dev"], stack: ["figma", "webflow"], film: "motion-design-film",
     title: "Designed and built River’s 5+ page site to turn visitors into demos",
     summary: "We designed and developed River’s website end to end, turning a data-heavy product into a clear, high-energy story that drives demo requests.",
@@ -107,7 +107,7 @@ export const caseStudies: CaseStudy[] = [
     image: A, gallery: [A, B, B, A, A, B, B, A],
   },
   {
-    slug: "ordina", client: "Ordina", logo: "/images/logos/ordina.svg", logoH: 20, industry: "Operations software", year: "2025", cardFilm: "ordina-film", filmSound: false,
+    slug: "ordina", client: "Ordina", logo: "/images/logos/ordina.svg", logoH: 20, industry: "Workflow software", year: "2025", cardFilm: "ordina-film", filmSound: false,
     tags: ["web"], stack: ["figma"],
     title: "A sharp 5+ page website that makes Ordina easy to buy into",
     summary: "Clean layouts, real product moments and a crisp story take visitors from “what is this?” to “book a demo” in a few scrolls.",
@@ -137,7 +137,7 @@ export const caseStudies: CaseStudy[] = [
     image: B, gallery: [B, A, B, A, B, A, B, A],
   },
   {
-    slug: "cerno", client: "Cerno", logo: "/images/logos/cerno.svg", logoH: 26, industry: "Data & analytics", year: "2024", cardFilm: "cerno-film", filmSound: false,
+    slug: "cerno", client: "Cerno", logo: "/images/logos/cerno.svg", logoH: 26, industry: "Creative studio", year: "2024", cardFilm: "cerno-film", filmSound: false,
     tags: ["web"], stack: ["figma", "webflow"],
     title: "A cinematic website that sells Cerno before the first call",
     summary: "A 5+ page site with bold type, dark atmospheric visuals and motion that rewards every scroll. Built to make a premium first impression and turn visitors into conversations.",
